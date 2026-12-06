@@ -3,7 +3,7 @@
  * using the Web Cryptography API (crypto.subtle).
  *
  * Employs AES-256-GCM with PBKDF2 key derivation (100,000 iterations, SHA-256)
- * and exports formatted encrypted archives with metadata headers (.sendam-enc format).
+ * and exports formatted encrypted archives with metadata headers (.chatpay-enc format).
  */
 
 const PBKDF2_ITERATIONS = 100000;
@@ -143,7 +143,7 @@ export async function encryptData(data, passphrase, metadata = {}) {
 
   return {
     version: "1.0",
-    format: "sendam-enc",
+    format: "chatpay-enc",
     algorithm: "AES-256-GCM",
     kdf: {
       name: "PBKDF2",
@@ -162,9 +162,9 @@ export async function encryptData(data, passphrase, metadata = {}) {
 }
 
 /**
- * Decrypts a .sendam-enc encrypted payload using the provided passphrase.
+ * Decrypts a .chatpay-enc encrypted payload using the provided passphrase.
  *
- * @param {Object|string} encryptedPayload - JSON object or string conforming to .sendam-enc format
+ * @param {Object|string} encryptedPayload - JSON object or string conforming to .chatpay-enc format
  * @param {string} passphrase - Operator passphrase
  * @returns {Promise<string>} Decrypted plaintext string
  */
@@ -178,7 +178,7 @@ export async function decryptData(encryptedPayload, passphrase) {
       ? JSON.parse(encryptedPayload)
       : encryptedPayload;
 
-  if (payload.format !== "sendam-enc") {
+  if (payload.format !== "chatpay-enc") {
     throw new Error("Unsupported encrypted payload format");
   }
 
@@ -206,14 +206,14 @@ export async function decryptData(encryptedPayload, passphrase) {
 }
 
 /**
- * Creates and triggers a download of a .sendam-enc file in the browser.
+ * Creates and triggers a download of a .chatpay-enc file in the browser.
  *
  * @param {Object} encryptedData - Encrypted payload object
- * @param {string} [filename='kyc-export.sendam-enc'] - Target filename
+ * @param {string} [filename='kyc-export.chatpay-enc'] - Target filename
  */
 export function downloadEncryptedFile(
   encryptedData,
-  filename = "kyc-export.sendam-enc",
+  filename = "kyc-export.chatpay-enc",
 ) {
   const jsonString = JSON.stringify(encryptedData, null, 2);
   const blob = new Blob([jsonString], { type: "application/json" });

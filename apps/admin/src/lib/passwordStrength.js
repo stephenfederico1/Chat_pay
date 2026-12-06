@@ -12,7 +12,7 @@ export function getPasswordStrength(password) {
   // the estimate uses this prefix; validation and submission keep the full
   // password unchanged. Dictionaries and scoring run entirely in the browser.
   // Do not retain zxcvbn's result: it contains the password and matched tokens.
-  const { score, feedback } = zxcvbn(password.slice(0, 100), ['sendam', 'admin']);
+  const { score, feedback } = zxcvbn(password.slice(0, 100), ['chatpay', 'admin']);
   const meetsLength = password.length >= MIN_PASSWORD_LENGTH;
   const isStrong = meetsLength && score === STRONG_PASSWORD_SCORE;
   // A high estimator score never overrides the existing minimum length.
@@ -28,7 +28,7 @@ export function getPasswordStrength(password) {
       : !meetsLength
         ? 'Password must be at least 12 characters.'
         : isStrong
-          ? 'Strong estimate. Use this password only for SendAm.'
+          ? 'Strong estimate. Use this password only for ChatPay.'
           : [feedback.warning, ...feedback.suggestions].filter(Boolean).join(' ') ||
             'Add another uncommon word or more unpredictable characters to reach Strong.',
   };

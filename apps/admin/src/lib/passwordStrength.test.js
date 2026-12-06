@@ -13,7 +13,7 @@ describe('local password strength', () => {
 
   it.each([
     'Password123!', 'P@ssw0rd12345!', 'passwordpassword', 'qwertyuiop123',
-    'abcdefghijkl', '111111111111', 'abcabcabcabc', '123456789012', 'Sendam123456!',
+    'abcdefghijkl', '111111111111', 'abcabcabcabc', '123456789012', 'ChatPay123456!',
   ])('rejects predictable fixture %# despite its length', (password) => {
     expect(getPasswordStrength(password)).toMatchObject({ isStrong: false, meetsLength: true });
   });

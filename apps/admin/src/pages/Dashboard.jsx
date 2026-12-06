@@ -105,9 +105,9 @@ export default function Dashboard() {
       )}
 
       <div className="mt-8 sm:mt-12 bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm">
-        <h2 className="text-lg font-bold mb-4 text-slate-900 dark:text-slate-100">Welcome to SendAm Admin</h2>
+        <h2 className="text-lg font-bold mb-4 text-slate-900 dark:text-slate-100">Welcome to ChatPay Admin</h2>
         <p className="text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl">
-          This dashboard monitors the SendAm architecture: direct-custody wallets, payment orchestration, KYC, audit logs, and system health. All payments settle on Stellar.
+          This dashboard monitors the ChatPay architecture: direct-custody wallets, payment orchestration, KYC, audit logs, and system health. All payments settle on Stellar.
         </p>
       </div>
     </div>

@@ -172,7 +172,7 @@ export default function KycReview() {
           exportedAt: new Date().toISOString(),
           dataType: 'KYC_EXPORT',
         });
-        downloadEncryptedFile(encrypted, `kyc-export-${Date.now()}.sendam-enc`);
+        downloadEncryptedFile(encrypted, `kyc-export-${Date.now()}.chatpay-enc`);
       } else {
         await exportAdminKyc(params);
       }

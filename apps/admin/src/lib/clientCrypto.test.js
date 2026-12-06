@@ -42,14 +42,14 @@ describe("clientCrypto utility", () => {
     );
   });
 
-  it("encrypts plaintext payload and produces valid .sendam-enc structure with headers", async () => {
+  it("encrypts plaintext payload and produces valid .chatpay-enc structure with headers", async () => {
     const encrypted = await encryptData(testPayload, passphrase, {
       exportType: "KYC_DATA",
       totalRecords: 2,
     });
 
     expect(encrypted).toBeDefined();
-    expect(encrypted.format).toBe("sendam-enc");
+    expect(encrypted.format).toBe("chatpay-enc");
     expect(encrypted.version).toBe("1.0");
     expect(encrypted.algorithm).toBe("AES-256-GCM");
     expect(encrypted.kdf).toMatchObject({

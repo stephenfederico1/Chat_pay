@@ -60,7 +60,7 @@ export default function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const [highContrast, setHighContrast] = useState(() => {
     try {
-      return localStorage.getItem('sendam_admin_high_contrast') === 'true';
+      return localStorage.getItem('chatpay_admin_high_contrast') === 'true';
     } catch {
       return false;
     }
@@ -68,7 +68,7 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('sendam_admin_high_contrast', String(highContrast));
+      localStorage.setItem('chatpay_admin_high_contrast', String(highContrast));
     } catch {
       // Ignore localStorage errors
     }

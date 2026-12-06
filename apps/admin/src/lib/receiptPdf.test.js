@@ -20,7 +20,7 @@ describe('receiptPdf generator', () => {
 
   it('generates well-formatted HTML with transaction attributes', () => {
     const html = generateReceiptHtml(mockTx);
-    expect(html).toContain('SendAm Transaction Receipt');
+    expect(html).toContain('ChatPay Transaction Receipt');
     expect(html).toContain('tx_123456789');
     expect(html).toContain('150.00 USDC');
     expect(html).toContain('+2348011112222');

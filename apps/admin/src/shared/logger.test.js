@@ -141,7 +141,7 @@ describe('logger.downloadLogs', () => {
 
     const name = logger.downloadLogs();
 
-    expect(name).toMatch(/^sendam-logs-.*\.json$/);
+    expect(name).toMatch(/^chatpay-logs-.*\.json$/);
     expect(anchors).toEqual([{ href: 'blob:test', download: name }]);
     expect(blobs[0].type).toBe('application/json');
 

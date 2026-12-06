@@ -1,1 +1,1 @@
-export const THEME_STORAGE_KEY = 'sendam_admin_theme';
+export const THEME_STORAGE_KEY = 'chatpay_admin_theme';

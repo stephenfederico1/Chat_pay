@@ -130,7 +130,7 @@ export default function KycExportModal({
                 }`}
                 data-testid="export-type-encrypted"
               >
-                🔐 Encrypted (.sendam-enc)
+                🔐 Encrypted (.chatpay-enc)
               </button>
               <button
                 type="button"

@@ -1,6 +1,6 @@
 /**
  * Multi-tab Session Synchronization and Single-Sign-Out manager
- * using BroadcastChannel API ('sendam_admin_session').
+ * using BroadcastChannel API ('chatpay_admin_session').
  *
  * Broadcasts and listens for:
  * - AUTH_LOGOUT: Operator logged out or session expired in one tab -> triggers immediate redirect to /login across all open tabs.
@@ -16,7 +16,7 @@ export const SessionEventType = {
   PERMISSIONS_UPDATE: "PERMISSIONS_UPDATE",
 };
 
-const CHANNEL_NAME = "sendam_admin_session";
+const CHANNEL_NAME = "chatpay_admin_session";
 
 class SessionBroadcastManager {
   constructor() {

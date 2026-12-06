@@ -35,7 +35,7 @@ export function generateReceiptHtml(tx) {
   const rail = (tx.rail || 'Stellar Network').toUpperCase();
   const type = (tx.type || 'Transfer').toUpperCase();
   const explorerUrl = tx.explorerUrl || (tx.txHash ? `https://stellar.expert/explorer/public/tx/${tx.txHash}` : '');
-  const verificationUrl = explorerUrl || `https://sendam.app/verify/${id}`;
+  const verificationUrl = explorerUrl || `https://chatpay.app/verify/${id}`;
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(verificationUrl)}`;
 
   return `
@@ -43,7 +43,7 @@ export function generateReceiptHtml(tx) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>SendAm Transaction Receipt - ${escapeHtml(id)}</title>
+  <title>ChatPay Transaction Receipt - ${escapeHtml(id)}</title>
   <style>
     @media print {
       body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -213,7 +213,7 @@ export function generateReceiptHtml(tx) {
     </div>
     <div class="header">
       <div class="logo-container">
-        <span class="logo-text">SendAm</span>
+        <span class="logo-text">ChatPay</span>
       </div>
       <div>
         <span class="badge ${
@@ -269,7 +269,7 @@ export function generateReceiptHtml(tx) {
     </div>
 
     <div class="footer">
-      SendAm Payment Infrastructure • WhatsApp & Stellar Settled • Automated Operator Receipt
+      ChatPay Payment Infrastructure • WhatsApp & Telegram • Stellar Settled • Automated Operator Receipt
     </div>
   </div>
 </body>

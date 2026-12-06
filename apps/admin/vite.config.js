@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     visualizer({
       filename: path.resolve(__dirname, 'dist/stats.html'),
-      title: 'SendAm Admin Bundle Analysis',
+      title: 'ChatPay Admin Bundle Analysis',
       template: 'treemap',
       gzipSize: true,
       brotliSize: true,

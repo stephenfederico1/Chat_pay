@@ -178,7 +178,7 @@ describe('LiveActivityTicker Component', () => {
     expect(screen.getByText('+234 999 888 7777')).toBeInTheDocument();
   });
 
-  it('renders simulated transaction fields matching SendAm schema', () => {
+  it('renders simulated transaction fields matching ChatPay schema', () => {
     render(<LiveActivityTicker initialItems={[]} simulateIntervalMs={1000} isSimulated={true} />);
 
     act(() => {

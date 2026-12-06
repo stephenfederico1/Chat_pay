@@ -338,7 +338,7 @@ export default function Users() {
         <MaskedPhone phone={row.phoneNumber} onReveal={() => revealAdminFields('user', row.id)} />
       ),
     },
-    { header: 'WhatsApp Name', render: (row) => row.whatsappName || <span className="text-gray-400 italic">Unknown</span> },
+    { header: 'Chat Name', render: (row) => row.whatsappName || <span className="text-gray-400 italic">Unknown</span> },
     { 
       header: 'Status', 
       render: (row) => row.deactivatedAt ? (
@@ -866,7 +866,7 @@ export default function Users() {
               </div>
 
               <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-800">
-                A one-time temporary PIN validation challenge will be dispatched to the user's verified WhatsApp channel.
+                A one-time temporary PIN validation challenge will be dispatched to the user's verified chat channel.
               </div>
             </div>
 
