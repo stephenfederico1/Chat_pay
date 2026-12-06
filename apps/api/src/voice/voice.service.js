@@ -49,7 +49,15 @@ const downloadWhatsAppMedia = async (mediaId) => {
   return Buffer.from(media.data);
 };
 
-const processVoiceMessage = async ({ phoneNumber, whatsappName, mediaId, whatsappMessageId }) => {
+const processVoiceMessage = async ({
+  phoneNumber,
+  whatsappName,
+  mediaId,
+  whatsappMessageId,
+  downloadMedia = downloadWhatsAppMedia,
+  notify = sendTextMessage,
+  channel = 'whatsapp',
+}) => {
   const canonicalPhone = canonicalizePhoneNumber(phoneNumber);
   let user = await prisma.user.findUnique({ where: { phoneNumber: canonicalPhone } });
   if (!user) user = await prisma.user.create({ data: { phoneNumber: canonicalPhone, whatsappName } });
@@ -65,21 +73,22 @@ const processVoiceMessage = async ({ phoneNumber, whatsappName, mediaId, whatsap
 
   const notificationMeta = {
     userId: user.id,
+    channel,
     type: 'voice_reply',
     referenceType: 'voiceCommand',
     referenceId: record.id,
   };
 
   try {
-    await sendTextMessage(canonicalPhone, 'Got your voice note. Verifying your voice...', {
+    await notify(canonicalPhone, 'Got your voice note. Verifying your voice...', {
       notification: notificationMeta,
     });
-    const audio = await downloadWhatsAppMedia(mediaId);
+    const audio = await downloadMedia(mediaId);
 
     const profile = await prisma.voiceProfile.findUnique({ where: { userId: user.id } });
     if (!profile) {
       await enrollVoiceProfile(user.id, audio);
-      await sendTextMessage(canonicalPhone, 'Voice profile enrolled. Please send the voice note again to verify.', {
+      await notify(canonicalPhone, 'Voice profile enrolled. Please send the voice note again to verify.', {
         notification: notificationMeta,
       });
       await prisma.voiceCommand.update({
@@ -101,7 +110,7 @@ const processVoiceMessage = async ({ phoneNumber, whatsappName, mediaId, whatsap
       } else {
         msg += 'Please try again or use text to authorize payments.';
       }
-      await sendTextMessage(canonicalPhone, msg, { notification: notificationMeta });
+      await notify(canonicalPhone, msg, { notification: notificationMeta });
       await prisma.voiceCommand.update({
         where: { id: record.id },
         data: { status: 'verification_failed', error: `Speaker verification failed: ${verification.reason}` },
@@ -109,7 +118,7 @@ const processVoiceMessage = async ({ phoneNumber, whatsappName, mediaId, whatsap
       return;
     }
 
-    await sendTextMessage(canonicalPhone, 'Voice verified. Processing payment...', { notification: notificationMeta });
+    await notify(canonicalPhone, 'Voice verified. Processing payment...', { notification: notificationMeta });
 
     const { transcript } = await transcribeVoiceWithFallback(audio, {
       primaryTranscribe: transcribeWithDeepgram,
@@ -121,13 +130,13 @@ const processVoiceMessage = async ({ phoneNumber, whatsappName, mediaId, whatsap
       data: { transcript, status: 'transcribed' },
     });
 
-    await processMessage(canonicalPhone, whatsappName, transcript);
+    await processMessage(canonicalPhone, whatsappName, transcript, { notify });
   } catch (error) {
     await prisma.voiceCommand.update({
       where: { id: record.id },
       data: { status: 'failed', error: error.message },
     });
-    await sendTextMessage(canonicalPhone, 'I could not read that voice note. Please try again or type the payment.', {
+    await notify(canonicalPhone, 'I could not read that voice note. Please try again or type the payment.', {
       notification: notificationMeta,
     });
   }

@@ -2,6 +2,7 @@ const { registerProcessor } = require('../queues/queue.service');
 const { processMessage } = require('../whatsapp/assistant.service');
 const { processVoiceMessage } = require('../voice/voice.service');
 const { retryOutboundNotification } = require('../services/whatsapp.service');
+const { createNotifier } = require('../channels/outbound');
 const { setLastInboundAt } = require('../services/whatsappWindowTracker');
 const { withOrdering, createInMemoryOrderingStore, createDistributedOrderingStore } = require('../queues/ordering.service');
 const config = require('../config/env');
@@ -42,10 +43,14 @@ const registerWhatsAppJobs = ({ orderingStore } = {}) => {
     // 24h window (#969). Never throws: Redis is best-effort here.
     await setLastInboundAt(from);
 
+    // Bind replies to WhatsApp: a customer who also linked Telegram must still
+    // receive this conversation's answers on the channel they wrote in on.
+    const notify = createNotifier({ channel: 'whatsapp', phoneNumber: from });
+
     if (messageType === 'audio' || messageType === 'voice') {
-      await processVoiceMessage({ phoneNumber: from, whatsappName, mediaId, whatsappMessageId });
+      await processVoiceMessage({ phoneNumber: from, whatsappName, mediaId, whatsappMessageId, notify, channel: 'whatsapp' });
     } else {
-      await processMessage(from, whatsappName, text);
+      await processMessage(from, whatsappName, text, { notify });
     }
 
     if (whatsappMessageId) {

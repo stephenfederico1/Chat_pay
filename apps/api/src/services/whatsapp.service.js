@@ -391,7 +391,7 @@ const sendInteractiveMessage = async (to, interactivePayload, options = {}) => {
  */
 
 /** @returns {Promise<SendResult>} */
-const sendTextMessage = async (to, body, options = {}) => {
+const sendWhatsAppTextMessage = async (to, body, options = {}) => {
   const {
     messageTransport = config.messageTransport,
     prisma: prismaClient = null,
@@ -626,6 +626,37 @@ const sendTextMessage = async (to, body, options = {}) => {
 };
 
 /**
+ * Channel-aware send. This is the function every caller already uses.
+ *
+ * - With no explicit channel and Telegram disabled, it is exactly the original
+ *   WhatsApp transport (no extra DB lookups).
+ * - With `options.channel`, the message is forced onto that channel.
+ * - Otherwise the recipient's most recently used ChannelIdentity decides:
+ *   a linked Telegram chat is preferred, everything else stays on WhatsApp.
+ *
+ * WhatsApp-only behaviour (the 24h window, templates, delivery statuses) stays
+ * inside `sendWhatsAppTextMessage`; Telegram has no equivalent window.
+ */
+const sendTextMessage = async (to, body, options = {}) => {
+  if (!options.channel && !config.telegram?.enabled) {
+    return sendWhatsAppTextMessage(to, body, options);
+  }
+
+  const outbound = require('../channels/outbound');
+  const route = await outbound.resolveOutboundRoute(to, {
+    channel: options.channel,
+    prisma: options.prisma,
+  });
+
+  if (route.channel === outbound.CHANNELS.TELEGRAM) {
+    const telegram = require('../telegram/telegram.client');
+    return telegram.sendTextMessage(route.address, body, { ...options, channel: 'telegram' });
+  }
+
+  return sendWhatsAppTextMessage(route.address, body, options);
+};
+
+/**
  * Persist the outbound side of a WhatsApp send as a Notification row. Kept
  * as a thin insert (no upsert-by-provider-id) so `sendTextMessage` stays a
  * simple fire-and-record boundary — the status webhook path
@@ -683,14 +714,14 @@ const recordDeliveryStatus = async (statusEntry, options = {}) => {
   const timestampRaw = statusEntry?.timestamp;
 
   if (!providerMessageId || typeof status !== 'string' || !STATUS_RANK[status] || timestampRaw == null) {
-    increment('sendam_whatsapp_status_webhook_total', { result: 'malformed' });
+    increment('chatpay_whatsapp_status_webhook_total', { result: 'malformed' });
     logger.warn('whatsapp_status_malformed', { statusEntry });
     return { result: 'malformed' };
   }
 
   const statusTimestamp = new Date(Number(timestampRaw) * 1000);
   if (Number.isNaN(statusTimestamp.getTime())) {
-    increment('sendam_whatsapp_status_webhook_total', { result: 'malformed' });
+    increment('chatpay_whatsapp_status_webhook_total', { result: 'malformed' });
     logger.warn('whatsapp_status_malformed', { statusEntry, reason: 'bad_timestamp' });
     return { result: 'malformed' };
   }
@@ -714,35 +745,35 @@ const recordDeliveryStatus = async (statusEntry, options = {}) => {
     });
   } catch (err) {
     if (err.code === 'P2002') {
-      increment('sendam_whatsapp_status_webhook_total', { result: 'duplicate' });
+      increment('chatpay_whatsapp_status_webhook_total', { result: 'duplicate' });
       return { result: 'duplicate' };
     }
     throw err;
   }
 
-  increment('sendam_whatsapp_delivery_status_total', { status });
+  increment('chatpay_whatsapp_delivery_status_total', { status });
 
   const record = await db.notification.findFirst({ where: { providerMessageId } });
   if (!record) {
-    increment('sendam_whatsapp_status_webhook_total', { result: 'unmatched' });
+    increment('chatpay_whatsapp_status_webhook_total', { result: 'unmatched' });
     logger.info('whatsapp_status_unmatched', { providerMessageId, status });
     return { result: 'unmatched' };
   }
 
   if (record.status === 'failed') {
-    increment('sendam_whatsapp_status_webhook_total', { result: 'terminal_ignored' });
+    increment('chatpay_whatsapp_status_webhook_total', { result: 'terminal_ignored' });
     return { result: 'terminal_ignored' };
   }
 
   if (record.lastStatusAt && statusTimestamp < record.lastStatusAt) {
-    increment('sendam_whatsapp_status_webhook_total', { result: 'out_of_order' });
+    increment('chatpay_whatsapp_status_webhook_total', { result: 'out_of_order' });
     return { result: 'out_of_order' };
   }
 
   const currentRank = STATUS_RANK[record.status] || 0;
   const incomingRank = STATUS_RANK[status];
   if (incomingRank < currentRank) {
-    increment('sendam_whatsapp_status_webhook_total', { result: 'out_of_order' });
+    increment('chatpay_whatsapp_status_webhook_total', { result: 'out_of_order' });
     return { result: 'out_of_order' };
   }
 
@@ -769,7 +800,7 @@ const recordDeliveryStatus = async (statusEntry, options = {}) => {
   }
 
   await db.notification.update({ where: { id: record.id }, data });
-  increment('sendam_whatsapp_status_webhook_total', { result: 'recorded' });
+  increment('chatpay_whatsapp_status_webhook_total', { result: 'recorded' });
 
   if (shouldRetry) {
     try {
@@ -784,10 +815,10 @@ const recordDeliveryStatus = async (statusEntry, options = {}) => {
         referenceType: record.referenceType,
         referenceId: record.referenceId,
       }, { jobId: `whatsapp-retry-${record.id}-${data.retryCount}` });
-      increment('sendam_whatsapp_retry_total', { result: 'enqueued' });
+      increment('chatpay_whatsapp_retry_total', { result: 'enqueued' });
     } catch (enqueueError) {
       logger.error('whatsapp_retry_enqueue_failed', { message: enqueueError.message, notificationId: record.id });
-      increment('sendam_whatsapp_retry_total', { result: 'enqueue_failed' });
+      increment('chatpay_whatsapp_retry_total', { result: 'enqueue_failed' });
     }
   }
 
@@ -810,6 +841,7 @@ const deleteUserData = async (phoneNumber) => {
 
 module.exports = {
   sendTextMessage,
+  sendWhatsAppTextMessage,
   sendTemplateMessage,
   sendInteractiveMessage,
   retryOutboundNotification,

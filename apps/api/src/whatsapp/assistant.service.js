@@ -4,6 +4,7 @@ const walletService = require('../wallet/wallet.service');
 const { validateAddress } = require('../wallet/stellar.adapter');
 const { executePayment } = require('../payment/payment.orchestrator');
 const { sendTextMessage } = require('../services/whatsapp.service');
+const { isWhatsAppNotifier } = require('../channels/outbound');
 const { claimPendingSend } = require('./pendingClaim');
 const { createRecipientResolver } = require('./recipientResolver');
 const { createQuote } = require('../pricing/pricing.service');
@@ -167,7 +168,7 @@ const requestConfirmation = async ({ phoneNumber, user, intent, notify, selected
         await notify(phoneNumber, `Did you mean ${candidates[0].label}? Reply yes to select or no to cancel.`);
         return;
       }
-      if (notify === sendTextMessage && config.messageTransport === 'meta') {
+      if (isWhatsAppNotifier(notify) && config.messageTransport === 'meta') {
         try {
           await sendMetaMessage(phoneNumber, 'interactive', {
             type: 'list',
@@ -465,7 +466,7 @@ const handlePendingPin = async ({ phoneNumber, user, text, notify, db = defaultP
     receiptId: result.receipt?.transactionId || standardReceipt.transactionId,
   }, locale)}\n\n${formatChannelReceiptMessage(standardReceipt)}`;
 
-  const voiceReceipt = notify === sendTextMessage
+  const voiceReceipt = isWhatsAppNotifier(notify)
     ? sendVoiceReceipt({
         phoneNumber, transaction: result.transaction, label: pending.alias, ledgerConfirmed: result.ledgerConfirmed,
       }).catch(() => {
@@ -608,7 +609,7 @@ const processMessage = async (phoneNumber, whatsappName, text, options = {}) => 
 
   if (['corridor', 'corridors'].includes(normalized)) {
     await resetUnrecognizedCount({ prisma: db, user });
-    if (notify === sendTextMessage && config.messageTransport === 'meta') {
+    if (isWhatsAppNotifier(notify) && config.messageTransport === 'meta') {
       try {
         const corridorMenu = buildCorridorSelectionMenu();
         await sendMetaMessage(phoneNumber, 'interactive', corridorMenu, AbortSignal.timeout(3000));
