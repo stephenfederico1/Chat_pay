@@ -6,6 +6,18 @@ const webhookController = require('../controllers/webhook.controller');
 const { createSep24WebhookHandler } = require('../jobs/sep24Poll.job');
 const { validateExternalPayload } = require('../common/validation');
 const { increment } = require('../observability/metrics');
+const config = require('../config/env');
+const logger = require('../utils/logger');
+
+// A Telegram-only deployment sets WHATSAPP_ENABLED=false. Keep the WhatsApp
+// webhook closed rather than silently continuing to serve Meta traffic.
+const requireWhatsAppEnabled = (req, res, next) => {
+  if (config.whatsapp?.enabled === false) {
+    logger.warn('whatsapp_webhook_rejected', { reason: 'channel_disabled' });
+    return res.sendStatus(403);
+  }
+  return next();
+};
 
 // Parse JSON bodies with a size limit, preserving the raw request body for signature verification.
 router.use(
@@ -33,7 +45,7 @@ function requestTimeout(milliseconds) {
 }
 
 // GET endpoint for webhook verification (WhatsApp).
-router.get('/', verifyWebhook, (req, res) => {
+router.get('/', requireWhatsAppEnabled, verifyWebhook, (req, res) => {
   res.status(200).send(req.query['hub.challenge']);
 });
 
@@ -43,6 +55,7 @@ router.get('/', verifyWebhook, (req, res) => {
 router.post(
   '/',
   requestTimeout(30000),
+  requireWhatsAppEnabled,
   verifyWhatsappSignature,
   validateExternalPayload('whatsapp.message'),
   webhookController.handleIncomingMessage,
@@ -58,12 +71,12 @@ router.post(
 // Handle errors from body parsing and request timeouts gracefully.
 router.use((err, req, res, next) => {
   if (err.type === 'entity.too.large') {
-    increment('sendam_webhook_body_too_large_total');
+    increment('chatpay_webhook_body_too_large_total');
     return res.status(413).json({ error: 'Request body too large' });
   }
 
   if (err.code === 'REQUEST_TIMEOUT') {
-    increment('sendam_webhook_timeout_total');
+    increment('chatpay_webhook_timeout_total');
     return res.status(err.status).json({ error: 'Request timed out' });
   }
 

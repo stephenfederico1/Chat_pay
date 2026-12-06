@@ -5,6 +5,7 @@ const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 
 const webhookRoutes = require('./routes/webhook.routes');
+const telegramRoutes = require('./routes/telegram.routes');
 const walletRoutes = require('./routes/wallet.routes');
 const adminRoutes = require('./routes/admin.routes');
 const complianceRoutes = require('./compliance/compliance.routes');
@@ -81,7 +82,7 @@ const corsOptions = {
     }
     
     if (origin === 'null') {
-      increment('sendam_cors_rejected_total', { reason: 'null_origin' });
+      increment('chatpay_cors_rejected_total', { reason: 'null_origin' });
       const err = new Error('CORS error: null origin not allowed');
       err.name = 'CorsError';
       return callback(err);
@@ -91,7 +92,7 @@ const corsOptions = {
       return callback(null, true);
     }
     
-    increment('sendam_cors_rejected_total', { reason: 'unapproved_origin' });
+    increment('chatpay_cors_rejected_total', { reason: 'unapproved_origin' });
     const err = new Error('Not allowed by CORS');
     err.name = 'CorsError';
     return callback(err);
@@ -121,7 +122,7 @@ app.use(requestMetrics);
 // Body limit breaches are safe and observable.
 app.use((err, req, res, next) => {
   if (err.type === 'entity.too.large') {
-    increment('sendam_body_limit_exceeded_total', { route: req.path });
+    increment('chatpay_body_limit_exceeded_total', { route: req.path });
     if (!res.headersSent) {
       return res.status(413).json({ error: 'payload_too_large' });
     }
@@ -174,10 +175,10 @@ app.get(['/health', '/health/ready'], async (req, res) => {
       Promise.all([prisma.$queryRaw`SELECT 1`, pingRedis(config.health.timeoutMs)]),
       new Promise((_, reject) => setTimeout(() => reject(new Error('Readiness check timed out')), config.health.timeoutMs)),
     ]);
-    increment('sendam_health_checks_total', { status: 'ok' });
+    increment('chatpay_health_checks_total', { status: 'ok' });
     res.status(200).json({ status: 'ok', db: 'connected', redis: 'connected', uptime: process.uptime(), correlationId });
   } catch (error) {
-    increment('sendam_health_checks_total', { status: 'degraded' });
+    increment('chatpay_health_checks_total', { status: 'degraded' });
     logger.error('readiness_check_failed', error);
     res.status(503).json({ status: 'degraded', db: 'unknown', redis: 'unknown', uptime: process.uptime(), correlationId });
   }
@@ -189,6 +190,9 @@ app.get('/metrics', (_req, res) => {
 
 // Routes
 app.use('/federation', federationRoutes);
+// Mounted before the WhatsApp webhook so /webhook/telegram is not parsed or
+// signature-checked by the Meta-specific router.
+app.use('/webhook/telegram', telegramRoutes);
 app.use('/webhook', webhookRoutes);
 app.use('/auth', authRoutes);
 app.use('/api/auth', authRoutes);

@@ -52,7 +52,7 @@ const processMessage = async ({ message, value }) => {
   const msgValidation = validateInboundMessage(message);
   if (!msgValidation.valid) {
     logger.warn('whatsapp_webhook_invalid_message_payload', { reason: msgValidation.reason, message });
-    increment('sendam_webhook_events_total', { status: 'invalid_schema' });
+    increment('chatpay_webhook_events_total', { status: 'invalid_schema' });
     return { outcome: OUTCOMES.INVALID };
   }
 
@@ -64,7 +64,7 @@ const processMessage = async ({ message, value }) => {
   }
 
   if (await acceptedMessages.has(message.id)) {
-    increment('sendam_webhook_events_total', { status: 'duplicate' });
+    increment('chatpay_webhook_events_total', { status: 'duplicate' });
     return { outcome: OUTCOMES.DUPLICATE };
   }
 
@@ -92,7 +92,7 @@ const processMessage = async ({ message, value }) => {
         }
         if (!claimedMessageId) {
           logger.info(`Skipping duplicate WhatsApp message ${message.id}`);
-          increment('sendam_webhook_events_total', { status: 'duplicate' });
+          increment('chatpay_webhook_events_total', { status: 'duplicate' });
           // A claiming row may belong to a concurrent request. Signal a
           // retryable response so the caller does not acknowledge prematurely.
           if (['claiming', 'failed'].includes(existing?.status)) return { outcome: OUTCOMES.CLAIMING_CONFLICT };
@@ -128,7 +128,7 @@ const processMessage = async ({ message, value }) => {
   const { totalHits } = await consume(`wa:${from}`, botWindowMs);
   if (totalHits > botMax) {
     logger.warn(`Throttling WhatsApp sender ${from} (${totalHits} msgs in window)`);
-    increment('sendam_webhook_events_total', { status: 'throttled' });
+    increment('chatpay_webhook_events_total', { status: 'throttled' });
     if (totalHits === botMax + 1) {
       sendTextMessage(from, replies.rateLimited());
     }
@@ -164,7 +164,7 @@ const processMessage = async ({ message, value }) => {
       ...(interactiveReply ? { interactive: interactiveReply } : {}),
     }, options);
   } catch (queueError) {
-    increment('sendam_webhook_events_total', { status: 'failed' });
+    increment('chatpay_webhook_events_total', { status: 'failed' });
     logger.error('webhook_enqueue_error', { messageId: message.id, message: queueError.message });
     captureException(queueError, { source: 'webhook', messageId: message.id });
     // Preserve a recoverable durable state. A later Meta delivery atomically
@@ -181,7 +181,7 @@ const processMessage = async ({ message, value }) => {
     return { outcome: OUTCOMES.FAILED, error: queueError };
   }
 
-  increment('sendam_webhook_events_total', { status: 'enqueued' });
+  increment('chatpay_webhook_events_total', { status: 'enqueued' });
   if (claimedMessageId) {
     await prisma.processedMessage.updateMany({
       where: { messageId: claimedMessageId, status: 'claiming' },
@@ -207,13 +207,13 @@ const processMessage = async ({ message, value }) => {
  * The POST signature is verified upstream (verifyWhatsappSignature middleware).
  */
 const handleIncomingMessage = async (req, res) => {
-  increment('sendam_webhook_events_total', { status: 'received' });
+  increment('chatpay_webhook_events_total', { status: 'received' });
   try {
     const body = req.body;
     const envelopeValidation = validateWebhookEnvelope(body);
     if (!envelopeValidation.valid) {
       logger.warn('whatsapp_webhook_invalid_envelope', { reason: envelopeValidation.reason });
-      increment('sendam_webhook_events_total', { status: 'invalid_schema' });
+      increment('chatpay_webhook_events_total', { status: 'invalid_schema' });
       return res.status(200).send('EVENT_RECEIVED');
     }
 
@@ -251,7 +251,7 @@ const handleIncomingMessage = async (req, res) => {
             if (!statusValidation.valid) {
               // A payload that will never parse must not be retried forever.
               logger.warn('whatsapp_webhook_invalid_status_entry', { reason: statusValidation.reason, statusEntry });
-              increment('sendam_webhook_events_total', { status: 'invalid_schema' });
+              increment('chatpay_webhook_events_total', { status: 'invalid_schema' });
               continue;
             }
             wellFormed.push(statusEntry);
@@ -270,10 +270,10 @@ const handleIncomingMessage = async (req, res) => {
             }
 
             if (ingestion.failed.length > 0) {
-              increment('sendam_webhook_events_total', { status: 'inbox_unavailable' });
+              increment('chatpay_webhook_events_total', { status: 'inbox_unavailable' });
               statusIngestionFailed = true;
             } else {
-              increment('sendam_webhook_events_total', { status: 'status_ingested' });
+              increment('chatpay_webhook_events_total', { status: 'status_ingested' });
               // Best-effort inline drain so the common case stays prompt. A
               // failure here is not fatal: the event is already durable and
               // the background drain will retry it.
@@ -316,18 +316,18 @@ const handleIncomingMessage = async (req, res) => {
     if (statusIngestionFailed) {
       // Bounded refusal: 503 asks the provider to redeliver. Acknowledging
       // here would tell Meta the evidence was accepted when it was not.
-      increment('sendam_webhook_events_total', { status: 'failed' });
+      increment('chatpay_webhook_events_total', { status: 'failed' });
       if (!res.headersSent) return res.status(503).send('INBOX_UNAVAILABLE');
     }
 
     if (retryableFailure) {
-      increment('sendam_webhook_events_total', { status: 'failed' });
+      increment('chatpay_webhook_events_total', { status: 'failed' });
       if (!res.headersSent) return res.status(503).send('QUEUE_UNAVAILABLE');
     }
 
     return res.status(200).send('EVENT_RECEIVED');
   } catch (error) {
-    increment('sendam_webhook_events_total', { status: 'failed' });
+    increment('chatpay_webhook_events_total', { status: 'failed' });
     logger.error('webhook_processing_error', error);
     captureException(error, { source: 'webhook' });
     if (!res.headersSent) return res.status(503).send('QUEUE_UNAVAILABLE');
