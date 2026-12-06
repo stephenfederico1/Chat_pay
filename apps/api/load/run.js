@@ -34,7 +34,7 @@ const main = async (argv) => {
   const pinPepper = process.env.PIN_PEPPER || process.env.JWT_SECRET || 'development-only-pin-pepper';
 
   if (!options.json) {
-    process.stdout.write(`\nSendAm load harness → ${url.origin}${isLocal ? ' (local)' : ' (REMOTE)'}\n`);
+    process.stdout.write(`\nChatPay load harness → ${url.origin}${isLocal ? ' (local)' : ' (REMOTE)'}\n`);
     if (!appSecret) {
       process.stdout.write(
         '  WHATSAPP_APP_SECRET is unset: webhook payloads are sent unsigned, which the\n'

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 /**
- * Validates the OpenAPI specification for SendAm REST API (#161).
+ * Validates the OpenAPI specification for ChatPay REST API (#161).
  */
 const validateOpenApiSpec = (specPath = path.join(__dirname, '../openapi.json')) => {
   if (!fs.existsSync(specPath)) {

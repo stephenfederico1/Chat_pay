@@ -30,7 +30,7 @@ const DEFAULT_WASM_PATH = path.join(
   'target',
   'wasm32v1-none',
   'release',
-  'sendam_smart_wallet.wasm',
+  'chatpay_smart_wallet.wasm',
 );
 
 /**
@@ -151,13 +151,13 @@ const optimizeContractWasm = ({
  *
  * @param {Buffer} wasmBuffer
  * @param {string} networkPassphrase
- * @param {string} [salt='sendam-smart-wallet-factory']
+ * @param {string} [salt='chatpay-smart-wallet-factory']
  * @returns {{ contractId: string, wasmHash: string }}
  */
 const deriveDeterministicContractId = (
   wasmBuffer,
   networkPassphrase,
-  salt = 'sendam-smart-wallet-factory',
+  salt = 'chatpay-smart-wallet-factory',
 ) => {
   const wasmHashBuf = crypto.createHash('sha256').update(wasmBuffer).digest();
   const contractHashBuf = crypto

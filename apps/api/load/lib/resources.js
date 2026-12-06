@@ -16,10 +16,10 @@
 
 const DEFAULT_INTERVAL_MS = 500;
 
-/** Pulls `sendam_process_resident_memory_bytes` out of the Prometheus text format. */
+/** Pulls `chatpay_process_resident_memory_bytes` out of the Prometheus text format. */
 const parseResidentMemory = (text) => {
   for (const line of text.split('\n')) {
-    if (line.startsWith('sendam_process_resident_memory_bytes ')) {
+    if (line.startsWith('chatpay_process_resident_memory_bytes ')) {
       const value = Number(line.split(' ')[1]);
       return Number.isFinite(value) ? value : null;
     }

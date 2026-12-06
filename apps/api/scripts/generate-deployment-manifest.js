@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // generate-deployment-manifest.js
-// Generates a signed deployment manifest for SendAm deployments.
+// Generates a signed deployment manifest for ChatPay deployments.
 // Usage:
 //   node scripts/generate-deployment-manifest.js --environment production --release v1.2.3 --output deployment-manifest.json
 //   MANIFEST_SIGNING_SECRET=<secret> node scripts/generate-deployment-manifest.js

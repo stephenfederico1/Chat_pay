@@ -29,7 +29,7 @@ const DEFAULT_OUT = path.join(REPO_ROOT, 'reports', 'a11y', 'accessibility-repor
 const EXPECTED_APPS = ['admin', 'landing'];
 
 function parseArgs(argv) {
-  const args = { dir: DEFAULT_REPORT_DIR, out: DEFAULT_OUT, title: 'SendAm Accessibility Compliance Report', strict: false };
+  const args = { dir: DEFAULT_REPORT_DIR, out: DEFAULT_OUT, title: 'ChatPay Accessibility Compliance Report', strict: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--dir') args.dir = path.resolve(argv[++i] || '');

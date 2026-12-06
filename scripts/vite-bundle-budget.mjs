@@ -9,7 +9,7 @@
 export function enforceEntryChunkBudget({ maxEntryKb = 250 } = {}) {
   const maxBytes = maxEntryKb * 1024;
   return {
-    name: 'sendam-entry-chunk-budget',
+    name: 'chatpay-entry-chunk-budget',
     apply: 'build',
     generateBundle(_outputOptions, bundle) {
       const violations = [];

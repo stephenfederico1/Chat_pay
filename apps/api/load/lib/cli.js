@@ -73,7 +73,7 @@ const parseArgs = (argv) => {
 };
 
 const usage = () => `
-SendAm load harness — repeatable capacity tests for payment-critical paths.
+ChatPay load harness — repeatable capacity tests for payment-critical paths.
 
 Usage:
   npm run load --workspace=apps/api -- [options]

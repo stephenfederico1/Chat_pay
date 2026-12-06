@@ -1,9 +1,9 @@
 {
-  "name": "sendam",
+  "name": "chatpay",
   "version": "1.0.0",
   "license": "MIT",
-  "description": "SendAm - WhatsApp-based Stellar payment MVP",
-  "homepage": "https://send-am-web.vercel.app/",
+  "description": "ChatPay - Chat-first Stellar payments over WhatsApp and Telegram",
+  "homepage": "https://chatpay.app/",
   "workspaces": [
     "apps/*",
     "packages/*"
