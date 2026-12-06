@@ -41,8 +41,32 @@ const validateEnv = (config) => {
     problems.push('ADMIN_BOOTSTRAP_EMAIL must be set while ADMIN_PASSWORD legacy bootstrap is enabled.');
   }
 
-  if (config.isProduction && !config.whatsapp.appSecret) {
+  const defaultChannel = config.defaultChannel || 'whatsapp';
+  const whatsappEnabled = config.whatsapp?.enabled !== false;
+  const telegramEnabled = Boolean(config.telegram?.enabled);
+
+  if (!['whatsapp', 'telegram'].includes(defaultChannel)) {
+    problems.push(`DEFAULT_CHANNEL must be 'whatsapp' or 'telegram' (got '${config.defaultChannel}').`);
+  }
+
+  if (!whatsappEnabled && !telegramEnabled) {
+    problems.push('At least one messaging channel must be enabled (WHATSAPP_ENABLED or TELEGRAM_BOT_TOKEN).');
+  }
+
+  if (config.isProduction && whatsappEnabled && !config.whatsapp.appSecret) {
     problems.push('WHATSAPP_APP_SECRET must be set in production — without it, inbound webhook signatures cannot be verified.');
+  }
+
+  if (telegramEnabled) {
+    if (!config.telegram.token) {
+      problems.push('TELEGRAM_BOT_TOKEN must be set when the Telegram channel is enabled.');
+    }
+    if (config.isProduction && !config.telegram.webhookSecret) {
+      problems.push('TELEGRAM_WEBHOOK_SECRET must be set in production — without it, inbound Telegram updates cannot be authenticated.');
+    }
+    if (config.telegram.webhookSecret && config.telegram.webhookSecret.length < 16) {
+      problems.push('TELEGRAM_WEBHOOK_SECRET must be at least 16 characters.');
+    }
   }
 
   if (config.isProduction) {
@@ -63,7 +87,7 @@ const validateEnv = (config) => {
     }
   }
 
-  if (config.isProduction && config.messageTransport === 'meta') {
+  if (config.isProduction && config.messageTransport === 'meta' && whatsappEnabled) {
     const requiredWhatsApp = [
       ['WHATSAPP_TOKEN', config.whatsapp?.token],
       ['WHATSAPP_PHONE_NUMBER_ID', config.whatsapp?.phoneNumberId],

@@ -31,6 +31,10 @@ module.exports = {
   databaseUrl: process.env.DATABASE_URL,
   databaseCa: process.env.DATABASE_CA,
   messageTransport: process.env.MESSAGE_TRANSPORT || 'meta',
+  // Which channel a recipient resolves to when no explicit channel is known.
+  // `telegram` makes ChatPay Telegram-first; `whatsapp` preserves the original
+  // behaviour. Per-user history still wins once a ChannelIdentity exists.
+  defaultChannel: (process.env.DEFAULT_CHANNEL || 'whatsapp').toLowerCase(),
   encryptionKey: process.env.ENCRYPTION_KEY,
   activeKeyVersion: process.env.ACTIVE_KEY_VERSION || 'v1',
   kmsKeyVersions: process.env.KMS_KEY_VERSIONS ? JSON.parse(process.env.KMS_KEY_VERSIONS) : null,
@@ -46,7 +50,7 @@ module.exports = {
       token: process.env.VAULT_TOKEN || null,
       namespace: process.env.VAULT_NAMESPACE || null,
       mount: process.env.VAULT_TRANSIT_MOUNT || 'transit',
-      keyName: process.env.VAULT_TRANSIT_KEY || 'sendam-wallet-key',
+      keyName: process.env.VAULT_TRANSIT_KEY || 'chatpay-wallet-key',
       timeoutMs: Number(process.env.VAULT_TIMEOUT_MS || 5000),
       tokenRenewThresholdSec: Number(process.env.VAULT_TOKEN_RENEW_THRESHOLD_SEC || 300),
     },
@@ -71,16 +75,20 @@ module.exports = {
     sessionTtlHours: Number(process.env.ADMIN_SESSION_TTL_HOURS || 12),
   },
   whatsapp: {
-    token: process.env.WHATSPPP_TOKEN,
-    phoneNumberId: process.env.WHATSPPP_PHONE_NUMBER_ID,
-    verifyToken: process.env.WHATSPPP_VERIFY_TOKEN,
-    appSecret: (process.env.WHATSPPP_APP_SECRET || '').split(',')[0]?.trim(),
-    appSecrets: (process.env.WHATSPP_APP_SECRET || '')
+    // Enabled by default to preserve the original Chat-first deployment.
+    enabled: process.env.WHATSAPP_ENABLED
+      ? process.env.WHATSAPP_ENABLED === 'true'
+      : true,
+    token: process.env.WHATSAPP_TOKEN,
+    phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID,
+    verifyToken: process.env.WHATSAPP_VERIFY_TOKEN,
+    appSecret: (process.env.WHATSAPP_APP_SECRET || '').split(',')[0]?.trim(),
+    appSecrets: (process.env.WHATSAPP_APP_SECRET || '')
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean),
-    callbackUrl: process.env.WHATSPPP_CALLBACK_URL,
-    businessAccountId: process.env.WHATSPPP_BUSINESS_ACCOUNT_ID,
+    callbackUrl: process.env.WHATSAPP_CALLBACK_URL,
+    businessAccountId: process.env.WHATSAPP_BUSINESS_ACCOUNT_ID,
     graphApiVersion: process.env.META_GRAPH_API_VERSION,
     connectTimeoutMs: Number(process.env.WHATSAPP_CONNECT_TIMEOUT_MS || 10000),
     responseTimeoutMs: Number(process.env.WHATSAPP_RESPONSE_TIMEOUT_MS || 10000),
@@ -91,6 +99,24 @@ module.exports = {
     // automatic fallback (free-form send, as before).
     fallbackTemplateName: process.env.WHATSAPP_FALLBACK_TEMPLATE_NAME || null,
     fallbackTemplateLanguage: process.env.WHATSAPP_FALLBACK_TEMPLATE_LANGUAGE || 'en',
+  },
+  telegram: {
+    // Enabled automatically when a bot token is present, unless explicitly
+    // turned off. The webhook route itself is always mounted; the middleware
+    // rejects requests when the channel is disabled.
+    enabled: process.env.TELEGRAM_ENABLED
+      ? process.env.TELEGRAM_ENABLED === 'true'
+      : Boolean(process.env.TELEGRAM_BOT_TOKEN),
+    token: process.env.TELEGRAM_BOT_TOKEN || null,
+    // Telegram sends this value back in X-Telegram-Bot-Api-Secret-Token.
+    webhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET || null,
+    botUsername: process.env.TELEGRAM_BOT_USERNAME || null,
+    apiBaseUrl: process.env.TELEGRAM_API_BASE_URL || 'https://api.telegram.org',
+    timeoutMs: Number(process.env.TELEGRAM_TIMEOUT_MS || 10000),
+    maxRetries: Number(process.env.TELEGRAM_SEND_MAX_RETRIES || 2),
+    retryBaseDelayMs: Number(process.env.TELEGRAM_SEND_RETRY_BASE_DELAY_MS || 300),
+    // Telegram's hard per-message limit is 4096 characters.
+    maxMessageLength: Number(process.env.TELEGRAM_MAX_MESSAGE_LENGTH || 4000),
   },
   limits: {
     maxSendAmount: Number(process.env.MAX_SEND_AMOUNT || 1000),
@@ -176,11 +202,11 @@ module.exports = {
   // Per-customer WhatsApp message ordering (issue #157). See
   // queues/ordering.service.js for how these are used.
   whatsappOrdering: {
-    requeueDelayMs: Number(process.env.WHATSPPP_ORDER_REQUEUE_DELAY_MS || 250),
-    maxRequeues: Number(process.env.WHATSPPP_ORDER_MAX_REQUEUES || 40),
+    requeueDelayMs: Number(process.env.WHATSAPP_ORDER_REQUEUE_DELAY_MS || 250),
+    maxRequeues: Number(process.env.WHATSAPP_ORDER_MAX_REQUEUES || 40),
   },
   observability: {
-    serviceName: process.env.SERVICE_NAME || 'sendam-api',
+    serviceName: process.env.SERVICE_NAME || 'chatpay-api',
     release: process.env.RELEASE_SHA,
     metricsToken: process.env.METRICS_TOKEN,
     errorMonitorWebhookUrl: process.env.ERROR_MONITOR_WEBHOOK_URL,
@@ -286,7 +312,7 @@ module.exports = {
     // `{ip}` returning ip-api.com-shaped JSON. Sends user IPs to that service.
     riskIpLookupUrl: process.env.RISK_IP_LOOKUP_URL || null,
     smileId: {
-      partnerId: process.env.SMILE_ID_PARTLNER_ID,
+      partnerId: process.env.SMILE_ID_PARTNER_ID,
       apiKey: process.env.SMILE_ID_API_KEY,
       callbackUrl: process.env.SMILE_ID_CALLBACK_URL,
       baseUrl: process.env.SMILE_ID_BASE_URL || (
