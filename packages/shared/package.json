@@ -1,9 +1,9 @@
 {
-  "name": "@sendam/shared",
+  "name": "@chatpay/shared",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Shared UI and utilities for the SendAm web apps",
+  "description": "Shared UI and utilities for the ChatPay web apps",
   "scripts": {
     "test": "vitest run --config vitest.config.js"
   },

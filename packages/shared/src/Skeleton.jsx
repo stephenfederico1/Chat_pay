@@ -1,6 +1,6 @@
 import React from 'react';
 
-const SHIMMER_STYLE_ID = 'sendam-skeleton-shimmer-styles';
+const SHIMMER_STYLE_ID = 'chatpay-skeleton-shimmer-styles';
 
 /**
  * Injects keyframe styles once into document head for the shimmer animation.
@@ -12,7 +12,7 @@ function ensureShimmerStyles() {
   const styleEl = document.createElement('style');
   styleEl.id = SHIMMER_STYLE_ID;
   styleEl.textContent = `
-    @keyframes sendam-skeleton-shimmer {
+    @keyframes chatpay-skeleton-shimmer {
       0% {
         transform: translateX(-100%);
       }
@@ -99,7 +99,7 @@ export default function Skeleton({
           aria-hidden="true"
           className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 dark:via-white/10 to-transparent pointer-events-none"
           style={{
-            animation: 'sendam-skeleton-shimmer 1.5s infinite linear',
+            animation: 'chatpay-skeleton-shimmer 1.5s infinite linear',
           }}
         />
       )}

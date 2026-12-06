@@ -122,7 +122,7 @@ function serializeLogs() {
  * Downloads the buffered logs as a JSON file so an operator can attach it to
  * a support ticket. Does nothing outside a browser.
  *
- * @param {string} [filename] - defaults to sendam-logs-<timestamp>.json
+ * @param {string} [filename] - defaults to chatpay-logs-<timestamp>.json
  * @returns {string|null} the filename used, or null when no download happened
  */
 function downloadLogs(filename) {
@@ -131,7 +131,7 @@ function downloadLogs(filename) {
     return null;
   }
   const name = filename ||
-    `sendam-logs-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+    `chatpay-logs-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
   const blob = new Blob([serializeLogs()], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');

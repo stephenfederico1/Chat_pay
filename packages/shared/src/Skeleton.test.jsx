@@ -5,14 +5,14 @@ import Skeleton from './Skeleton.jsx';
 
 describe('Skeleton', () => {
   beforeEach(() => {
-    const existingStyle = document.getElementById('sendam-skeleton-shimmer-styles');
+    const existingStyle = document.getElementById('chatpay-skeleton-shimmer-styles');
     if (existingStyle) {
       existingStyle.remove();
     }
   });
 
   afterEach(() => {
-    const existingStyle = document.getElementById('sendam-skeleton-shimmer-styles');
+    const existingStyle = document.getElementById('chatpay-skeleton-shimmer-styles');
     if (existingStyle) {
       existingStyle.remove();
     }
@@ -29,9 +29,9 @@ describe('Skeleton', () => {
     expect(el.className).toContain('overflow-hidden');
 
     // Keyframes style injected
-    const styleEl = document.getElementById('sendam-skeleton-shimmer-styles');
+    const styleEl = document.getElementById('chatpay-skeleton-shimmer-styles');
     expect(styleEl).not.toBeNull();
-    expect(styleEl.textContent).toContain('sendam-skeleton-shimmer');
+    expect(styleEl.textContent).toContain('chatpay-skeleton-shimmer');
   });
 
   it('renders text variant with typography classes', () => {
