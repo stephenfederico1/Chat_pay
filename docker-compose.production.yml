@@ -1,13 +1,13 @@
-name: sendam-production
+name: chatpay-production
 
 x-app: &app
-  image: sendam-api:production
+  image: chatpay-api:production
   build:
     context: .
     dockerfile: deploy/Dockerfile
   profiles: [app]
   env_file:
-    - path: ${SENDAM_API_ENV_FILE:-./apps/api/.env}
+    - path: ${CHATPAY_API_ENV_FILE:-./apps/api/.env}
       required: false
   restart: unless-stopped
   init: true
@@ -25,7 +25,7 @@ services:
   api:
     <<: *app
     ports:
-      - '127.0.0.1:${SENDAM_API_PORT:-3002}:3002'
+      - '127.0.0.1:${CHATPAY_API_PORT:-3002}:3002'
     environment:
       PORT: '3002'
     healthcheck:
@@ -43,13 +43,13 @@ services:
     restart: unless-stopped
     stop_grace_period: 60s
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-sendam}
+      POSTGRES_USER: ${POSTGRES_USER:-chatpay}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the deployment secret store}
-      POSTGRES_DB: ${POSTGRES_DB:-sendam}
+      POSTGRES_DB: ${POSTGRES_DB:-chatpay}
       POSTGRES_INITDB_ARGS: --data-checksums --encoding=UTF8
     volumes:
-      - sendam_postgres_data:/var/lib/postgresql/data
-      - sendam_postgres_backups:/backups
+      - chatpay_postgres_data:/var/lib/postgresql/data
+      - chatpay_postgres_backups:/backups
     networks:
       - database
     healthcheck:
@@ -79,5 +79,5 @@ networks:
     internal: true
 
 volumes:
-  sendam_postgres_data:
-  sendam_postgres_backups:
+  chatpay_postgres_data:
+  chatpay_postgres_backups:

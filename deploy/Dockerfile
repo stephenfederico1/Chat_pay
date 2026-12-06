@@ -13,7 +13,7 @@ FROM manifests AS development
 RUN npm ci --no-audit --no-fund && npm cache clean --force
 COPY apps/api/prisma apps/api/prisma
 COPY apps/api/prisma.config.ts apps/api/
-RUN DATABASE_URL=postgresql://localhost/sendam npm run prisma:generate --workspace=apps/api
+RUN DATABASE_URL=postgresql://localhost/chatpay npm run prisma:generate --workspace=apps/api
 
 FROM node:22-alpine3.23 AS production-dependencies
 WORKDIR /app

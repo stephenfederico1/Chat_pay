@@ -1,245 +1,245 @@
 groups:
-  - name: sendam-production
+  - name: chatpay-production
     rules:
-      - alert: SendAmApiDown
-        expr: up{job="sendam-api"} == 0
+      - alert: ChatPayApiDown
+        expr: up{job="chatpay-api"} == 0
         for: 2m
         labels:
           severity: critical
-          service: sendam-api
+          service: chatpay-api
         annotations:
-          summary: SendAm API metrics target is down
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#api-down
+          summary: ChatPay API metrics target is down
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#api-down
 
-      - alert: SendAmWorkerDown
-        expr: absent(up{job="sendam-worker"}) or up{job="sendam-worker"} == 0
+      - alert: ChatPayWorkerDown
+        expr: absent(up{job="chatpay-worker"}) or up{job="chatpay-worker"} == 0
         for: 2m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: No SendAm worker metrics target is reachable
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#worker-unhealthy
+          summary: No ChatPay worker metrics target is reachable
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#worker-unhealthy
 
-      - alert: SendAmWorkerNotReady
-        expr: sendam_worker_ready == 0
+      - alert: ChatPayWorkerNotReady
+        expr: chatpay_worker_ready == 0
         for: 2m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: A SendAm worker has lost Redis, database, processor, or heartbeat readiness
+          summary: A ChatPay worker has lost Redis, database, processor, or heartbeat readiness
 
-      - alert: SendAmWorkerHeartbeatStale
-        expr: time() - sendam_worker_last_heartbeat_timestamp_seconds > 90
+      - alert: ChatPayWorkerHeartbeatStale
+        expr: time() - chatpay_worker_last_heartbeat_timestamp_seconds > 90
         for: 1m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: A SendAm worker heartbeat is stale
+          summary: A ChatPay worker heartbeat is stale
 
-      - alert: SendAmQueueLagHigh
-        expr: max by (queue) (sendam_queue_oldest_job_age_seconds) > 120
+      - alert: ChatPayQueueLagHigh
+        expr: max by (queue) (chatpay_queue_oldest_job_age_seconds) > 120
         for: 5m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: A SendAm queue has been waiting for more than two minutes
+          summary: A ChatPay queue has been waiting for more than two minutes
 
-      - alert: SendAmQueueStalled
-        expr: sum by (queue) (increase(sendam_queue_stalled_jobs_total[10m])) > 0
+      - alert: ChatPayQueueStalled
+        expr: sum by (queue) (increase(chatpay_queue_stalled_jobs_total[10m])) > 0
         for: 1m
         labels:
           severity: warning
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: BullMQ reported a stalled SendAm job
+          summary: BullMQ reported a stalled ChatPay job
 
-      - alert: SendAmDepositSweepStale
-        expr: sendam_deposit_sweep_age_seconds < 0 or sendam_deposit_sweep_age_seconds > 120
+      - alert: ChatPayDepositSweepStale
+        expr: chatpay_deposit_sweep_age_seconds < 0 or chatpay_deposit_sweep_age_seconds > 120
         for: 3m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
           summary: The deposit sweep has not completed successfully
 
-      - alert: SendAmHighHttpErrorRate
+      - alert: ChatPayHighHttpErrorRate
         expr: |
-          sum(rate(sendam_http_requests_total{status_code=~"5.."}[5m]))
+          sum(rate(chatpay_http_requests_total{status_code=~"5.."}[5m]))
           /
-          clamp_min(sum(rate(sendam_http_requests_total[5m])), 0.001)
+          clamp_min(sum(rate(chatpay_http_requests_total[5m])), 0.001)
           > 0.05
         for: 10m
         labels:
           severity: critical
-          service: sendam-api
+          service: chatpay-api
         annotations:
-          summary: SendAm HTTP 5xx rate exceeds 5%
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#high-http-error-rate
+          summary: ChatPay HTTP 5xx rate exceeds 5%
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#high-http-error-rate
 
-      - alert: SendAmHighLatency
+      - alert: ChatPayHighLatency
         expr: |
           histogram_quantile(
             0.95,
-            sum by (le) (rate(sendam_http_request_duration_seconds_bucket[10m]))
+            sum by (le) (rate(chatpay_http_request_duration_seconds_bucket[10m]))
           ) > 2
         for: 10m
         labels:
           severity: warning
-          service: sendam-api
+          service: chatpay-api
         annotations:
-          summary: SendAm p95 HTTP latency exceeds 2 seconds
+          summary: ChatPay p95 HTTP latency exceeds 2 seconds
 
-      - alert: SendAmUnhandledExceptions
-        expr: sum(increase(sendam_exceptions_total[5m])) > 2
+      - alert: ChatPayUnhandledExceptions
+        expr: sum(increase(chatpay_exceptions_total[5m])) > 2
         for: 1m
         labels:
           severity: critical
-          service: sendam-api
+          service: chatpay-api
         annotations:
-          summary: SendAm is reporting repeated exceptions
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#exception-spike
+          summary: ChatPay is reporting repeated exceptions
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#exception-spike
 
-      - alert: SendAmQueueFailures
-        expr: sum(increase(sendam_queue_jobs_total{status="failed"}[10m])) > 5
+      - alert: ChatPayQueueFailures
+        expr: sum(increase(chatpay_queue_jobs_total{status="failed"}[10m])) > 5
         for: 5m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: SendAm background jobs are repeatedly failing
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#queue-failures
+          summary: ChatPay background jobs are repeatedly failing
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#queue-failures
 
-      - alert: SendAmDatabaseHealthDegraded
-        expr: increase(sendam_health_checks_total{status="degraded"}[5m]) > 0
+      - alert: ChatPayDatabaseHealthDegraded
+        expr: increase(chatpay_health_checks_total{status="degraded"}[5m]) > 0
         for: 1m
         labels:
           severity: critical
-          service: sendam-api
+          service: chatpay-api
         annotations:
-          summary: SendAm database health checks are failing
+          summary: ChatPay database health checks are failing
 
-      - alert: SendAmRedisDisconnected
-        expr: sendam_redis_status == 0
+      - alert: ChatPayRedisDisconnected
+        expr: chatpay_redis_status == 0
         for: 2m
         labels:
           severity: critical
-          service: sendam-redis
+          service: chatpay-redis
         annotations:
-          summary: SendAm Redis is disconnected and work is being queued/buffered
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#redis-disconnected
+          summary: ChatPay Redis is disconnected and work is being queued/buffered
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#redis-disconnected
 
-      - alert: SendAmRedisRecovery
-        expr: increase(sendam_redis_disconnect_recovered_total[5m]) > 0
+      - alert: ChatPayRedisRecovery
+        expr: increase(chatpay_redis_disconnect_recovered_total[5m]) > 0
         for: 0m
         labels:
           severity: info
-          service: sendam-redis
+          service: chatpay-redis
         annotations:
-          summary: SendAm Redis has recovered after an outage
+          summary: ChatPay Redis has recovered after an outage
 
-      - alert: SendAmRedisFailover
-        expr: increase(sendam_redis_failovers_total[5m]) > 0
+      - alert: ChatPayRedisFailover
+        expr: increase(chatpay_redis_failovers_total[5m]) > 0
         for: 0m
         labels:
           severity: warning
-          service: sendam-redis
+          service: chatpay-redis
         annotations:
-          summary: SendAm Redis failed over to a new master node
+          summary: ChatPay Redis failed over to a new master node
 
-      - alert: SendAmRedisRetriesExhausted
-        expr: increase(sendam_redis_retries_exhausted_total[10m]) > 0
+      - alert: ChatPayRedisRetriesExhausted
+        expr: increase(chatpay_redis_retries_exhausted_total[10m]) > 0
         for: 1m
         labels:
           severity: critical
-          service: sendam-redis
+          service: chatpay-redis
         annotations:
-          summary: SendAm Redis reconnect budget exhausted; ensure Redis is reachable
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#redis-disconnected
+          summary: ChatPay Redis reconnect budget exhausted; ensure Redis is reachable
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#redis-disconnected
 
-      - alert: SendAmQueueInlineFallback
-        expr: increase(sendam_queue_inline_fallback_total[10m]) > 0
+      - alert: ChatPayQueueInlineFallback
+        expr: increase(chatpay_queue_inline_fallback_total[10m]) > 0
         for: 5m
         labels:
           severity: critical
-          service: sendam-api
+          service: chatpay-api
         annotations:
-          summary: SendAm jobs are running inline instead of durably queued (Redis unavailable)
+          summary: ChatPay jobs are running inline instead of durably queued (Redis unavailable)
 
-      - alert: SendAmQueueBacklogWarning
-        expr: sum by (queue) (sendam_queue_backlog_size) > 50
+      - alert: ChatPayQueueBacklogWarning
+        expr: sum by (queue) (chatpay_queue_backlog_size) > 50
         for: 5m
         labels:
           severity: warning
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: SendAm queue {{ $labels.queue }} backlog exceeds 50 jobs
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#queue-backlog
+          summary: ChatPay queue {{ $labels.queue }} backlog exceeds 50 jobs
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#queue-backlog
 
-      - alert: SendAmQueueBacklogCritical
-        expr: sum by (queue) (sendam_queue_backlog_size) > 200
+      - alert: ChatPayQueueBacklogCritical
+        expr: sum by (queue) (chatpay_queue_backlog_size) > 200
         for: 2m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: SendAm queue {{ $labels.queue }} backlog exceeds critical threshold (200 jobs)
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#queue-backlog
+          summary: ChatPay queue {{ $labels.queue }} backlog exceeds critical threshold (200 jobs)
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#queue-backlog
 
-      - alert: SendAmQueueJobLagHigh
-        expr: sum by (queue) (sendam_queue_lag_seconds) > 300
+      - alert: ChatPayQueueJobLagHigh
+        expr: sum by (queue) (chatpay_queue_lag_seconds) > 300
         for: 5m
         labels:
           severity: warning
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: SendAm queue {{ $labels.queue }} oldest job processing lag exceeds 5 minutes
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#queue-lag
+          summary: ChatPay queue {{ $labels.queue }} oldest job processing lag exceeds 5 minutes
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#queue-lag
 
-      - alert: SendAmDeadLetterQueueGrowing
-        expr: sum(increase(sendam_dlq_moves_total[5m])) > 0
+      - alert: ChatPayDeadLetterQueueGrowing
+        expr: sum(increase(chatpay_dlq_moves_total[5m])) > 0
         for: 0m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: SendAm dead-letter queue is receiving failed poison message jobs
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#dead-letter-queue
+          summary: ChatPay dead-letter queue is receiving failed poison message jobs
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#dead-letter-queue
 
       # ── Alert delivery self-test (issue #228) ─────────────────────────────
       # These rules fire when the continuous alert-delivery test mechanism has
       # not successfully verified end-to-end alert delivery within the expected
       # window. A firing rule means alerting itself may be broken — this should
       # be treated as a high-priority incident.
-      - alert: SendAmAlertDeliveryTestMissed
+      - alert: ChatPayAlertDeliveryTestMissed
         expr: |
-          (time() - sendam_alert_delivery_test_last_success_timestamp_seconds) > 1800
+          (time() - chatpay_alert_delivery_test_last_success_timestamp_seconds) > 1800
         for: 5m
         labels:
           severity: critical
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: SendAm alert delivery test has not succeeded in the past 30 minutes
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#alert-delivery-test
+          summary: ChatPay alert delivery test has not succeeded in the past 30 minutes
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#alert-delivery-test
 
-      - alert: SendAmAlertDeliveryTestFailing
+      - alert: ChatPayAlertDeliveryTestFailing
         expr: |
-          increase(sendam_alert_delivery_test_failures_total[30m]) > 2
+          increase(chatpay_alert_delivery_test_failures_total[30m]) > 2
         for: 5m
         labels:
           severity: warning
-          service: sendam-worker
+          service: chatpay-worker
         annotations:
-          summary: SendAm alert delivery tests are repeatedly failing
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#alert-delivery-test
+          summary: ChatPay alert delivery tests are repeatedly failing
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#alert-delivery-test
 
       # Stellar submission health. The ratio is only evaluated when at least
       # five transactions were attempted in the window, so a single failure
       # on a quiet system does not page.
-      - alert: SendAmStellarSubmissionFailureRateHigh
+      - alert: ChatPayStellarSubmissionFailureRateHigh
         expr: |
           (
             sum(rate(stellar_tx_result_total{result="fail"}[5m]))
@@ -249,7 +249,7 @@ groups:
         for: 1m
         labels:
           severity: critical
-          service: sendam-api
+          service: chatpay-api
         annotations:
           summary: More than 2% of Stellar transaction submissions failed over the last 5 minutes
-          runbook_url: https://github.com/EF-CHAIN/SendAm/blob/main/docs/OBSERVABILITY.md#stellar-submission-failures
+          runbook_url: https://github.com/stephenfederico1/Chat_pay/blob/main/docs/OBSERVABILITY.md#stellar-submission-failures
