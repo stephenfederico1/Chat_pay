@@ -35,6 +35,7 @@ model User {
   kycProfile    KycProfile?
   voiceCommands VoiceCommand[]
   notifications Notification[]
+  channelIdentities ChannelIdentity[]
   recurringPayments RecurringPayment[]
   quotes        Quote[]
   restSessions  RestSession[]
@@ -64,6 +65,30 @@ model User {
   @@index([anonymizedAt])
   @@index([createdAt, id])
   @@index([deactivatedAt])
+}
+
+// Maps a messaging channel's own identifier (a WhatsApp phone number or a
+// Telegram chat id) to the single phone-based ChatPay identity that owns the
+// wallet. A user can hold one identity per channel, which is what lets the same
+// wallet be driven from either WhatsApp or Telegram. The phone number itself
+// is never taken from an untrusted text message: it comes from the provider
+// (Meta's wa_id, or a Telegram contact card whose user_id matches the sender).
+model ChannelIdentity {
+  id          String   @id @default(cuid())
+  channel     String // 'whatsapp' | 'telegram'
+  externalId  String // wa phone in E.164, or Telegram chat id as a string
+  userId      String
+  displayName String?
+  metadata    Json     @default("{}")
+  lastSeenAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([channel, externalId])
+  @@index([userId, channel])
+  @@index([channel, lastSeenAt])
 }
 
 model Sep10Challenge {
