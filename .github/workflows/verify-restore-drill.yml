@@ -72,7 +72,7 @@ jobs:
         run: |
           if [ -n "$ALERT_WEBHOOK_URL" ]; then
             curl -fsS -X POST -H 'content-type: application/json' \
-              --data "{\"text\":\"SendAm restore verification drill failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\"}" \
+              --data "{\"text\":\"ChatPay restore verification drill failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\"}" \
               "$ALERT_WEBHOOK_URL"
           else
             echo "No RESTORE_DRILL_ALERT_WEBHOOK_URL configured; relying on GitHub Actions failure notifications."

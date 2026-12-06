@@ -87,20 +87,20 @@ jobs:
 
       - name: Verify production API image
         run: |
-          docker build --target development -f deploy/Dockerfile -t sendam-api:development .
-          docker build -f deploy/Dockerfile -t sendam-api:production .
-          before=$(docker image inspect sendam-api:development --format '{{.Size}}')
-          after=$(docker image inspect sendam-api:production --format '{{.Size}}')
+          docker build --target development -f deploy/Dockerfile -t chatpay-api:development .
+          docker build -f deploy/Dockerfile -t chatpay-api:production .
+          before=$(docker image inspect chatpay-api:development --format '{{.Size}}')
+          after=$(docker image inspect chatpay-api:production --format '{{.Size}}')
           echo "Development image: $before bytes. Production image: $after bytes."
           test "$(( after * 2 ))" -lt "$before"
-          docker run --rm --entrypoint sh sendam-api:production -ec '
+          docker run --rm --entrypoint sh chatpay-api:production -ec '
             test "$(id -u)" = 1000
             test "$(id -un)" = node
             test ! -d /app/node_modules/react
             test ! -d /app/node_modules/eslint
             test ! -d /app/node_modules/prisma'
-          docker run --rm sendam-api:production node -e '
+          docker run --rm chatpay-api:production node -e '
             const { PrismaClient } = require("@prisma/client");
             const { PrismaPg } = require("@prisma/adapter-pg");
             if (!new PrismaClient({ adapter: new PrismaPg({}) }).feeVoucher) process.exit(1);'
-          trivy image --image-src docker --scanners vuln --severity CRITICAL --exit-code 1 sendam-api:production
+          trivy image --image-src docker --scanners vuln --severity CRITICAL --exit-code 1 chatpay-api:production

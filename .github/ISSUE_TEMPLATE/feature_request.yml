@@ -1,12 +1,12 @@
 name: Feature request
-description: Suggest an idea or improvement to SendAm
+description: Suggest an idea or improvement to ChatPay
 labels: ['enhancement']
 title: '[Feature] '
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for your interest in improving SendAm! 
+        Thank you for your interest in improving ChatPay!
         
         **Before opening this issue**, please ensure you're focusing on a **feature that affects at most 2 files** in the project. For larger features or architectural changes, please open an issue to discuss scope first—see [CONTRIBUTING.md](../CONTRIBUTING.md).
 

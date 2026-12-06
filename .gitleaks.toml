@@ -1,4 +1,4 @@
-title = "SendAm Gitleaks Configuration"
+title = "ChatPay Gitleaks Configuration"
 
 [build]
 verbose = false
@@ -80,7 +80,7 @@ severity = "critical"
   regexes = [
     '''postgresql://USER:PASSWORD@''',
     '''postgresql://postgres:password@''',
-    '''postgresql://sendam:fake_''',
+    '''postgresql://chatpay:fake_''',
     '''localhost:5432''',
   ]
 

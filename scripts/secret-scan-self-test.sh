@@ -47,7 +47,7 @@ cat > "$TMPDIR/fake-secrets.env" <<'SECRETS'
 # Seeded fake secrets — proves gitleaks catches real patterns.
 # These are NOT real credentials. Used only by the self-test.
           STELLAR_SECRET_KEY=SAAAAFAKESECRETABC234567DEFGHIJKLMNO234567PQRSTUVWXYZ234
-DATABASE_URL=postgresql://sendam:hunter2_real_password@db.example.com:5432/sendam
+DATABASE_URL=postgresql://chatpay:hunter2_real_password@db.example.com:5432/chatpay
 API_KEY=sk-proj-abcdefghijklmnopqrstuvwxyz123456
 JWT_SECRET=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3
 REDIS_URL=redis://:super_secret_redis_pass@redis.example.com:6379
