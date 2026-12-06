@@ -5,7 +5,7 @@ const PHONE = '+2348000000001';
 // Scripted stand-in for POST /api/sim/message, keyed by what the user typed.
 function botReplyFor(text) {
   if (/^(hi|hello)$/i.test(text)) {
-    return ['Welcome to SendAm! You can say: balance, send, history.'];
+    return ['Welcome to ChatPay! You can say: balance, send, history.'];
   }
   if (/^send\s+\d+(\.\d+)?\s*\w*\s+to\s+/i.test(text)) {
     return ['Quote ready\nAda receives USDC value\nFee: 1%\nReply with your PIN to confirm.'];
@@ -90,7 +90,7 @@ test.describe('Chat simulator: text messaging and payment flow', () => {
     // 1. Greeting
     await sendText(page, 'hi');
     await expect(page.getByTestId('bubble-user').filter({ hasText: /^hi$/ })).toBeVisible();
-    await expect(page.getByTestId('bubble-bot').filter({ hasText: 'Welcome to SendAm' })).toBeVisible();
+    await expect(page.getByTestId('bubble-bot').filter({ hasText: 'Welcome to ChatPay' })).toBeVisible();
     await expect(badge(page)).toHaveText('Idle');
 
     // 2. Payment intent -> state machine quotes the rate
@@ -116,12 +116,12 @@ test.describe('Chat simulator: text messaging and payment flow', () => {
     await sendText(page, 'hi');
     // Outgoing bubble is shown immediately, the composer is locked, typing indicator is up.
     await expect(page.getByTestId('bubble-user').filter({ hasText: /^hi$/ })).toBeVisible();
-    await expect(page.getByText('SendAm is typing')).toBeVisible();
+    await expect(page.getByText('ChatPay is typing')).toBeVisible();
     await expect(page.getByTestId('send-button')).toContainText('...');
 
     // Delivery: indicator clears and the bot bubble lands.
-    await expect(page.getByTestId('bubble-bot').filter({ hasText: 'Welcome to SendAm' })).toBeVisible();
-    await expect(page.getByText('SendAm is typing')).toBeHidden();
+    await expect(page.getByTestId('bubble-bot').filter({ hasText: 'Welcome to ChatPay' })).toBeVisible();
+    await expect(page.getByText('ChatPay is typing')).toBeHidden();
     await expect(page.getByTestId('send-button')).toContainText('Send');
   });
 
@@ -131,10 +131,10 @@ test.describe('Chat simulator: text messaging and payment flow', () => {
 
     await sendText(page, 'hi');
     await expect(
-      page.getByTestId('bubble-bot').filter({ hasText: "Couldn't reach SendAm: Request failed with status 500" }),
+      page.getByTestId('bubble-bot').filter({ hasText: "Couldn't reach ChatPay: Request failed with status 500" }),
     ).toBeVisible();
     // The composer recovers so the user can retry.
-    await expect(page.getByText('SendAm is typing')).toBeHidden();
+    await expect(page.getByText('ChatPay is typing')).toBeHidden();
   });
 
   test('does not send blank messages', async ({ page }) => {
@@ -239,7 +239,7 @@ test.describe('Chat simulator: session handling', () => {
     await startSession(page);
 
     await sendText(page, 'hi');
-    await expect(page.getByTestId('bubble-bot').filter({ hasText: 'Welcome to SendAm' })).toBeVisible();
+    await expect(page.getByTestId('bubble-bot').filter({ hasText: 'Welcome to ChatPay' })).toBeVisible();
 
     await page.getByTestId('reset-session-button').click();
     await expect(page.getByText('Enter your phone number')).toBeVisible();

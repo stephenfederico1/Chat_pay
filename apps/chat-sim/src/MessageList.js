@@ -616,7 +616,7 @@ function SwipeableBubble({
           {item.replyTo && (
             <View className="mb-1 border-l-2 border-emerald-300 pl-2">
               <Text className="text-[11px] font-semibold text-emerald-700">
-                {item.replyTo.sender === 'user' ? 'You' : 'SendAm'}
+                {item.replyTo.sender === 'user' ? 'You' : 'ChatPay'}
               </Text>
               <Text className="text-[11px] text-gray-600" numberOfLines={1}>
                 {item.replyTo.text}

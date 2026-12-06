@@ -7,7 +7,7 @@ jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn().mockResolvedValue
 
 const fixedMessages = [
   { id: '1', text: 'balance', sender: 'user' },
-  { id: '2', text: 'Your SendAm balances: 10 XLM', sender: 'bot' },
+  { id: '2', text: 'Your ChatPay balances: 10 XLM', sender: 'bot' },
   { id: '3', text: 'send 5 xlm +2348000000002', sender: 'user' },
   {
     id: '4',
@@ -385,7 +385,7 @@ describe('MessageList swipe to reply', () => {
               id: '4',
               text: 'Sure, sending now',
               sender: 'user',
-              replyTo: { id: '2', text: 'Your SendAm balances: 10 XLM', sender: 'bot' },
+              replyTo: { id: '2', text: 'Your ChatPay balances: 10 XLM', sender: 'bot' },
             },
           ]}
         />
@@ -403,8 +403,8 @@ describe('MessageList swipe to reply', () => {
       (node.children ?? []).forEach(walk);
     })(renderer.toJSON());
 
-    expect(texts).toContain('SendAm');
-    expect(texts).toContain('Your SendAm balances: 10 XLM');
+    expect(texts).toContain('ChatPay');
+    expect(texts).toContain('Your ChatPay balances: 10 XLM');
     expect(texts).toContain('Sure, sending now');
   });
 });

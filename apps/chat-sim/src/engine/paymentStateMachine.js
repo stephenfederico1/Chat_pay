@@ -1,6 +1,6 @@
 /**
  * Deterministic Payment State Machine Engine for Chat Simulator.
- * Models SendAm's WhatsApp payment lifecycle:
+ * Models ChatPay's WhatsApp payment lifecycle:
  * Idle -> ParsingVoice -> RateQuoted -> AwaitingPin -> SettlingStellar -> ReceiptDelivered -> Completed.
  *
  * Includes state timeline recording, rollback, state inspection, and event dispatching.

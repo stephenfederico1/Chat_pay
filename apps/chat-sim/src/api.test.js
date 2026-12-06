@@ -12,7 +12,7 @@ describe('Chat Simulator API Client Modules', () => {
 
   describe('sendMessage', () => {
     it('should successfully execute POST request, verify headers, body payload, and return replies', async () => {
-      const mockReplies = ['Your SendAm balances: 5 XLM'];
+      const mockReplies = ['Your ChatPay balances: 5 XLM'];
       global.fetch.mockResolvedValueOnce({
         ok: true,
         json: async () => ({ replies: mockReplies }),

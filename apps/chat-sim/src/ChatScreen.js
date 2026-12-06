@@ -42,7 +42,7 @@ export { WHATSAPP_THEMES };
 export function formatTranscriptText(messages, phoneNumber) {
 
   const lines = [
-    '=== SendAm Chat Transcript ===',
+    '=== ChatPay Chat Transcript ===',
     `Phone Number: ${phoneNumber || 'Unknown'}`,
     `Exported At: ${new Date().toISOString()}`,
     `Total Messages: ${messages.length}`,
@@ -51,7 +51,7 @@ export function formatTranscriptText(messages, phoneNumber) {
   ];
   messages.forEach((msg) => {
     const time = msg.timestamp || msg.createdAt || new Date().toISOString();
-    const sender = msg.sender === 'user' ? 'User' : 'SendAm';
+    const sender = msg.sender === 'user' ? 'User' : 'ChatPay';
     lines.push(`[${time}] [${sender}]: ${msg.text}`);
   });
   return lines.join('\n');
@@ -216,7 +216,7 @@ function TypingIndicator({ darkMode }) {
         style={darkMode ? { color: '#8696a0' } : undefined}
         className="text-sm text-gray-500"
       >
-        SendAm is typing
+        ChatPay is typing
       </Text>
       <View className="flex-row items-center">
         <Animated.View style={[dotStyle, { opacity: dot1 }]} />
@@ -652,7 +652,7 @@ export default function ChatScreen() {
 
     setMessages((prev) => [...prev, voiceMsg]);
 
-    // Send Nigerian Pidgin / English voice intent to SendAm bot
+    // Send Nigerian Pidgin / English voice intent to ChatPay bot
     const sampleVoiceIntents = [
       'Abeg send 5000 Naira to +2348000000002',
       'Send 10 USDC to +2348000000003',
@@ -763,7 +763,7 @@ export default function ChatScreen() {
         });
       }
     } catch (error) {
-      const errorReply = `Couldn't reach SendAm: ${error.message}`;
+      const errorReply = `Couldn't reach ChatPay: ${error.message}`;
       const errTimestamp = new Date().toISOString();
       setMessages((prev) => [
         ...prev,
@@ -1648,7 +1648,7 @@ export default function ChatScreen() {
           <View className="h-8 w-1 rounded bg-green-500" />
           <View className="flex-1">
             <Text className="text-xs font-semibold text-green-600">
-              Replying to {replyTo.sender === 'user' ? 'yourself' : 'SendAm'}
+              Replying to {replyTo.sender === 'user' ? 'yourself' : 'ChatPay'}
             </Text>
             <Text className="text-sm text-gray-700" numberOfLines={1}>
               {replyTo.text}

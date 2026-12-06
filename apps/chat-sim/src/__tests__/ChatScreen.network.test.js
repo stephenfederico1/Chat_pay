@@ -122,7 +122,7 @@ describe('ChatScreen Network Latency Simulator', () => {
     // Mock fetch for successful response
     global.fetch.mockResolvedValueOnce({
       ok: true,
-      json: async () => ({ replies: ['Hello from SendAm bot!'] }),
+      json: async () => ({ replies: ['Hello from ChatPay bot!'] }),
     });
 
     // Switch to Fast 3G (500ms)
@@ -173,6 +173,6 @@ describe('ChatScreen Network Latency Simulator', () => {
     // fetch should NOT have been called because network is offline
     expect(global.fetch).not.toHaveBeenCalled();
     // An error message should have been appended to the conversation
-    expect(findText(renderer.toJSON(), "Couldn't reach SendAm: Network error: Device is offline")).toBe(true);
+    expect(findText(renderer.toJSON(), "Couldn't reach ChatPay: Network error: Device is offline")).toBe(true);
   });
 });

@@ -104,7 +104,7 @@ describe('ChatScreen message receipt lifecycle & edge cases', () => {
     await act(async () => {
       resolveFetch({
         ok: true,
-        json: async () => ({ replies: ['Your SendAm balances: 10 XLM'] }),
+        json: async () => ({ replies: ['Your ChatPay balances: 10 XLM'] }),
       });
       await Promise.resolve();
     });
