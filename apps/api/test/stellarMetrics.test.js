@@ -87,6 +87,6 @@ test('the shared Horizon server is instrumented', () => {
 
 test('prometheus rules alert when the failure rate exceeds 2% over 5 minutes', () => {
   const rules = fs.readFileSync(path.resolve(__dirname, '../../../observability/prometheus-rules.yml'), 'utf8');
-  assert.match(rules, /alert: SendAmStellarSubmissionFailureRateHigh/);
+  assert.match(rules, /alert: ChatPayStellarSubmissionFailureRateHigh/);
   assert.match(rules, /stellar_tx_result_total\{result="fail"\}\[5m\][\s\S]*> 0\.02/);
 });

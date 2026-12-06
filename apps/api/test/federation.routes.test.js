@@ -18,7 +18,7 @@ const withServer = async (router, run) => {
   }
 };
 
-test('SEP-2 GET /federation?q=+2348012345678*sendam.io&type=name returns account_id and CORS header', async () => {
+test('SEP-2 GET /federation?q=+2348012345678*chatpay.io&type=name returns account_id and CORS header', async () => {
   const kp = Keypair.random();
   const mockPrisma = {
     user: {
@@ -37,14 +37,14 @@ test('SEP-2 GET /federation?q=+2348012345678*sendam.io&type=name returns account
     },
   };
 
-  const router = createFederationRouter({ prismaClient: mockPrisma, domain: 'sendam.io' });
+  const router = createFederationRouter({ prismaClient: mockPrisma, domain: 'chatpay.io' });
   await withServer(router, async (base) => {
-    const res = await fetch(`${base}/federation?q=${encodeURIComponent('+2348012345678*sendam.io')}&type=name`);
+    const res = await fetch(`${base}/federation?q=${encodeURIComponent('+2348012345678*chatpay.io')}&type=name`);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('access-control-allow-origin'), '*');
     const body = await res.json();
     assert.deepEqual(body, {
-      stellar_address: '+2348012345678*sendam.io',
+      stellar_address: '+2348012345678*chatpay.io',
       account_id: kp.publicKey(),
     });
   });
@@ -66,12 +66,12 @@ test('SEP-2 GET /federation includes optional memo and memo_type when resolver p
 
   const router = createFederationRouter({
     prismaClient: mockPrisma,
-    domain: 'sendam.io',
+    domain: 'chatpay.io',
     resolveMemo: (user) => ({ memo: `uid:${user.id}`, memo_type: 'text' }),
   });
 
   await withServer(router, async (base) => {
-    const res = await fetch(`${base}/federation?q=${encodeURIComponent('+2348012345678*sendam.io')}&type=name`);
+    const res = await fetch(`${base}/federation?q=${encodeURIComponent('+2348012345678*chatpay.io')}&type=name`);
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.account_id, kp.publicKey());
@@ -98,15 +98,15 @@ test('SEP-2 GET /federation returns 404 for unknown user, wrong domain, or deact
     },
   };
 
-  const router = createFederationRouter({ prismaClient: mockPrisma, domain: 'sendam.io' });
+  const router = createFederationRouter({ prismaClient: mockPrisma, domain: 'chatpay.io' });
   await withServer(router, async (base) => {
-    const unknown = await fetch(`${base}/federation?q=${encodeURIComponent('+2348011111111*sendam.io')}&type=name`);
+    const unknown = await fetch(`${base}/federation?q=${encodeURIComponent('+2348011111111*chatpay.io')}&type=name`);
     assert.equal(unknown.status, 404);
 
     const wrongDomain = await fetch(`${base}/federation?q=${encodeURIComponent('+2348012345678*other.io')}&type=name`);
     assert.equal(wrongDomain.status, 404);
 
-    const deactivated = await fetch(`${base}/federation?q=${encodeURIComponent('+2348099999999*sendam.io')}&type=name`);
+    const deactivated = await fetch(`${base}/federation?q=${encodeURIComponent('+2348099999999*chatpay.io')}&type=name`);
     assert.equal(deactivated.status, 404);
   });
 });
@@ -127,19 +127,19 @@ test('SEP-2 GET /federation supports type=id reverse lookup and rejects invalid 
     },
   };
 
-  const router = createFederationRouter({ prismaClient: mockPrisma, domain: 'sendam.io' });
+  const router = createFederationRouter({ prismaClient: mockPrisma, domain: 'chatpay.io' });
   await withServer(router, async (base) => {
     const reverse = await fetch(`${base}/federation?q=${encodeURIComponent(kp.publicKey())}&type=id`);
     assert.equal(reverse.status, 200);
     assert.deepEqual(await reverse.json(), {
-      stellar_address: '+2348012345678*sendam.io',
+      stellar_address: '+2348012345678*chatpay.io',
       account_id: kp.publicKey(),
     });
 
     const missingParams = await fetch(`${base}/federation?q=foo`);
     assert.equal(missingParams.status, 400);
 
-    const badType = await fetch(`${base}/federation?q=foo*sendam.io&type=txid`);
+    const badType = await fetch(`${base}/federation?q=foo*chatpay.io&type=txid`);
     assert.equal(badType.status, 400);
   });
 });

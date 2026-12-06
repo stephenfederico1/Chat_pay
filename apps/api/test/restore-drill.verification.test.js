@@ -82,7 +82,7 @@ test('runs schema, representative data, wallet decryptability, RPO, and RTO chec
   const clients = [successfulClient(), successfulClient()];
   const result = await runRestoreDrill({
     env: {
-      DRILL_DATABASE_URL: 'postgresql://sendam:secret@localhost/drill',
+      DRILL_DATABASE_URL: 'postgresql://chatpay:secret@localhost/drill',
       LATEST_BACKUP_ID: 'backup-123',
       LATEST_BACKUP_COMPLETED_AT: '2026-08-20T08:30:00.000Z',
       RESTORE_DRILL_MAX_BACKUP_AGE_MINUTES: '120',

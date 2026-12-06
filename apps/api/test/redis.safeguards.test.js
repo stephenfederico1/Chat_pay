@@ -119,11 +119,11 @@ test('status tracker surfaces a fully-down Redis as disconnected and emits recov
   tracker.onReady('redis-a');
 
   assert.equal(tracker.state.status, 'ready');
-  assert.ok(metricValue('sendam_redis_disconnects_total', { redis: 'primary', reason: 'close' }) >= 1);
-  assert.ok(metricValue('sendam_redis_disconnect_recovered_total', { redis: 'primary' }) >= 1);
-  assert.ok(metricValue('sendam_redis_reconnects_total', { redis: 'primary' }) >= 1);
-  assert.ok(metricExists('sendam_redis_recovery_seconds_count'));
-  assert.ok(metricExists('sendam_redis_status'));
+  assert.ok(metricValue('chatpay_redis_disconnects_total', { redis: 'primary', reason: 'close' }) >= 1);
+  assert.ok(metricValue('chatpay_redis_disconnect_recovered_total', { redis: 'primary' }) >= 1);
+  assert.ok(metricValue('chatpay_redis_reconnects_total', { redis: 'primary' }) >= 1);
+  assert.ok(metricExists('chatpay_redis_recovery_seconds_count'));
+  assert.ok(metricExists('chatpay_redis_status'));
 });
 
 test('status tracker records a failover when ready arrives on a different endpoint after a drop', () => {
@@ -135,7 +135,7 @@ test('status tracker records a failover when ready arrives on a different endpoi
   tracker.onConnect('redis-b');
   tracker.onReady('redis-b');
 
-  assert.ok(metricValue('sendam_redis_failovers_total', { redis: 'primary' }) >= 1, 'failover metric must increment');
+  assert.ok(metricValue('chatpay_redis_failovers_total', { redis: 'primary' }) >= 1, 'failover metric must increment');
   assert.equal(tracker.state.node, 'redis-b');
 });
 
@@ -151,8 +151,8 @@ test('attachRedisEvents wires every lifecycle transition to the tracker', () => 
   handlers.error(new Error('boom'));
 
   assert.equal(tracker.state.status, 'disconnected');
-  assert.ok(metricValue('sendam_redis_reconnects_total', { redis: 'primary' }) >= 1);
-  assert.ok(metricExists('sendam_redis_error'));
+  assert.ok(metricValue('chatpay_redis_reconnects_total', { redis: 'primary' }) >= 1);
+  assert.ok(metricExists('chatpay_redis_error'));
 });
 
 test('a first-time connect does not count as a disconnect/recovery transition', () => {
@@ -160,7 +160,7 @@ test('a first-time connect does not count as a disconnect/recovery transition', 
   tracker.onConnect('redis-a');
   tracker.onReady('redis-a');
   // No disconnect should have been recorded for a clean first connect
-  assert.equal(metricValue('sendam_redis_disconnects_total', { redis: 'primary' }), 0);
-  assert.equal(metricValue('sendam_redis_disconnect_recovered_total', { redis: 'primary' }), 0);
+  assert.equal(metricValue('chatpay_redis_disconnects_total', { redis: 'primary' }), 0);
+  assert.equal(metricValue('chatpay_redis_disconnect_recovered_total', { redis: 'primary' }), 0);
   assert.equal(tracker.state.status, 'ready');
 });

@@ -77,12 +77,12 @@ beforeEach(() => {
 test('starts a real provider job and persists a stable reference', async () => {
   const result = await startKycVerification({ user, applicant });
   assert.equal(result.status, 'pending');
-  assert.equal(result.providerReference, 'sendam-profile_1');
-  assert.equal(submitted.jobId, 'sendam-profile_1');
+  assert.equal(result.providerReference, 'chatpay-profile_1');
+  assert.equal(submitted.jobId, 'chatpay-profile_1');
 });
 
 test('a retry while pending is idempotent and does not resubmit', async () => {
-  currentProfile = { ...profile, status: 'pending', providerReference: 'sendam-profile_1' };
+  currentProfile = { ...profile, status: 'pending', providerReference: 'chatpay-profile_1' };
   await startKycVerification({ user, applicant });
   assert.equal(submitted, null);
 });
@@ -91,18 +91,18 @@ test('provider submission failure leaves an operator-recoverable state', async (
   provider.submitVerification = async () => { throw new Error('timeout'); };
   await assert.rejects(() => startKycVerification({ user, applicant }), /timeout/);
   assert.equal(currentProfile.status, 'review');
-  assert.equal(currentProfile.providerReference, 'sendam-profile_1');
+  assert.equal(currentProfile.providerReference, 'chatpay-profile_1');
 });
 
 test('verified callback atomically approves the profile and user tier', async () => {
-  currentProfile = { ...profile, status: 'pending', providerReference: 'sendam-profile_1' };
+  currentProfile = { ...profile, status: 'pending', providerReference: 'chatpay-profile_1' };
   const result = await processSmileIdCallback({
     signature: 'valid',
     timestamp: new Date().toISOString(),
     ResultCode: '1020',
     ResultText: 'Exact Match',
     SmileJobID: 'smile-1',
-    PartnerParams: { job_id: 'sendam-profile_1', user_id: 'user_1' },
+    PartnerParams: { job_id: 'chatpay-profile_1', user_id: 'user_1' },
   });
   assert.equal(result.profile.status, 'approved');
   assert.equal(result.profile.tier, 1);
@@ -118,12 +118,12 @@ test('invalid signature is rejected before database processing', async () => {
 
 test('duplicate callback is acknowledged without replaying state changes', async () => {
   duplicate = true;
-  currentProfile = { ...profile, status: 'pending', providerReference: 'sendam-profile_1' };
+  currentProfile = { ...profile, status: 'pending', providerReference: 'chatpay-profile_1' };
   const result = await processSmileIdCallback({
     signature: 'valid',
     timestamp: new Date().toISOString(),
     ResultCode: '1020',
-    PartnerParams: { job_id: 'sendam-profile_1', user_id: 'user_1' },
+    PartnerParams: { job_id: 'chatpay-profile_1', user_id: 'user_1' },
   });
   assert.equal(result.duplicate, true);
 });

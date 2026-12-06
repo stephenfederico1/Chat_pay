@@ -22,7 +22,7 @@ const baseConfig = () => ({
 const productionConfig = () => ({
   ...baseConfig(),
   isProduction: true,
-  databaseUrl: 'postgresql://user:pass@localhost:5432/sendam?sslmode=require',
+  databaseUrl: 'postgresql://user:pass@localhost:5432/chatpay?sslmode=require',
   redis: { url: 'rediss://localhost:6379' },
   databasePool: {
     max: 10,
@@ -41,7 +41,7 @@ const productionConfig = () => ({
   },
   observability: {
     metricsToken: 'metrics-token-at-least-32-characters',
-    errorMonitorWebhookUrl: 'https://alerts.example.com/sendam',
+    errorMonitorWebhookUrl: 'https://alerts.example.com/chatpay',
   },
 });
 
@@ -130,7 +130,7 @@ test('production WhatsApp callback URL must use HTTPS', () => {
 
 test('production error monitor endpoint must use HTTPS', () => {
   const config = productionConfig();
-  config.observability.errorMonitorWebhookUrl = 'http://alerts.example.com/sendam';
+  config.observability.errorMonitorWebhookUrl = 'http://alerts.example.com/chatpay';
   assert.throws(() => validateEnv(config), /must use HTTPS/);
 });
 

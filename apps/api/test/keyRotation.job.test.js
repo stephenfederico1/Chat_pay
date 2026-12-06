@@ -160,7 +160,7 @@ describe('Automated Resumable Key Rotation Worker (#956)', () => {
   });
 
   test('persists checkpoints safely with file-backed and Redis-backed checkpoint stores', async () => {
-    const tmpDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'sendam-krot-'));
+    const tmpDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'chatpay-krot-'));
     const checkpointFile = path.join(tmpDir, 'rotation.checkpoint.json');
 
     try {

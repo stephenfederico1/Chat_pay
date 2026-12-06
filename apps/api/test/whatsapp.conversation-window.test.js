@@ -82,14 +82,14 @@ test('sendTextMessage falls back to approved template message when outside 24h w
     prisma: fakePrisma,
     enforceWindow: true,
     lastCustomerInteractionAt: new Date(Date.now() - 30 * 60 * 60 * 1000),
-    templateName: 'sendam_transaction_notice',
+    templateName: 'chatpay_transaction_notice',
     templateLanguage: 'en',
     templateComponents: [{ type: 'body', parameters: [{ type: 'text', text: '10 USDC' }] }],
   });
 
   assert.equal(result.outcome, 'accepted');
   assert.equal(result.data.id, 'sim_template_1');
-  assert.equal(result.data.text.includes('[Template: sendam_transaction_notice]'), true);
+  assert.equal(result.data.text.includes('[Template: chatpay_transaction_notice]'), true);
 });
 
 // ---- #969: Redis-backed last-inbound tracking -------------------------------
@@ -155,14 +155,14 @@ test('outbound notification outside the window (per Redis) is sent as the fallba
     messageTransport: 'sim',
     prisma: simPrisma(sent),
     notification: { userId: 'u1', type: 'deposit_received' },
-    fallbackTemplateName: 'sendam_notification',
+    fallbackTemplateName: 'chatpay_notification',
     resolveLastInboundAt: async () => new Date(Date.now() - 30 * 60 * 60 * 1000),
   });
 
   assert.equal(result.outcome, 'accepted');
-  assert.equal(result.template, 'sendam_notification');
+  assert.equal(result.template, 'chatpay_notification');
   assert.equal(sent.length, 1);
-  assert.equal(sent[0].text, '[Template: sendam_notification]');
+  assert.equal(sent[0].text, '[Template: chatpay_notification]');
 });
 
 test('outbound notification inside the window (per Redis) is sent free-form even if the caller value is stale', async () => {
@@ -171,7 +171,7 @@ test('outbound notification inside the window (per Redis) is sent free-form even
     messageTransport: 'sim',
     prisma: simPrisma(sent),
     notification: { userId: 'u1', type: 'deposit_received' },
-    fallbackTemplateName: 'sendam_notification',
+    fallbackTemplateName: 'chatpay_notification',
     lastCustomerInteractionAt: new Date(Date.now() - 30 * 60 * 60 * 1000),
     resolveLastInboundAt: (to, fallback) => tracker.resolveLastInboundAt(to, fallback, {
       redis: { status: 'ready', get: async () => String(Date.now() - 60 * 1000) },

@@ -63,14 +63,14 @@ const verifyJwt = (token, secret) => {
  * @param {object} [options]
  * @param {Keypair} [options.serverKeypair]
  * @param {string} [options.networkPassphrase]
- * @param {string} [options.homeDomain='mock-anchor.sendam.local']
+ * @param {string} [options.homeDomain='mock-anchor.chatpay.local']
  * @param {string} [options.jwtSecret='mock-anchor-jwt-secret']
  * @param {Record<string, number>} [options.exchangeRates]
  */
 const createAnchorMockServer = ({
   serverKeypair = Keypair.fromRawEd25519Seed(DEFAULT_SERVER_SEED),
   networkPassphrase = Networks.TESTNET,
-  homeDomain = 'mock-anchor.sendam.local',
+  homeDomain = 'mock-anchor.chatpay.local',
   jwtSecret = 'mock-anchor-jwt-secret',
   exchangeRates = {
     'iso4217:NGN->stellar:USDC': 1600,

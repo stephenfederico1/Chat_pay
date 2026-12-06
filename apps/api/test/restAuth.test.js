@@ -54,8 +54,8 @@ inject('config/env', {
   stellar: {
     network: 'testnet',
     auth: {
-      signingKey: server.secret(), homeDomain: 'sendam.test',
-      webAuthDomain: 'api.sendam.test', challengeTtlSeconds: 300, sessionTtlMinutes: 15,
+      signingKey: server.secret(), homeDomain: 'chatpay.test',
+      webAuthDomain: 'api.chatpay.test', challengeTtlSeconds: 300, sessionTtlMinutes: 15,
     },
   },
 });
@@ -115,10 +115,10 @@ test('malformed and wrong-account signatures fail safely', async () => {
 test('wrong domain and wrong network challenges fail', async () => {
   for (const [domain, network] of [
     ['evil.test', StellarSdk.Networks.TESTNET],
-    ['sendam.test', StellarSdk.Networks.PUBLIC],
+    ['chatpay.test', StellarSdk.Networks.PUBLIC],
   ]) {
     const xdr = StellarSdk.WebAuth.buildChallengeTx(
-      server, client.publicKey(), domain, 300, network, 'api.sendam.test',
+      server, client.publicKey(), domain, 300, network, 'api.chatpay.test',
     );
     const tx = new StellarSdk.Transaction(xdr, network);
     tx.sign(client);

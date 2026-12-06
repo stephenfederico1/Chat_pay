@@ -69,7 +69,7 @@ test('formatChannelReceiptMessage produces standard structured message', () => {
   assert.ok(msg.includes('50.0000000 XLM'));
   assert.ok(msg.includes('Fee:'));
   assert.ok(msg.includes('+234******5678'));
-  assert.ok(msg.includes('https://send-am-web.vercel.app/receipt/SDA-tx_abc123'));
+  assert.ok(msg.includes('https://chatpay.app/receipt/SDA-tx_abc123'));
 });
 
 test('recordReceiptDeliveryEvent logs delivery event without throwing', async () => {

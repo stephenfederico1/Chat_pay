@@ -5,17 +5,17 @@ const { ResourceSampler, parseResidentMemory } = require('../load/lib/resources'
 
 test('parses resident memory out of the Prometheus exposition format', () => {
   const text = [
-    '# HELP sendam_process_uptime_seconds Process uptime.',
-    'sendam_process_uptime_seconds 12.5',
-    '# TYPE sendam_process_resident_memory_bytes gauge',
-    'sendam_process_resident_memory_bytes 199016448',
-    'sendam_http_requests_total{method="GET"} 4',
+    '# HELP chatpay_process_uptime_seconds Process uptime.',
+    'chatpay_process_uptime_seconds 12.5',
+    '# TYPE chatpay_process_resident_memory_bytes gauge',
+    'chatpay_process_resident_memory_bytes 199016448',
+    'chatpay_http_requests_total{method="GET"} 4',
   ].join('\n');
   assert.equal(parseResidentMemory(text), 199016448);
 });
 
 test('returns null when the memory metric is absent rather than guessing', () => {
-  assert.equal(parseResidentMemory('sendam_process_uptime_seconds 1'), null);
+  assert.equal(parseResidentMemory('chatpay_process_uptime_seconds 1'), null);
 });
 
 test('reports why memory was not measured instead of reporting zero', () => {

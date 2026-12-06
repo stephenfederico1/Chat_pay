@@ -4,7 +4,7 @@ const { test, beforeEach, describe } = require('node:test');
 const assert = require('node:assert/strict');
 
 process.env.ENCRYPTION_KEY = process.env.ENCRYPTION_KEY || 'a'.repeat(64);
-process.env.DATABASE_URL = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/sendam_test';
+process.env.DATABASE_URL = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/chatpay_test';
 process.env.KYC_PROVIDER = 'dojah';
 process.env.DOJAH_APP_ID = 'app_test';
 process.env.DOJAH_SECRET_KEY = 'sk_test';

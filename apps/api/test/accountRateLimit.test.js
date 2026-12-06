@@ -154,7 +154,7 @@ test('a throttled account records the abuse metric labeled with account scope an
     for (let i = 0; i <= MAX; i += 1) await fetch(url, { method: 'POST' });
   });
   assert.deepEqual(metricCalls, [{
-    name: 'sendam_rate_limit_exceeded_total',
+    name: 'chatpay_rate_limit_exceeded_total',
     labels: { scope: 'account', route: '/api/wallet/send' },
   }]);
 });
@@ -165,7 +165,7 @@ test('a throttled anonymous caller records the abuse metric with ip scope', asyn
     for (let i = 0; i <= MAX; i += 1) await fetch(url, { method: 'POST' });
   });
   assert.deepEqual(metricCalls, [{
-    name: 'sendam_rate_limit_exceeded_total',
+    name: 'chatpay_rate_limit_exceeded_total',
     labels: { scope: 'ip', route: '/api/wallet/send' },
   }]);
 });
@@ -176,7 +176,7 @@ test('a router-level limiter labels the metric with the request path when no rou
     for (let i = 0; i <= MAX; i += 1) await fetch(url, { method: 'POST' });
   });
   assert.deepEqual(metricCalls, [{
-    name: 'sendam_rate_limit_exceeded_total',
+    name: 'chatpay_rate_limit_exceeded_total',
     labels: { scope: 'account', route: '/api/wallet/send' },
   }]);
 });

@@ -11,7 +11,7 @@ const createSimController = require('../src/controllers/sim.controller');
 const fakePipeline = async (phoneNumber, name, text, { notify }) => {
   const normalized = String(text || '').trim().toLowerCase();
   if (normalized === 'balance') {
-    await notify(phoneNumber, 'Your SendAm balances:\nstellar: 10');
+    await notify(phoneNumber, 'Your ChatPay balances:\nstellar: 10');
     return;
   }
   await notify(phoneNumber, `echo: ${text}`);
@@ -47,7 +47,7 @@ test('POST /api/sim/message runs the pipeline and returns replies in order', asy
     });
     assert.equal(res.status, 200);
     const body = await res.json();
-    assert.deepEqual(body.replies, ['Your SendAm balances:\nstellar: 10']);
+    assert.deepEqual(body.replies, ['Your ChatPay balances:\nstellar: 10']);
   });
 });
 
@@ -104,7 +104,7 @@ test('GET /api/sim/messages/:phone returns the full ordered conversation', async
         ['in', 'hello'],
         ['out', 'echo: hello'],
         ['in', 'balance'],
-        ['out', 'Your SendAm balances:\nstellar: 10'],
+        ['out', 'Your ChatPay balances:\nstellar: 10'],
       ]
     );
   });
@@ -133,7 +133,7 @@ test('GET /api/sim/messages/:phone?since= narrows to strictly-newer messages', a
 
     assert.deepEqual(
       messages.map((m) => m.text),
-      ['balance', 'Your SendAm balances:\nstellar: 10']
+      ['balance', 'Your ChatPay balances:\nstellar: 10']
     );
   });
 });

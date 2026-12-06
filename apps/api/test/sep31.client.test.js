@@ -198,7 +198,7 @@ describe('SEP-31 Cross-Border Payment Rail Adapter (#947)', () => {
               dest_account_number: '0123456789',
             },
           },
-          callbackUrl: 'https://api.sendam.test/webhook/sep31',
+          callbackUrl: 'https://api.chatpay.test/webhook/sep31',
           userId: 'user-b2b-1',
           recipientPhoneNumber: '+2348012345678',
           waitForCompletion: true,
@@ -219,7 +219,7 @@ describe('SEP-31 Cross-Border Payment Rail Adapter (#947)', () => {
       );
 
       assert.equal(callbackRegistrations.length, 1);
-      assert.equal(callbackRegistrations[0].url, 'https://api.sendam.test/webhook/sep31');
+      assert.equal(callbackRegistrations[0].url, 'https://api.chatpay.test/webhook/sep31');
 
       assert.equal(submittedPayments.length, 1);
       assert.equal(submittedPayments[0].destination, ANCHOR_RECEIVING_ACCOUNT);

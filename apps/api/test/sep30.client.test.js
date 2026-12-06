@@ -53,11 +53,11 @@ test('Sep30RecoveryCoordinator registers identities and executes 2-of-2 threshol
   const signer2 = Keypair.random();
 
   const client1 = new Sep30Client({
-    serverUrl: 'https://recovery-1.sendam.local',
+    serverUrl: 'https://recovery-1.chatpay.local',
     httpClient: createMockSep30Server(signer1, 'tok-1'),
   });
   const client2 = new Sep30Client({
-    serverUrl: 'https://recovery-2.sendam.local',
+    serverUrl: 'https://recovery-2.chatpay.local',
     httpClient: createMockSep30Server(signer2, 'tok-2'),
   });
 
@@ -121,7 +121,7 @@ test('Sep30RecoveryCoordinator throws Sep30RecoveryError when threshold signatur
   const userKeypair = Keypair.random();
   const signer1 = Keypair.random();
   const client1 = new Sep30Client({
-    serverUrl: 'https://recovery-1.sendam.local',
+    serverUrl: 'https://recovery-1.chatpay.local',
     httpClient: createMockSep30Server(signer1, 'tok-1'),
   });
 

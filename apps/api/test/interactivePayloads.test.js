@@ -42,12 +42,12 @@ describe('whatsapp/interactivePayloads', () => {
       const payload = buildQuickReplyButtons(
         'Choose an option',
         ['Accept', 'Decline'],
-        { header: 'Terms Update', footer: 'Powered by SendAm' }
+        { header: 'Terms Update', footer: 'Powered by ChatPay' }
       );
 
       assert.equal(payload.header.type, 'text');
       assert.equal(payload.header.text, 'Terms Update');
-      assert.equal(payload.footer.text, 'Powered by SendAm');
+      assert.equal(payload.footer.text, 'Powered by ChatPay');
       assert.equal(payload.action.buttons[0].reply.id, 'accept');
       assert.equal(payload.action.buttons[0].reply.title, 'Accept');
     });
@@ -142,7 +142,7 @@ describe('whatsapp/interactivePayloads', () => {
             ],
           },
         ],
-        { footer: 'SendAm Banking' }
+        { footer: 'ChatPay Banking' }
       );
 
       assert.equal(payload.type, 'list');
@@ -152,7 +152,7 @@ describe('whatsapp/interactivePayloads', () => {
       assert.equal(payload.action.sections[0].title, 'Transfers');
       assert.equal(payload.action.sections[0].rows.length, 2);
       assert.equal(payload.action.sections[0].rows[0].id, 'srv_send');
-      assert.equal(payload.footer.text, 'SendAm Banking');
+      assert.equal(payload.footer.text, 'ChatPay Banking');
     });
 
     it('enforces row length limits (title <= 24, description <= 72)', () => {

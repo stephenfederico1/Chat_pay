@@ -5,7 +5,7 @@
 // paths (the parts a mock-based unit test cannot prove): transactional
 // rollback, expired-quote rejection, idempotent retries under concurrency, and
 // requote/reconciliation. They require a PostgreSQL connection string in
-// SENDAM_TEST_DATABASE_URL; without it the whole suite is skipped so the
+// CHATPAY_TEST_DATABASE_URL; without it the whole suite is skipped so the
 // default `node --test` run stays offline and fast.
 // ---------------------------------------------------------------------------
 const { test, before, after } = require('node:test');
@@ -13,11 +13,11 @@ const assert = require('node:assert/strict');
 const path = require('path');
 const { execSync } = require('node:child_process');
 
-const testDbUrl = process.env.SENDAM_TEST_DATABASE_URL;
+const testDbUrl = process.env.CHATPAY_TEST_DATABASE_URL;
 const apiRoot = path.resolve(__dirname, '..');
 
 if (!testDbUrl) {
-  test('quote/payment PostgreSQL integration: SKIPPED (set SENDAM_TEST_DATABASE_URL to run against PostgreSQL)', () => {});
+  test('quote/payment PostgreSQL integration: SKIPPED (set CHATPAY_TEST_DATABASE_URL to run against PostgreSQL)', () => {});
 } else {
   // Point the app's Prisma client at the test database before anything loads.
   process.env.DATABASE_URL = testDbUrl;

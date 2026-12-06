@@ -90,7 +90,7 @@ test('tripping the send limit records an abuse metric labeled by scope and route
       await fetch(`${base}/api/wallet/send`, { method: 'POST', headers, body });
     }
     const rendered = metrics.renderMetrics();
-    assert.match(rendered, /sendam_rate_limit_exceeded_total\{scope="account",route="\/api\/wallet\/send"\} 1/);
+    assert.match(rendered, /chatpay_rate_limit_exceeded_total\{scope="account",route="\/api\/wallet\/send"\} 1/);
   });
 });
 

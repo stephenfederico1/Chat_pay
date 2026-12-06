@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 
 process.env.ENCRYPTION_KEY = process.env.ENCRYPTION_KEY || 'a'.repeat(64);
 process.env.DATABASE_URL =
-  process.env.DATABASE_URL || 'postgresql://test:test@localhost:5432/sendam';
+  process.env.DATABASE_URL || 'postgresql://test:test@localhost:5432/chatpay';
 
 const { parsePaymentIntent } = require('../src/whatsapp/assistant.service');
 

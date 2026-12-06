@@ -22,11 +22,11 @@ test('resolveEndpoints derives URLs correctly with defaults and requests', () =>
   assert.ok(endpoints.horizonUrl);
 
   const mockReq = {
-    get: (header) => (header === 'host' ? 'custom.sendam.app' : null),
+    get: (header) => (header === 'host' ? 'custom.chatpay.app' : null),
     protocol: 'https',
   };
   const reqEndpoints = resolveEndpoints(mockReq);
-  assert.equal(reqEndpoints.webAuthEndpoint, 'https://custom.sendam.app/api/auth');
+  assert.equal(reqEndpoints.webAuthEndpoint, 'https://custom.chatpay.app/api/auth');
 });
 
 test('resolveSigningKey returns valid Stellar Ed25519 public key', () => {
@@ -78,7 +78,7 @@ test('getStellarTomlData constructs complete SEP-1 data structure', () => {
   assert.ok(data.SIGNING_KEY);
   assert.ok(data.WEB_AUTH_ENDPOINT);
   assert.ok(data.DOCUMENTATION);
-  assert.equal(data.DOCUMENTATION.ORG_NAME, 'SendAm');
+  assert.equal(data.DOCUMENTATION.ORG_NAME, 'ChatPay');
   assert.ok(Array.isArray(data.CURRENCIES));
 });
 
@@ -128,7 +128,7 @@ test('validateStellarToml flags errors for missing required fields', () => {
 test('validateStellarToml rejects invalid public key for SIGNING_KEY', () => {
   const badKeyToml = [
     'NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"',
-    'WEB_AUTH_ENDPOINT = "https://api.sendam.app/api/auth"',
+    'WEB_AUTH_ENDPOINT = "https://api.chatpay.app/api/auth"',
     'SIGNING_KEY = "NOT_A_VALID_STELLAR_KEY"',
     '[[CURRENCIES]]',
     'code = "XLM"',
@@ -142,7 +142,7 @@ test('validateStellarToml rejects invalid public key for SIGNING_KEY', () => {
 test('validateStellarToml rejects non-XLM currency without valid issuer', () => {
   const badCurrencyToml = [
     'NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"',
-    'WEB_AUTH_ENDPOINT = "https://api.sendam.app/api/auth"',
+    'WEB_AUTH_ENDPOINT = "https://api.chatpay.app/api/auth"',
     'SIGNING_KEY = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"',
     '[[CURRENCIES]]',
     'code = "USDC"',

@@ -114,7 +114,7 @@ describe('Soroban Deployment & Initialization Script (#931)', () => {
   });
 
   test('compileSorobanContracts and optimizeContractWasm invoke CLI and produce .optimized.wasm', () => {
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sendam-soroban-test-'));
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'chatpay-soroban-test-'));
     const wasmPath = path.join(tmpDir, 'test_contract.wasm');
     fs.writeFileSync(wasmPath, SAMPLE_WASM);
 
@@ -168,8 +168,8 @@ describe('Soroban Deployment & Initialization Script (#931)', () => {
   });
 
   test('runDeployPipeline compiles, optimizes, deploys via RPC, and writes validated contract IDs to .env', async () => {
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sendam-deploy-pipeline-'));
-    const wasmPath = path.join(tmpDir, 'sendam_smart_wallet.wasm');
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'chatpay-deploy-pipeline-'));
+    const wasmPath = path.join(tmpDir, 'chatpay_smart_wallet.wasm');
     const envPath = path.join(tmpDir, '.env');
 
     fs.writeFileSync(

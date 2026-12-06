@@ -20,9 +20,9 @@ test('evaluateQueueHealth returns healthy when under thresholds', () => {
   assert.equal(health.alerts.length, 0);
 
   const metricsText = renderMetrics();
-  assert.ok(metricsText.includes('sendam_queue_backlog_size{queue="whatsapp-messages"} 7'));
-  assert.ok(metricsText.includes('sendam_queue_waiting_jobs{queue="whatsapp-messages"} 5'));
-  assert.ok(metricsText.includes('sendam_queue_lag_seconds{queue="whatsapp-messages"} 10'));
+  assert.ok(metricsText.includes('chatpay_queue_backlog_size{queue="whatsapp-messages"} 7'));
+  assert.ok(metricsText.includes('chatpay_queue_waiting_jobs{queue="whatsapp-messages"} 5'));
+  assert.ok(metricsText.includes('chatpay_queue_lag_seconds{queue="whatsapp-messages"} 10'));
 });
 
 test('evaluateQueueHealth triggers warning when backlog exceeds 50', () => {

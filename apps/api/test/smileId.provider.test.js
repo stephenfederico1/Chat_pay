@@ -32,7 +32,7 @@ const provider = require('../src/compliance/smileId.provider');
 
 test('submits an asynchronous Smile ID Basic KYC job with a stable job id', async () => {
   await provider.submitVerification({
-    jobId: 'sendam-profile_1',
+    jobId: 'chatpay-profile_1',
     userId: 'user_1',
     phoneNumber: '+2348000000000',
     applicant: {
@@ -42,7 +42,7 @@ test('submits an asynchronous Smile ID Basic KYC job with a stable job id', asyn
   assert.equal(axiosPost.mock.callCount(), 1);
   const [url, body] = axiosPost.mock.calls[0].arguments;
   assert.equal(url, 'https://testapi.smileidentity.com/v2/verify_async');
-  assert.equal(body.partner_params.job_id, 'sendam-profile_1');
+  assert.equal(body.partner_params.job_id, 'chatpay-profile_1');
   assert.equal(body.callback_url, 'https://example.test/callback');
   assert.ok(body.signature);
 });

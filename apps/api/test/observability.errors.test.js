@@ -68,7 +68,7 @@ test('exception reporter degrades safely when monitoring is unconfigured', async
 // Metric increment — every captureException call increments the counter,
 // regardless of whether delivery succeeds or fails.
 // ---------------------------------------------------------------------------
-test('captureException increments sendam_exceptions_total on every call', async () => {
+test('captureException increments chatpay_exceptions_total on every call', async () => {
   resetMetrics();
 
   // First call: no monitor configured — delivery returns false but metric fires.
@@ -84,9 +84,9 @@ test('captureException increments sendam_exceptions_total on every call', async 
   // Both calls must be counted; the exact value may be higher than 2 if the
   // module-level counter has prior state, but we can assert the metric appears
   // and the counter value is at least 2.
-  assert.match(metricsText, /sendam_exceptions_total/);
-  const match = metricsText.match(/sendam_exceptions_total\{source="test"\}\s+(\d+)/);
-  assert.ok(match, 'sendam_exceptions_total{source="test"} line not found in metrics output');
+  assert.match(metricsText, /chatpay_exceptions_total/);
+  const match = metricsText.match(/chatpay_exceptions_total\{source="test"\}\s+(\d+)/);
+  assert.ok(match, 'chatpay_exceptions_total{source="test"} line not found in metrics output');
   assert.ok(Number(match[1]) >= 2, `expected at least 2 exceptions recorded, got ${match[1]}`);
 });
 

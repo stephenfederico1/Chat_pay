@@ -96,9 +96,9 @@ const mockConfig = {
     networkPassphrase: StellarSdk.Networks.TESTNET,
     auth: {
       signingKey: serverKeypair.secret(),
-      homeDomain: 'sendam.io',
-      allowedHomeDomains: ['sendam.io', 'app.sendam.io'],
-      webAuthDomain: 'api.sendam.io',
+      homeDomain: 'chatpay.io',
+      allowedHomeDomains: ['chatpay.io', 'app.chatpay.io'],
+      webAuthDomain: 'api.chatpay.io',
       challengeTtlSeconds: 300,
       sessionTtlMinutes: 15,
       jwtSecret: 'sep10-test-jwt-secret-key-0123456789abcdef',
@@ -150,12 +150,12 @@ describe('SEP-10 Web Authentication Service & Routes (#942, #943)', () => {
   test('issues a valid SEP-10 challenge, verifies client signature, mints JWT, and stores token hash in Redis with TTL', async () => {
     const challenge = await sep10.createChallenge({
       account: clientKeypair.publicKey(),
-      home_domain: 'sendam.io',
+      home_domain: 'chatpay.io',
     });
 
     assert.ok(challenge.transaction);
     assert.equal(challenge.network_passphrase, StellarSdk.Networks.TESTNET);
-    assert.equal(challenge.homeDomain, 'sendam.io');
+    assert.equal(challenge.homeDomain, 'chatpay.io');
 
     const tx = new StellarSdk.Transaction(challenge.transaction, StellarSdk.Networks.TESTNET);
     tx.sign(clientKeypair);
@@ -164,14 +164,14 @@ describe('SEP-10 Web Authentication Service & Routes (#942, #943)', () => {
     const verified = await sep10.verifyChallenge({ transaction: signedXdr });
     assert.ok(verified.token);
     assert.equal(verified.account, clientKeypair.publicKey());
-    assert.equal(verified.homeDomain, 'sendam.io');
+    assert.equal(verified.homeDomain, 'chatpay.io');
     assert.equal(verified.user.id, linkedUser.id);
 
     // Token is a valid 3-part JWT with standard SEP-10 claims
     const decoded = sep10.verifyJwtSignature(verified.token, mockConfig.stellar.auth.jwtSecret);
     assert.equal(decoded.sub, clientKeypair.publicKey());
-    assert.equal(decoded.iss, 'https://api.sendam.io/auth');
-    assert.equal(decoded.home_domain, 'sendam.io');
+    assert.equal(decoded.iss, 'https://api.chatpay.io/auth');
+    assert.equal(decoded.home_domain, 'chatpay.io');
     assert.ok(decoded.exp > decoded.iat);
 
     // Token hash was stored in Redis with TTL
@@ -211,7 +211,7 @@ describe('SEP-10 Web Authentication Service & Routes (#942, #943)', () => {
       'wrong-domain.org',
       300,
       StellarSdk.Networks.TESTNET,
-      'api.sendam.io',
+      'api.chatpay.io',
     );
     const tx = new StellarSdk.Transaction(forgedChallenge, StellarSdk.Networks.TESTNET);
     tx.sign(clientKeypair);
@@ -225,7 +225,7 @@ describe('SEP-10 Web Authentication Service & Routes (#942, #943)', () => {
   test('binds client_domain and client_signing_key and requires both client and domain signatures', async () => {
     const challenge = await sep10.createChallenge({
       account: clientKeypair.publicKey(),
-      home_domain: 'sendam.io',
+      home_domain: 'chatpay.io',
       client_domain: 'wallet.example.com',
       client_signing_key: walletDomainKeypair.publicKey(),
     });
@@ -314,13 +314,13 @@ describe('SEP-10 Web Authentication Service & Routes (#942, #943)', () => {
     await withServer(async (base) => {
       // 1. GET /auth issues SEP-10 challenge for external wallet (Freighter / Albedo / CLI)
       const getRes = await fetch(
-        `${base}/auth?account=${externalWallet.publicKey()}&home_domain=sendam.io&client_domain=freighter.app`,
+        `${base}/auth?account=${externalWallet.publicKey()}&home_domain=chatpay.io&client_domain=freighter.app`,
       );
       assert.equal(getRes.status, 200);
       const challengeBody = await getRes.json();
       assert.ok(challengeBody.transaction);
       assert.equal(challengeBody.network_passphrase, StellarSdk.Networks.TESTNET);
-      assert.equal(challengeBody.home_domain, 'sendam.io');
+      assert.equal(challengeBody.home_domain, 'chatpay.io');
       assert.equal(challengeBody.client_domain, 'freighter.app');
 
       // 2. Client signs challenge and submits via POST /auth (form-urlencoded, per SEP-10 spec)

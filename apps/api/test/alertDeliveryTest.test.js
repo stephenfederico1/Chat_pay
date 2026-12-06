@@ -591,8 +591,8 @@ test('runAlertDeliveryTest increments Prometheus counters', async () => {
 
   const metrics = renderMetrics();
   assert.ok(
-    metrics.includes('sendam_alert_delivery_test_total'),
-    'sendam_alert_delivery_test_total counter must be emitted',
+    metrics.includes('chatpay_alert_delivery_test_total'),
+    'chatpay_alert_delivery_test_total counter must be emitted',
   );
 });
 
@@ -605,8 +605,8 @@ test('runAlertDeliveryTest sets last_run and last_success gauges on success', as
   await runAlertDeliveryTest({ db, config: cfg, sendWhatsApp: successWhatsApp, sendWebhook: successWebhook });
 
   const metrics = renderMetrics();
-  assert.ok(metrics.includes('sendam_alert_delivery_test_last_run_timestamp_seconds'), 'last run gauge must be set');
-  assert.ok(metrics.includes('sendam_alert_delivery_test_last_success_timestamp_seconds'), 'last success gauge must be set');
+  assert.ok(metrics.includes('chatpay_alert_delivery_test_last_run_timestamp_seconds'), 'last run gauge must be set');
+  assert.ok(metrics.includes('chatpay_alert_delivery_test_last_success_timestamp_seconds'), 'last success gauge must be set');
 });
 
 test('failed test sets last_run gauge but not last_success gauge above baseline', async () => {
@@ -618,27 +618,27 @@ test('failed test sets last_run gauge but not last_success gauge above baseline'
   await runAlertDeliveryTest({ db, config: cfg, sendWhatsApp: failWhatsApp, sendWebhook: failWebhook });
 
   const metrics = renderMetrics();
-  assert.ok(metrics.includes('sendam_alert_delivery_test_last_run_timestamp_seconds'), 'last run gauge must be set even on failure');
+  assert.ok(metrics.includes('chatpay_alert_delivery_test_last_run_timestamp_seconds'), 'last run gauge must be set even on failure');
 });
 
 // ---------------------------------------------------------------------------
 // Prometheus rules include the new alert delivery rules
 // ---------------------------------------------------------------------------
 
-test('prometheus-rules.yml contains SendAmAlertDeliveryTestMissed rule', () => {
+test('prometheus-rules.yml contains ChatPayAlertDeliveryTestMissed rule', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const rules = fs.readFileSync(path.resolve(__dirname, '../../../observability/prometheus-rules.yml'), 'utf8');
 
-  assert.match(rules, /alert: SendAmAlertDeliveryTestMissed/);
-  assert.match(rules, /sendam_alert_delivery_test_last_success_timestamp_seconds/);
+  assert.match(rules, /alert: ChatPayAlertDeliveryTestMissed/);
+  assert.match(rules, /chatpay_alert_delivery_test_last_success_timestamp_seconds/);
 });
 
-test('prometheus-rules.yml contains SendAmAlertDeliveryTestFailing rule', () => {
+test('prometheus-rules.yml contains ChatPayAlertDeliveryTestFailing rule', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const rules = fs.readFileSync(path.resolve(__dirname, '../../../observability/prometheus-rules.yml'), 'utf8');
 
-  assert.match(rules, /alert: SendAmAlertDeliveryTestFailing/);
-  assert.match(rules, /sendam_alert_delivery_test_failures_total/);
+  assert.match(rules, /alert: ChatPayAlertDeliveryTestFailing/);
+  assert.match(rules, /chatpay_alert_delivery_test_failures_total/);
 });

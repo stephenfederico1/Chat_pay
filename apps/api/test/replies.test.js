@@ -24,11 +24,11 @@ describe('agent/replies', () => {
   it('formats greeting reply with name fallback', () => {
     assert.equal(
       replies.greeting('Ada'),
-      "Hello Ada! Welcome to SendAm. Reply with 'help' to see available commands."
+      "Hello Ada! Welcome to ChatPay. Reply with 'help' to see available commands."
     );
     assert.equal(
       replies.greeting(''),
-      "Hello there! Welcome to SendAm. Reply with 'help' to see available commands."
+      "Hello there! Welcome to ChatPay. Reply with 'help' to see available commands."
     );
   });
 

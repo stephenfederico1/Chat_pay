@@ -143,7 +143,7 @@ describe('AWS KMS Provider (#954)', () => {
     const provider = createAwsKmsProvider({
       keyId: cmkArn,
       kmsClient,
-      encryptionContext: { service: 'sendam-api', env: 'test' },
+      encryptionContext: { service: 'chatpay-api', env: 'test' },
     });
 
     const generated = await provider.generateDataKey({ keyVersion: 'v1' });
@@ -162,7 +162,7 @@ describe('AWS KMS Provider (#954)', () => {
     assert.deepEqual(decrypted, generated.plaintextKey);
     assert.equal(kmsClient.calls[0].name, 'GenerateDataKeyCommand');
     assert.equal(kmsClient.calls[1].name, 'DecryptCommand');
-    assert.equal(kmsClient.calls[1].input.EncryptionContext.service, 'sendam-api');
+    assert.equal(kmsClient.calls[1].input.EncryptionContext.service, 'chatpay-api');
     assert.equal(kmsClient.calls[1].input.EncryptionContext.keyVersion, 'v1');
   });
 

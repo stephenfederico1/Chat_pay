@@ -91,7 +91,7 @@ beforeEach(() => {
 });
 
 describe('SEP-12 KYC API Client (#944)', () => {
-  test('maps SendAm KycProfile fields (first name, last name, ID type, number, country, phone) to SEP-12 format', () => {
+  test('maps ChatPay KycProfile fields (first name, last name, ID type, number, country, phone) to SEP-12 format', () => {
     const profile = {
       id: 'kyc-prof-1',
       userId: 'user-1',
@@ -111,7 +111,7 @@ describe('SEP-12 KYC API Client (#944)', () => {
     const user = {
       id: 'user-1',
       phoneNumber: '+2348099990000',
-      email: 'adebayo@sendam.io',
+      email: 'adebayo@chatpay.io',
       publicKey: customerAccount,
     };
 
@@ -124,7 +124,7 @@ describe('SEP-12 KYC API Client (#944)', () => {
     assert.equal(mapped.id_country_code, 'NG');
     assert.equal(mapped.address_country_code, 'NG');
     assert.equal(mapped.mobile_number, '+2348099990000');
-    assert.equal(mapped.email_address, 'adebayo@sendam.io');
+    assert.equal(mapped.email_address, 'adebayo@chatpay.io');
     assert.equal(mapped.bank_account_number, '0123456789');
     assert.equal(mapped.bank_number, '058');
     assert.equal(mapped.account, customerAccount);
@@ -151,7 +151,7 @@ describe('SEP-12 KYC API Client (#944)', () => {
       assert.ok(initialStatus.fields.first_name);
       assert.equal(lastAuthHeader, 'Bearer valid-sep10-jwt');
 
-      // 2. Submit SendAm KycProfile via submitKycProfile (PUT /customer)
+      // 2. Submit ChatPay KycProfile via submitKycProfile (PUT /customer)
       const updatedProfiles = [];
       const mockPrisma = {
         kycProfile: {

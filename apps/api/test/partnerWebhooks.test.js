@@ -51,12 +51,12 @@ test('successful delivery sends signed headers and audits status + latency', asy
   assert.equal(posts[0].opts.maxRedirects, 0);
   assert.ok(pw.verifySignature({
     secret: SECRET,
-    timestamp: headers['X-SendAm-Timestamp'],
+    timestamp: headers['X-ChatPay-Timestamp'],
     body: posts[0].body,
-    signature: headers['X-SendAm-Signature'],
+    signature: headers['X-ChatPay-Signature'],
     now: 1_700_000_000_000 + 42,
   }));
-  assert.equal(headers['X-SendAm-Event'], 'payment.settled');
+  assert.equal(headers['X-ChatPay-Event'], 'payment.settled');
   assert.equal(audits.length, 1);
   assert.equal(audits[0].action, 'partner_webhook.delivery');
   assert.equal(audits[0].metadata.status, 'delivered');

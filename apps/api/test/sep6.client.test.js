@@ -59,7 +59,7 @@ const createMockSep6AnchorApp = () => {
     }
     return res.status(200).json({
       id: 'sep6-dep-1',
-      how: 'Paybill 123456, Account SENDAM-DEP-1',
+      how: 'Paybill 123456, Account CHATPAY-DEP-1',
       eta: 300,
       min_amount: 5,
       max_amount: 5000,

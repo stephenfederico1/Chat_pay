@@ -1,4 +1,4 @@
-process.env.DATABASE_URL = process.env.DATABASE_URL || 'postgresql://sendam:secret@localhost:5432/sendam';
+process.env.DATABASE_URL = process.env.DATABASE_URL || 'postgresql://chatpay:secret@localhost:5432/chatpay';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { assertConfiguredCurrency, createQuote } = require('../src/pricing/pricing.service');

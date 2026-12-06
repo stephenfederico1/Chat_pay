@@ -15,8 +15,8 @@ const {
 function createMockWebAuthnAssertion({
   keypair,
   challenge,
-  origin = 'https://sendam.me',
-  rpId = 'sendam.me',
+  origin = 'https://chatpay.me',
+  rpId = 'chatpay.me',
   userVerified = true,
   userPresent = true,
   signCount = 1,
@@ -91,8 +91,8 @@ test('PasskeyAdapter - challenge creation, lifecycle, and replay prevention', ()
 
 test('PasskeyAdapter - verifies valid secp256r1 WebAuthn assertion', () => {
   const adapter = new PasskeyAdapter({
-    rpId: 'sendam.me',
-    origin: 'https://sendam.me',
+    rpId: 'chatpay.me',
+    origin: 'https://chatpay.me',
   });
 
   // Generate authentic secp256r1 (P-256) keypair

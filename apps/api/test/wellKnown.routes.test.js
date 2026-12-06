@@ -24,7 +24,7 @@ const inject = (relative, exports) => {
 // Mock admin auth & audit services for isolated testing
 const adminUser = {
   id: 'admin-1',
-  email: 'admin@sendam.app',
+  email: 'admin@chatpay.app',
   role: { permissions: ['*'] },
 };
 
@@ -173,7 +173,7 @@ test('POST /api/admin/stellar/toml/validate evaluates custom candidate TOML', as
       'VERSION = "2.0.0"',
       'NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"',
       'SIGNING_KEY = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"',
-      'WEB_AUTH_ENDPOINT = "https://api.sendam.app/api/auth"',
+      'WEB_AUTH_ENDPOINT = "https://api.chatpay.app/api/auth"',
       '[[CURRENCIES]]',
       'code = "XLM"',
     ].join('\n');
@@ -196,7 +196,7 @@ test('POST /api/admin/stellar/toml/validate evaluates custom candidate TOML', as
     const invalidCandidate = [
       'VERSION = "2.0.0"',
       'NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"',
-      'WEB_AUTH_ENDPOINT = "https://api.sendam.app/api/auth"',
+      'WEB_AUTH_ENDPOINT = "https://api.chatpay.app/api/auth"',
     ].join('\n');
 
     const invalidRes = await fetch(`${base}/api/admin/stellar/toml/validate`, {

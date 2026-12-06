@@ -39,16 +39,16 @@ const successfulClient = (overrides = {}) => {
 
 test('accepts a TLS-protected production PostgreSQL URL without exposing credentials', () => {
   const result = validateConnectionPolicy(
-    'postgresql://sendam:super-secret@db.example.com/sendam?sslmode=require',
+    'postgresql://chatpay:super-secret@db.example.com/chatpay?sslmode=require',
     'production',
   );
-  assert.deepEqual(result, { host: 'db.example.com', database: 'sendam', local: false });
+  assert.deepEqual(result, { host: 'db.example.com', database: 'chatpay', local: false });
   assert.equal(JSON.stringify(result).includes('super-secret'), false);
 });
 
 test('rejects an unencrypted remote production connection', () => {
   assert.throws(
-    () => validateConnectionPolicy('postgresql://sendam:secret@db.example.com/sendam', 'production'),
+    () => validateConnectionPolicy('postgresql://chatpay:secret@db.example.com/chatpay', 'production'),
     /must require TLS/,
   );
 });
@@ -56,7 +56,7 @@ test('rejects an unencrypted remote production connection', () => {
 test('validates connectivity, migration state, and required production tables', async () => {
   const client = successfulClient();
   const result = await validateDatabase({
-    connectionString: 'postgresql://sendam:secret@localhost/sendam',
+    connectionString: 'postgresql://chatpay:secret@localhost/chatpay',
     nodeEnv: 'production',
     clientFactory: () => client,
   });
@@ -80,7 +80,7 @@ test('fails validation when a migration is unfinished and still closes the conne
   });
   await assert.rejects(
     () => validateDatabase({
-      connectionString: 'postgresql://sendam:secret@localhost/sendam',
+      connectionString: 'postgresql://chatpay:secret@localhost/chatpay',
       clientFactory: () => client,
     }),
     /Failed or rolled-back migrations/,
@@ -110,7 +110,7 @@ test('fails validation when a required table is absent', async () => {
   });
   await assert.rejects(
     () => validateDatabase({
-      connectionString: 'postgresql://sendam:secret@localhost/sendam',
+      connectionString: 'postgresql://chatpay:secret@localhost/chatpay',
       clientFactory: () => client,
     }),
     /Required tables are missing: User/,

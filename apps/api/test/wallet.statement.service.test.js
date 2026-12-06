@@ -266,7 +266,7 @@ describe('wallet/statement.service.js', () => {
       req: { ip: '127.0.0.1' },
     });
 
-    assert.ok(result.csv.includes('# SendAm Account Statement'));
+    assert.ok(result.csv.includes('# ChatPay Account Statement'));
     assert.ok(result.csv.includes('Date,Transaction ID,Type,Asset,Amount,Fee'));
     assert.ok(result.csv.includes('"GDEST,WITH""COMMA"'));
     assert.equal(mockAuditLogs.length, 1);

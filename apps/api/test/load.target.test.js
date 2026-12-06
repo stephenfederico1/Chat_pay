@@ -11,17 +11,17 @@ test('defaults to localhost when nothing is configured', () => {
 
 test('refuses a remote host unless LOAD_ALLOW_REMOTE is set', () => {
   assert.throws(
-    () => resolveTarget({ target: 'https://api.sendam.example', env: {} }),
+    () => resolveTarget({ target: 'https://api.chatpay.example', env: {} }),
     (error) => error instanceof TargetRefused && /LOAD_ALLOW_REMOTE/.test(error.message),
   );
 });
 
 test('allows a remote host once explicitly opted in', () => {
   const { url, isLocal } = resolveTarget({
-    target: 'https://staging.sendam.example',
+    target: 'https://staging.chatpay.example',
     env: { LOAD_ALLOW_REMOTE: 'true' },
   });
-  assert.equal(url.hostname, 'staging.sendam.example');
+  assert.equal(url.hostname, 'staging.chatpay.example');
   assert.equal(isLocal, false);
 });
 
@@ -38,7 +38,7 @@ test('the production guard is independent of the remote guard', () => {
   // Opting into remote must not silently unlock production.
   assert.throws(
     () => resolveTarget({
-      target: 'https://staging.sendam.example',
+      target: 'https://staging.chatpay.example',
       env: { NODE_ENV: 'production', LOAD_ALLOW_REMOTE: 'true' },
     }),
     /LOAD_ALLOW_PRODUCTION/,

@@ -76,7 +76,7 @@ test('worker probes and authenticated metrics are served independently from the 
   assert.equal((await request(port, '/metrics')).status, 403);
   const metrics = await request(port, '/metrics', process.env.METRICS_TOKEN);
   assert.equal(metrics.status, 200);
-  assert.match(metrics.body, /sendam_worker_ready\{worker_id="worker-probe"\} 1/);
+  assert.match(metrics.body, /chatpay_worker_ready\{worker_id="worker-probe"\} 1/);
   health.markShuttingDown();
   assert.equal((await request(port, '/ready')).status, 503);
 });
@@ -89,6 +89,6 @@ test('worker replica metrics carry collision-free worker identifiers', () => {
   createWorkerHealth({ ...common, workerId: 'worker-a' });
   createWorkerHealth({ ...common, workerId: 'worker-b' });
   const metrics = renderMetrics();
-  assert.match(metrics, /sendam_worker_info\{worker_id="worker-a"\} 1/);
-  assert.match(metrics, /sendam_worker_info\{worker_id="worker-b"\} 1/);
+  assert.match(metrics, /chatpay_worker_info\{worker_id="worker-a"\} 1/);
+  assert.match(metrics, /chatpay_worker_info\{worker_id="worker-b"\} 1/);
 });

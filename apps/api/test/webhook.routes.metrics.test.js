@@ -49,7 +49,7 @@ afterEach(() => {
   onControllerReached = () => {};
 });
 
-test('oversized webhook body returns 413 and increments sendam_webhook_body_too_large_total', async () => {
+test('oversized webhook body returns 413 and increments chatpay_webhook_body_too_large_total', async () => {
   const oversized = JSON.stringify({ padding: 'x'.repeat(1024 * 1024 + 1) });
 
   await withServer(async (base) => {
@@ -62,11 +62,11 @@ test('oversized webhook body returns 413 and increments sendam_webhook_body_too_
     assert.deepEqual(await res.json(), { error: 'Request body too large' });
   });
 
-  assert.equal(counterValue('sendam_webhook_body_too_large_total'), 1);
-  assert.equal(counterValue('sendam_webhook_timeout_total'), 0);
+  assert.equal(counterValue('chatpay_webhook_body_too_large_total'), 1);
+  assert.equal(counterValue('chatpay_webhook_timeout_total'), 0);
 });
 
-test('webhook request exceeding the 30s timeout returns 408 and increments sendam_webhook_timeout_total', async () => {
+test('webhook request exceeding the 30s timeout returns 408 and increments chatpay_webhook_timeout_total', async () => {
   mock.timers.enable({ apis: ['setTimeout'] });
   const controllerReached = new Promise((resolve) => { onControllerReached = resolve; });
 
@@ -79,7 +79,7 @@ test('webhook request exceeding the 30s timeout returns 408 and increments senda
 
     await controllerReached;
     mock.timers.tick(29999);
-    assert.equal(counterValue('sendam_webhook_timeout_total'), 0, 'no timeout before 30s');
+    assert.equal(counterValue('chatpay_webhook_timeout_total'), 0, 'no timeout before 30s');
     mock.timers.tick(1);
 
     const res = await pending;
@@ -87,8 +87,8 @@ test('webhook request exceeding the 30s timeout returns 408 and increments senda
     assert.deepEqual(await res.json(), { error: 'Request timed out' });
   });
 
-  assert.equal(counterValue('sendam_webhook_timeout_total'), 1);
-  assert.equal(counterValue('sendam_webhook_body_too_large_total'), 0);
+  assert.equal(counterValue('chatpay_webhook_timeout_total'), 1);
+  assert.equal(counterValue('chatpay_webhook_body_too_large_total'), 0);
 });
 
 test('other body-parser failures are passed on without incrementing either counter', async () => {
@@ -103,6 +103,6 @@ test('other body-parser failures are passed on without incrementing either count
     assert.equal(res.status, 400);
   });
 
-  assert.equal(counterValue('sendam_webhook_body_too_large_total'), 0);
-  assert.equal(counterValue('sendam_webhook_timeout_total'), 0);
+  assert.equal(counterValue('chatpay_webhook_body_too_large_total'), 0);
+  assert.equal(counterValue('chatpay_webhook_timeout_total'), 0);
 });

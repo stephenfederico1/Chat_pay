@@ -27,7 +27,7 @@ const {
  */
 const startMockVaultServer = async () => {
   const keys = {
-    'sendam-wallet-key': {
+    'chatpay-wallet-key': {
       latestVersion: 1,
       versions: {
         1: crypto.randomBytes(32),
@@ -103,7 +103,7 @@ const startMockVaultServer = async () => {
         data: {
           renewable: true,
           ttl: tokenTtl,
-          policies: ['default', 'sendam-transit'],
+          policies: ['default', 'chatpay-transit'],
           accessor: 'acc_test_123',
         },
       });
@@ -119,7 +119,7 @@ const startMockVaultServer = async () => {
           client_token: activeToken,
           lease_duration: 3600,
           renewable: true,
-          policies: ['default', 'sendam-transit'],
+          policies: ['default', 'chatpay-transit'],
         },
       });
     }
@@ -200,7 +200,7 @@ const startMockVaultServer = async () => {
     },
     setSealed: (val) => { sealed = val; },
     setRequireRenewOnce: (val) => { requireRenewOnce = val; },
-    rotateKey: (keyName = 'sendam-wallet-key') => {
+    rotateKey: (keyName = 'chatpay-wallet-key') => {
       const entry = keys[keyName];
       entry.latestVersion += 1;
       entry.versions[entry.latestVersion] = crypto.randomBytes(32);
@@ -230,7 +230,7 @@ describe('HashiCorp Vault Transit Engine Provider (#955)', () => {
     const provider = createVaultTransitProvider({
       address: vault.address,
       token: vault.token,
-      keyName: 'sendam-wallet-key',
+      keyName: 'chatpay-wallet-key',
     });
 
     const secret = Keypair.random().secret();
@@ -247,7 +247,7 @@ describe('HashiCorp Vault Transit Engine Provider (#955)', () => {
     assert.equal(dec, secret);
 
     // Rotate key in Vault and rewrap ciphertext without exposing plaintext
-    const newVer = vault.rotateKey('sendam-wallet-key');
+    const newVer = vault.rotateKey('chatpay-wallet-key');
     const rewrapped = await provider.rewrap({
       ciphertext: enc.ciphertext,
       context: { walletId: 'w_vault_1' },
