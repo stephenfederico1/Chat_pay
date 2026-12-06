@@ -7,7 +7,7 @@ const RECOVERY_ROUTES = [
     title: 'Home',
     path: '/',
     category: 'Main',
-    description: 'Return to SendAm homepage, rates, and features',
+    description: 'Return to ChatPay homepage, rates, and features',
   },
   {
     title: 'Currency Calculator',
@@ -19,7 +19,7 @@ const RECOVERY_ROUTES = [
     title: 'Check Onboarding Status',
     path: '/onboarding',
     category: 'Account',
-    description: 'Track your WhatsApp wallet setup, KYC, and limits',
+    description: 'Track your wallet setup, KYC, and limits',
   },
   {
     title: 'Frequently Asked Questions',
@@ -28,10 +28,10 @@ const RECOVERY_ROUTES = [
     description: 'Answers about security, speed, fees, and Stellar settlements',
   },
   {
-    title: 'How SendAm Works',
+    title: 'How ChatPay Works',
     path: '/#how-it-works',
     category: 'Guide',
-    description: 'Step-by-step walkthrough of WhatsApp payments on Stellar',
+    description: 'Step-by-step walkthrough of chat payments on Stellar',
   },
   {
     title: 'Key Features',

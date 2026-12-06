@@ -4,15 +4,15 @@ import { ChevronDown } from 'lucide-react';
 const faqs = [
   {
     q: 'Do users need to understand crypto?',
-    a: 'No. Users interact through WhatsApp, phone numbers, contacts, receipts, PINs, and flows. The blockchain rail is selected by SendAm in the background.',
+    a: 'No. Users interact through WhatsApp or Telegram, phone numbers, contacts, receipts, PINs, and flows. The blockchain rail is selected by ChatPay in the background.',
   },
   {
-    q: 'Which blockchain does SendAm use?',
-    a: 'SendAm settles on Stellar, a payment network designed for fast, low-cost transfers and cross-border corridors.',
+    q: 'Which blockchain does ChatPay use?',
+    a: 'ChatPay settles on Stellar, a payment network designed for fast, low-cost transfers and cross-border corridors.',
   },
   {
     q: 'How are wallets managed?',
-    a: 'Every phone number maps to a managed wallet through a Wallet-as-a-Service provider such as Thirdweb Engine. The app talks only to SendAm wallet services.',
+    a: 'Every phone number maps to a managed wallet through a Wallet-as-a-Service provider such as Thirdweb Engine. The app talks only to ChatPay wallet services.',
   },
   {
     q: 'Is this production-ready today?',

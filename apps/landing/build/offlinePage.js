@@ -51,7 +51,7 @@ export function renderOfflinePage({ rates, sources, targets, logoSvg = '' } = {}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d9488" />
     <meta name="robots" content="noindex" />
-    <title>You're offline | SendAm</title>
+    <title>You're offline | ChatPay</title>
     <style>
       :root { color-scheme: light; }
       * { box-sizing: border-box; }
@@ -77,7 +77,7 @@ export function renderOfflinePage({ rates, sources, targets, logoSvg = '' } = {}
   </head>
   <body>
     <main>
-      <div class="brand">${logoSvg}<span>SendAm</span></div>
+      <div class="brand">${logoSvg}<span>ChatPay</span></div>
       <h1>You're offline</h1>
       <p>This page isn't saved on your device yet. Check your connection and try again. Pages you have already visited still work offline.</p>
       <button type="button" id="retry">Retry connection</button>
@@ -122,7 +122,7 @@ export default function offlinePage() {
   let root = process.cwd();
   const render = () => renderOfflinePage({ logoSvg: readLogo(root) });
   return {
-    name: 'sendam:offline-page',
+    name: 'chatpay:offline-page',
     configResolved(config) {
       root = config.root;
     },

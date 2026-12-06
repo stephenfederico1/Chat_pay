@@ -2,6 +2,7 @@
 // once (via env) and reused across the nav, hero, and CTAs.
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
+const TELEGRAM_BOT_USERNAME = (import.meta.env.VITE_TELEGRAM_BOT_USERNAME || '').trim();
 
 const ADMIN_FALLBACK_URL = 'http://localhost:3001';
 
@@ -11,7 +12,7 @@ export const normalizeAdminUrl = (value) =>
   value && value.trim() ? value.trim() : ADMIN_FALLBACK_URL;
 
 export const ADMIN_URL = normalizeAdminUrl(import.meta.env.VITE_ADMIN_URL);
-export const GITHUB_URL = 'https://github.com/Gozirimdev/SendAm';
+export const GITHUB_URL = 'https://github.com/stephenfederico1/Chat_pay';
 export const STELLAR_URL = 'https://stellar.org';
 export const STELLAR_STATUS_URL = 'https://status.stellar.org';
 
@@ -22,3 +23,11 @@ export const whatsappUrl = (message = 'create wallet') => {
   const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : 'https://wa.me/';
   return `${base}?text=${encodeURIComponent(message)}`;
 };
+
+// Telegram has no prefilled-message deep link, so the CTA opens the bot.
+// Empty in dev: t.me/ lets Telegram ask which bot to open instead of 404ing.
+export const TELEGRAM_URL = TELEGRAM_BOT_USERNAME
+  ? `https://t.me/${TELEGRAM_BOT_USERNAME.replace(/^@/, '')}`
+  : 'https://t.me/';
+export const telegramUrl = () => TELEGRAM_URL;
+export const hasTelegram = Boolean(TELEGRAM_BOT_USERNAME);

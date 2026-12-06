@@ -22,7 +22,7 @@ describe('Navbar', () => {
 
   it('links the brand mark back to the home route', () => {
     renderNavbar();
-    expect(screen.getByRole('link', { name: /sendam/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /chatpay/i })).toHaveAttribute('href', '/');
   });
 
   it('links in-page sections to their matching anchors', () => {
@@ -207,7 +207,7 @@ describe('Navbar', () => {
     }
 
     afterEach(() => {
-      window.localStorage.removeItem('sendam.lang');
+      window.localStorage.removeItem('chatpay.lang');
       document.documentElement.lang = '';
     });
 
@@ -240,7 +240,7 @@ describe('Navbar', () => {
       const user = userEvent.setup();
       renderWithI18n();
       await user.selectOptions(screen.getAllByRole('combobox', { name: /language/i })[0], 'yo');
-      expect(window.localStorage.getItem('sendam.lang')).toBe('yo');
+      expect(window.localStorage.getItem('chatpay.lang')).toBe('yo');
       expect(screen.getByRole('link', { name: 'Àwọn ẹ̀yà' })).toBeInTheDocument();
     });
   });

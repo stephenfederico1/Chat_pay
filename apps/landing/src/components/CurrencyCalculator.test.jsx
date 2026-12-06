@@ -102,9 +102,9 @@ describe('CurrencyCalculator Component', () => {
     fireEvent.click(screen.getByRole('button', { name: /view fee breakdown/i }));
 
     // 100.00 sent − 1.00 service fee = 99.00 net; the network fee is covered
-    // by SendAm, so it never changes the sum.
+    // by ChatPay, so it never changes the sum.
     expect(screen.getByText('You send').nextSibling).toHaveTextContent('$100.00');
-    expect(screen.getByText(/sendam service fee \(1%\)/i).nextSibling).toHaveTextContent('−$1.00');
+    expect(screen.getByText(/chatpay service fee \(1%\)/i).nextSibling).toHaveTextContent('−$1.00');
     expect(screen.getByText(/stellar network fee/i).nextSibling).toHaveTextContent('<$0.0001');
     expect(screen.getByText('Net send amount').nextSibling).toHaveTextContent('$99.00');
     expect(screen.getByText('Guaranteed FX rate').nextSibling).toHaveTextContent(
@@ -127,7 +127,7 @@ describe('CurrencyCalculator Component', () => {
     });
 
     expect(screen.getByText('You send').nextSibling).toHaveTextContent('$250.00');
-    expect(screen.getByText(/sendam service fee \(1%\)/i).nextSibling).toHaveTextContent('−$2.50');
+    expect(screen.getByText(/chatpay service fee \(1%\)/i).nextSibling).toHaveTextContent('−$2.50');
     expect(screen.getByText('Net send amount').nextSibling).toHaveTextContent('$247.50');
   });
 

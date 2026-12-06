@@ -4,12 +4,12 @@ import { Wallet, Mic, ArrowLeftRight, Network } from 'lucide-react';
 const features = [
   {
     title: 'Phone number wallet',
-    desc: 'Every WhatsApp number maps to a managed wallet, with no seed phrase or browser extension.',
+    desc: 'Every phone number maps to a managed wallet, with no seed phrase or browser extension.',
     icon: Wallet,
   },
   {
     title: 'Voice-to-cash',
-    desc: 'Send a voice note, confirm with PIN, and SendAm turns the intent into a payment.',
+    desc: 'Send a voice note, confirm with PIN, and ChatPay turns the intent into a payment.',
     icon: Mic,
   },
   {
@@ -102,7 +102,7 @@ export default function Features() {
           Payments that feel like chat
         </h2>
         <p className="mt-4 text-slate-600">
-          SendAm hides the payment rails and gives users familiar WhatsApp flows.
+          ChatPay hides the payment rails and gives users familiar chat flows.
         </p>
       </div>
 

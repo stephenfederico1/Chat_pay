@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Playwright configuration for SendAm landing page end-to-end smoke test suite.
+ * Playwright configuration for ChatPay landing page end-to-end smoke test suite.
  */
 export default defineConfig({
   testDir: './e2e',

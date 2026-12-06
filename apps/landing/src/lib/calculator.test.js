@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateQuote, getRate, sendCommand, SENDAM_FEE_PERCENT, TRADITIONAL_FEE_PERCENT } from './calculator.js';
+import { calculateQuote, getRate, sendCommand, CHATPAY_FEE_PERCENT, TRADITIONAL_FEE_PERCENT } from './calculator.js';
 import { EXCHANGE_RATES } from './currencyConstants.js';
 
 describe('getRate', () => {
@@ -22,7 +22,7 @@ describe('getRate', () => {
 describe('calculateQuote', () => {
   it('subtracts the flat fee before converting', () => {
     const quote = calculateQuote({ amount: '100', source: 'USD', target: 'NGN' });
-    expect(SENDAM_FEE_PERCENT).toBe(1);
+    expect(CHATPAY_FEE_PERCENT).toBe(1);
     expect(TRADITIONAL_FEE_PERCENT).toBe(7);
     expect(quote.fee).toBe(1);
     expect(quote.net).toBe(99);

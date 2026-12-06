@@ -79,7 +79,7 @@ export default function CookieConsentBanner() {
                   </span>
                 </h2>
                 <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl">
-                  SendAm uses strictly necessary cookies and local storage to secure transaction routing and account authentication.
+                  ChatPay uses strictly necessary cookies and local storage to secure transaction routing and account authentication.
                   With your consent, we also use optional analytics cookies to measure feature performance and improve user onboarding.
                 </p>
               </div>
@@ -189,7 +189,7 @@ export default function CookieConsentBanner() {
                     Analytics & Performance
                   </span>
                   <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                    Aggregated usage metrics helping us optimize payment speed, WhatsApp handoff, and mobile responsiveness.
+                    Aggregated usage metrics helping us optimize payment speed, chat handoff, and mobile responsiveness.
                   </p>
                 </div>
                 <input

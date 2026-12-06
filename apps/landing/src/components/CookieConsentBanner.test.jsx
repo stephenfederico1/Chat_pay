@@ -33,7 +33,7 @@ describe('CookieConsentBanner Component', () => {
 
   it('accepts all cookies, persists to localStorage, and hides banner', async () => {
     const listener = vi.fn();
-    window.addEventListener('sendam-consent-updated', listener);
+    window.addEventListener('chatpay-consent-updated', listener);
 
     render(<CookieConsentBanner />);
     const acceptBtn = screen.getByTestId('consent-accept-all');

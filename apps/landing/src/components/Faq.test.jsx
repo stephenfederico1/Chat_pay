@@ -50,7 +50,7 @@ describe('Faq', () => {
 
   it('wraps each question in a heading for screen-reader navigation', () => {
     render(<Faq />);
-    expect(screen.getByRole('heading', { name: /which blockchain does sendam use/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /which blockchain does chatpay use/i })).toBeInTheDocument();
   });
 
   it('wires each trigger to its panel with deterministic ids', async () => {

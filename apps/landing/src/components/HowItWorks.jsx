@@ -10,7 +10,7 @@ const steps = [
   {
     n: '2',
     title: 'Review the quote',
-    desc: 'SendAm shows the live rate, fees, recipient, and confirmation flow before funds move.',
+    desc: 'ChatPay shows the live rate, fees, recipient, and confirmation flow before funds move.',
     command: 'Confirm with PIN',
   },
   {
@@ -76,7 +76,7 @@ export default function HowItWorks() {
             How it works
           </h2>
           <p className="mt-4 text-slate-600">
-            One WhatsApp experience, with routing, compliance, and settlement handled behind the scenes.
+            One chat experience on WhatsApp or Telegram, with routing, compliance, and settlement handled behind the scenes.
           </p>
         </div>
 

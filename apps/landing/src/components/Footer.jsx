@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { ADMIN_URL, GITHUB_URL, STELLAR_URL, STELLAR_STATUS_URL, whatsappUrl } from '@/lib/links.js';
+import { ADMIN_URL, GITHUB_URL, STELLAR_URL, STELLAR_STATUS_URL, whatsappUrl, telegramUrl, hasTelegram } from '@/lib/links.js';
 
 export function StellarStatusBadge() {
   const [status, setStatus] = useState('Operational');
@@ -111,10 +111,10 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-2 text-lg font-bold text-primary">
             <img src="/logo-sent-mark.svg" alt="" className="h-6 w-6" aria-hidden="true" />
-            <span>SendAm</span>
+            <span>ChatPay</span>
           </div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500">
-            WhatsApp-first payments powered by the Stellar network.
+            Chat-first payments powered by the Stellar network.
           </p>
           <a
             href={whatsappUrl('create wallet')}
@@ -124,6 +124,16 @@ export default function Footer() {
           >
             Start on WhatsApp →
           </a>
+          {hasTelegram && (
+            <a
+              href={telegramUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 block text-sm font-semibold text-sky-600 hover:underline"
+            >
+              Start on Telegram →
+            </a>
+          )}
         </div>
 
         {columns.map((col) => (
@@ -159,7 +169,7 @@ export default function Footer() {
       <div className="border-t border-slate-100">
         <div className="container mx-auto flex flex-col items-center gap-4 px-4 py-6 text-center text-sm text-slate-500 sm:flex-row sm:justify-between sm:px-6 sm:text-left">
           <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-            <p>&copy; {new Date().getFullYear()} SendAm. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} ChatPay. All rights reserved.</p>
             <span className="hidden text-slate-300 sm:inline" aria-hidden="true">•</span>
             <StellarStatusBadge />
           </div>

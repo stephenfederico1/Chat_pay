@@ -105,7 +105,7 @@ export default function OnboardingStatus() {
             stage: 'in_progress',
             percentComplete: 67,
             checkpoints: [
-              { id: 'account_created', label: 'Account created', description: 'Your WhatsApp account is registered.', complete: true },
+              { id: 'account_created', label: 'Account created', description: 'Your phone number is registered.', complete: true },
               { id: 'wallet_ready', label: 'Wallet ready', description: 'Your Stellar wallet has been funded and is ready to send and receive.', complete: true },
               { id: 'pin_set', label: 'PIN set', description: 'A 4-digit PIN protects your payment confirmations.', complete: true },
               { id: 'kyc_started', label: 'Identity verification started', description: 'You have initiated the identity verification process.', complete: true },

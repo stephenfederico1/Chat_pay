@@ -1,4 +1,4 @@
-export const CONSENT_STORAGE_KEY = 'sendam_cookie_consent';
+export const CONSENT_STORAGE_KEY = 'chatpay_cookie_consent';
 
 /**
  * Retrieves the stored cookie and storage consent preferences.
@@ -49,7 +49,7 @@ export function saveConsent(preferences) {
 
   if (typeof window !== 'undefined') {
     window.dispatchEvent(
-      new CustomEvent('sendam-consent-updated', { detail: consentData })
+      new CustomEvent('chatpay-consent-updated', { detail: consentData })
     );
   }
 

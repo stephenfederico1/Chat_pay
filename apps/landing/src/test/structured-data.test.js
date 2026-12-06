@@ -27,7 +27,7 @@ describe('index.html JSON-LD structured data', () => {
 
   it('describes the Organization identity', () => {
     const org = byType('Organization');
-    expect(org.name).toBe('SendAm');
+    expect(org.name).toBe('ChatPay');
     expect(org.url).toMatch(/^https:\/\//);
     expect(org.logo).toMatch(/^https:\/\/.+\.png$/);
     expect(org.sameAs).toContain(GITHUB_URL);

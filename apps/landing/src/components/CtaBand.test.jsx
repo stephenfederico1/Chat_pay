@@ -45,10 +45,10 @@ describe('CtaBand', () => {
       const cta = screen.getByRole('link', { name: 'Start on WhatsApp' });
       expect(cta).toHaveAttribute(
         'href',
-        whatsappUrl('Hello SendAm, I want to send money to Nigeria')
+        whatsappUrl('Hello ChatPay, I want to send money to Nigeria')
       );
       expect(cta.getAttribute('href')).toContain(
-        'text=Hello%20SendAm%2C%20I%20want%20to%20send%20money%20to%20Nigeria'
+        'text=Hello%20ChatPay%2C%20I%20want%20to%20send%20money%20to%20Nigeria'
       );
     });
 
@@ -57,7 +57,7 @@ describe('CtaBand', () => {
       const cta = screen.getByRole('link', { name: 'Start on WhatsApp' });
       expect(cta).toHaveAttribute(
         'href',
-        whatsappUrl('Hello SendAm, I want to send money to Ghana')
+        whatsappUrl('Hello ChatPay, I want to send money to Ghana')
       );
     });
 
@@ -69,7 +69,7 @@ describe('CtaBand', () => {
       const cta = screen.getByRole('link', { name: 'Start on WhatsApp' });
       expect(cta).toHaveAttribute(
         'href',
-        whatsappUrl('Hello SendAm, I want to send money to Kenya')
+        whatsappUrl('Hello ChatPay, I want to send money to Kenya')
       );
     });
 
@@ -78,7 +78,7 @@ describe('CtaBand', () => {
       const cta = screen.getByRole('link', { name: 'Start on WhatsApp' });
       expect(cta).toHaveAttribute(
         'href',
-        whatsappUrl('Hello SendAm, I want to send money to Rwanda')
+        whatsappUrl('Hello ChatPay, I want to send money to Rwanda')
       );
     });
 

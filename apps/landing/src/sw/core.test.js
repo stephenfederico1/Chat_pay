@@ -13,7 +13,7 @@ import {
   staleWhileRevalidate,
 } from './core.js';
 
-const ORIGIN = 'https://sendam.test';
+const ORIGIN = 'https://chatpay.test';
 const url = (path) => new URL(path, ORIGIN).href;
 const keyOf = (request) => new URL(typeof request === 'string' ? request : request.url, ORIGIN).href;
 
@@ -235,7 +235,7 @@ describe('precache', () => {
 describe('cleanupCaches', () => {
   it('removes old versions, stale precache entries, replaced bundles and cached pages', async () => {
     const caches = new FakeCaches();
-    await caches.open('sendam-assets-sendam-v1');
+    await caches.open('chatpay-assets-chatpay-v1');
     await caches.open('unrelated-cache');
     const pre = await caches.open(PRECACHE);
     await pre.put('/assets/index-new.js', new Response('new'));
@@ -248,7 +248,7 @@ describe('cleanupCaches', () => {
     await cleanupCaches({ manifest: [{ url: 'assets/index-new.js', revision: null }], caches });
 
     const names = await caches.keys();
-    expect(names).not.toContain('sendam-assets-sendam-v1');
+    expect(names).not.toContain('chatpay-assets-chatpay-v1');
     expect(names).not.toContain(PAGE_CACHE);
     expect(names).toContain('unrelated-cache');
     expect(await pre.match('/assets/index-new.js')).toBeDefined();

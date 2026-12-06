@@ -5,7 +5,7 @@ describe('critical shell markup', () => {
   it('renders the navbar and hero used to select critical CSS', () => {
     const markup = renderCriticalShell();
     expect(markup).toContain('<nav');
-    expect(markup).toMatch(/<h1[^>]*>WhatsApp payments with/);
+    expect(markup).toMatch(/<h1[^>]*>WhatsApp and Telegram payments with/);
     expect(markup).toContain('class="sticky top-0 z-50');
   });
 

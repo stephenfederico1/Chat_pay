@@ -3,9 +3,9 @@
 // strategies can be unit tested without a real ServiceWorkerGlobalScope.
 
 export const CACHE_VERSION = 'v2';
-export const PRECACHE = `sendam-precache-${CACHE_VERSION}`;
-export const PAGE_CACHE = `sendam-pages-${CACHE_VERSION}`;
-export const ASSET_CACHE = `sendam-assets-${CACHE_VERSION}`;
+export const PRECACHE = `chatpay-precache-${CACHE_VERSION}`;
+export const PAGE_CACHE = `chatpay-pages-${CACHE_VERSION}`;
+export const ASSET_CACHE = `chatpay-assets-${CACHE_VERSION}`;
 export const CURRENT_CACHES = [PRECACHE, PAGE_CACHE, ASSET_CACHE];
 
 export const OFFLINE_URL = '/offline.html';
@@ -133,7 +133,7 @@ export async function cleanupCaches({ manifest, caches }) {
   const names = await caches.keys();
   await Promise.all(
     names
-      .filter((name) => name.startsWith('sendam-') && (!CURRENT_CACHES.includes(name) || name === PAGE_CACHE))
+      .filter((name) => name.startsWith('chatpay-') && (!CURRENT_CACHES.includes(name) || name === PAGE_CACHE))
       .map((name) => caches.delete(name)),
   );
 

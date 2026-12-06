@@ -17,7 +17,7 @@ describe('UpdatePrompt', () => {
     render(<UpdatePrompt />);
     act(() => swUpdate.needRefresh(updateSW));
 
-    const dialog = screen.getByRole('alertdialog', { name: /new version of sendam is ready/i });
+    const dialog = screen.getByRole('alertdialog', { name: /new version of chatpay is ready/i });
     expect(dialog).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Reload' }));
     expect(updateSW).toHaveBeenCalledWith(true);

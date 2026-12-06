@@ -5,7 +5,7 @@ import Hero from './Hero.jsx';
 describe('Hero', () => {
   it('renders the headline and primary calls to action', () => {
     render(<Hero />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/WhatsApp payments/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/WhatsApp and Telegram payments/i);
     expect(screen.getByRole('link', { name: /start on whatsapp/i })).toBeInTheDocument();
   });
 
@@ -29,7 +29,7 @@ describe('Hero Component', () => {
   it('renders the top-level headline and key value propositions', () => {
     render(<Hero />);
     expect(
-      screen.getByRole('heading', { level: 1, name: /whatsapp payments with chat and voice/i })
+      screen.getByRole('heading', { level: 1, name: /whatsapp and telegram payments with chat and voice/i })
     ).toBeInTheDocument();
     expect(screen.getByText(/no app to install/i)).toBeInTheDocument();
     expect(screen.getByText(/phone number as wallet/i)).toBeInTheDocument();

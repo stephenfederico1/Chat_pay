@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
-  <!-- SendAm "Sent": the send's flight path traces an S (S = SendAm). WhatsApp green -> Stellar teal. -->
+  <!-- ChatPay "Sent": the send's flight path traces an S (S = ChatPay). WhatsApp green -> Stellar teal. -->
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop stop-color="#25D366"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
     <radialGradient id="light" cx="0.3" cy="0.22" r="0.9"><stop stop-color="#ffffff" stop-opacity="0.16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>

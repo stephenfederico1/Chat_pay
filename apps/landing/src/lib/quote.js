@@ -4,9 +4,9 @@
 
 import { EXCHANGE_RATES } from '@/lib/currencyConstants.js';
 
-// SendAm charges a flat 1%.
-export const SENDAM_FEE_RATE = 0.01;
-export const SENDAM_FEE_PERCENT = 1;
+// ChatPay charges a flat 1%.
+export const CHATPAY_FEE_RATE = 0.01;
+export const CHATPAY_FEE_PERCENT = 1;
 
 // Traditional bank wire / money transfer fees typically range from 6% to 8%.
 export const TRADITIONAL_FEE_RATE = 0.07;
@@ -28,7 +28,7 @@ export function parseAmount(raw) {
 export function computeQuote(rawAmount, sourceCurrency, targetCurrency) {
   const amount = parseAmount(rawAmount);
 
-  const sendAmFee = amount * SENDAM_FEE_RATE;
+  const sendAmFee = amount * CHATPAY_FEE_RATE;
   const netSendAmount = Math.max(0, amount - sendAmFee);
   const traditionalFee = amount * TRADITIONAL_FEE_RATE;
 

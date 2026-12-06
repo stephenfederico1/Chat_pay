@@ -17,13 +17,13 @@ function getCorridorGreeting(corridor) {
         c.to.id.toLowerCase() === trimmed.toLowerCase()
     );
     const destination = match ? match.to.country : trimmed;
-    return `Hello SendAm, I want to send money to ${destination}`;
+    return `Hello ChatPay, I want to send money to ${destination}`;
   }
 
   const destination =
     corridor.to?.country || corridor.country || corridor.destination || corridor.name;
   if (destination) {
-    return `Hello SendAm, I want to send money to ${destination}`;
+    return `Hello ChatPay, I want to send money to ${destination}`;
   }
 
   return 'create wallet';

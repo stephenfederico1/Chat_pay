@@ -5,13 +5,13 @@ const isIOSSafari =
   /iPad|iPhone|iPod/.test(navigator.userAgent) &&
   !window.MSStream &&
   !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
-const IOS_DISMISSED_KEY = 'sendam-ios-install-dismissed';
+const IOS_DISMISSED_KEY = 'chatpay-ios-install-dismissed';
 const isInStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
 export default function PWABanner() {
   const [showBanner, setShowBanner] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const dismissedRef = useRef(localStorage.getItem('sendam-banner-dismissed') === 'true');
+  const dismissedRef = useRef(localStorage.getItem('chatpay-banner-dismissed') === 'true');
   const [online, setOnline] = useState(navigator.onLine);
   const [showBackOnline, setShowBackOnline] = useState(false);
   const [iosDismissed, setIosDismissed] = useState(() => {
@@ -29,13 +29,13 @@ export default function PWABanner() {
     setDeferredPrompt(null);
     setShowBanner(false);
     dismissedRef.current = true;
-    localStorage.setItem('sendam-banner-dismissed', 'true');
+    localStorage.setItem('chatpay-banner-dismissed', 'true');
   }, [deferredPrompt]);
 
   const handleDismiss = useCallback(() => {
     setShowBanner(false);
     dismissedRef.current = true;
-    localStorage.setItem('sendam-banner-dismissed', 'true');
+    localStorage.setItem('chatpay-banner-dismissed', 'true');
   }, []);
 
   const handleIosDismiss = useCallback(() => {
@@ -94,7 +94,7 @@ export default function PWABanner() {
         ? null
         : (<div
         role="dialog"
-        aria-label="Install SendAm on iOS"
+        aria-label="Install ChatPay on iOS"
         style={{
           position: 'fixed',
           bottom: '16px',
@@ -116,7 +116,7 @@ export default function PWABanner() {
         }}
       >
         <div style={{ textAlign: 'center' }}>
-          <p style={{ margin: 0, fontWeight: 600, fontSize: '14px' }}>Install SendAm</p>
+          <p style={{ margin: 0, fontWeight: 600, fontSize: '14px' }}>Install ChatPay</p>
           <ol style={{ margin: '8px 0 0', padding: 0, listStyle: 'none', fontSize: '12px', opacity: 0.9, textAlign: 'left' }}>
             <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               1. Tap the Share icon
@@ -149,7 +149,7 @@ export default function PWABanner() {
       : showBanner
         ? (<div
       role="dialog"
-      aria-label="Install SendAm"
+      aria-label="Install ChatPay"
       style={{
         position: 'fixed',
         bottom: '16px',
@@ -170,7 +170,7 @@ export default function PWABanner() {
       }}
     >
       <div style={{ flex: 1 }}>
-        <p style={{ margin: 0, fontWeight: 600, fontSize: '14px' }}>Install SendAm</p>
+        <p style={{ margin: 0, fontWeight: 600, fontSize: '14px' }}>Install ChatPay</p>
         <p style={{ margin: '4px 0 0', fontSize: '12px', opacity: 0.85 }}>
           Add to home screen for the best experience on mobile
         </p>
@@ -194,7 +194,7 @@ export default function PWABanner() {
         </button>
         <button
           onClick={handleInstall}
-          aria-label="Install SendAm"
+          aria-label="Install ChatPay"
           style={{
             background: '#fff',
             color: '#0d9488',

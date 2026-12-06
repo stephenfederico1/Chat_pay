@@ -28,7 +28,7 @@ export default function CurrencyCalculator() {
 
   const parsedAmount = Math.max(0, parseFloat(amount) || 0);
 
-  // SendAm fee is flat 1%
+  // ChatPay fee is flat 1%
   const sendAmFeePercent = 1;
   const sendAmFee = parsedAmount * 0.01;
   const netSendAmount = Math.max(0, parsedAmount - sendAmFee);
@@ -98,7 +98,7 @@ export default function CurrencyCalculator() {
           See how much your recipient gets
         </h2>
         <p className="mt-4 text-base text-slate-600 sm:text-lg">
-          No hidden bank spreads or surprise wire charges. Pay a flat 1% SendAm fee and settle in seconds on Stellar.
+          No hidden bank spreads or surprise wire charges. Pay a flat 1% ChatPay fee and settle in seconds on Stellar.
         </p>
       </div>
 
@@ -255,7 +255,7 @@ export default function CurrencyCalculator() {
             {/* Breakdown summary */}
             <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 space-y-2 text-xs">
               <div className="flex justify-between text-slate-600">
-                <span>SendAm Fee ({sendAmFeePercent}%)</span>
+                <span>ChatPay Fee ({sendAmFeePercent}%)</span>
                 <span className="font-semibold text-slate-800">{currentSource.symbol}{sendAmFee.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-slate-600">
@@ -306,13 +306,13 @@ export default function CurrencyCalculator() {
                         </dd>
                       </div>
                       <div className="flex justify-between text-slate-600">
-                        <dt>SendAm service fee ({sendAmFeePercent}%)</dt>
+                        <dt>ChatPay service fee ({sendAmFeePercent}%)</dt>
                         <dd className="font-semibold text-slate-800">
                           −{currentSource.symbol}{sendAmFee.toFixed(2)}
                         </dd>
                       </div>
                       <div className="flex justify-between text-slate-600">
-                        <dt>Stellar network fee (covered by SendAm)</dt>
+                        <dt>Stellar network fee (covered by ChatPay)</dt>
                         <dd className="font-semibold text-slate-800">&lt;{currentSource.symbol}0.0001</dd>
                       </div>
                       <div className="flex justify-between pt-2 border-t border-slate-200 text-slate-700 font-semibold">
@@ -336,7 +336,7 @@ export default function CurrencyCalculator() {
                     </dl>
                     <p className="pt-2 text-[11px] leading-snug text-slate-400">
                       The Stellar network base fee (under {currentSource.symbol}0.0001 per transaction) is paid
-                      by SendAm, so it is never deducted from your transfer. The FX rate is locked when you
+                      by ChatPay, so it is never deducted from your transfer. The FX rate is locked when you
                       send — no recipient-side spread.
                     </p>
                   </div>

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('OnboardingWizard E2E Journey & Form Validation', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
-      window.localStorage.removeItem('sendam_onboarding_draft_v1');
+      window.localStorage.removeItem('chatpay_onboarding_draft_v1');
     });
     await page.goto('/');
     const wizard = page.locator('#demo-wizard');

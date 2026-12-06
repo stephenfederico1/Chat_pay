@@ -29,7 +29,7 @@ export default function UpdatePrompt() {
     >
       <div className="min-w-0 flex-1">
         <p id="sw-update-title" className="text-sm font-semibold text-dark">
-          A new version of SendAm is ready
+          A new version of ChatPay is ready
         </p>
         <p id="sw-update-desc" className="text-xs text-slate-600">
           Reload to get the latest version.

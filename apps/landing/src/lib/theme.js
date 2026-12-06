@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 // Stored only when a visitor picks a theme. Without it the OS preference wins.
-export const THEME_STORAGE_KEY = 'sendam-landing-theme';
+export const THEME_STORAGE_KEY = 'chatpay-landing-theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 function readStoredTheme() {

@@ -225,13 +225,13 @@ describe('landing WCAG 2.2 AAA audit', () => {
       expect(panel).toHaveAttribute('role', 'region');
       expect(panel).toHaveAttribute('aria-labelledby', trigger.id);
       expect(trigger.id).toBeTruthy();
-      expect(within(panel).getByText(/the blockchain rail is selected by sendam in the background/i)).toBeInTheDocument();
+      expect(within(panel).getByText(/the blockchain rail is selected by chatpay in the background/i)).toBeInTheDocument();
     });
 
     it('collapses the FAQ answer again and removes the panel', async () => {
       const user = userEvent.setup();
       renderAt('/');
-      const trigger = await screen.findByRole('button', { name: /which blockchain does sendam use/i });
+      const trigger = await screen.findByRole('button', { name: /which blockchain does chatpay use/i });
       const panelId = trigger.getAttribute('aria-controls');
 
       await user.click(trigger);
@@ -297,7 +297,7 @@ describe('landing WCAG 2.2 AAA audit', () => {
       const nav = screen.getByRole('navigation');
       // The wordmark is the first link in the bar.
       await user.tab();
-      expect(within(nav).getByRole('link', { name: /sendam/i })).toHaveFocus();
+      expect(within(nav).getByRole('link', { name: /chatpay/i })).toHaveFocus();
       for (const name of [/features/i, /how it works/i, /faq/i, /onboarding/i]) {
         await user.tab();
         expect(within(nav).getByRole('link', { name })).toHaveFocus();

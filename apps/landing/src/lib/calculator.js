@@ -1,7 +1,7 @@
 import { EXCHANGE_RATES } from './currencyConstants.js';
 
-// Flat SendAm fee and the typical bank-wire fee shown for comparison.
-export const SENDAM_FEE_PERCENT = 1;
+// Flat ChatPay fee and the typical bank-wire fee shown for comparison.
+export const CHATPAY_FEE_PERCENT = 1;
 export const TRADITIONAL_FEE_PERCENT = 7;
 
 /** Indicative rate for a corridor, or `null` when the corridor is not offered. */
@@ -20,7 +20,7 @@ export function getRate(source, target, rates = EXCHANGE_RATES) {
 export function calculateQuote({ amount, source, target, rates = EXCHANGE_RATES }) {
   const parsed = Number.parseFloat(amount);
   const sendAmount = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
-  const fee = (sendAmount * SENDAM_FEE_PERCENT) / 100;
+  const fee = (sendAmount * CHATPAY_FEE_PERCENT) / 100;
   const net = Math.max(0, sendAmount - fee);
   const traditionalFee = (sendAmount * TRADITIONAL_FEE_PERCENT) / 100;
   const savings = Math.max(0, traditionalFee - fee);

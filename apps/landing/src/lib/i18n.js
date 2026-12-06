@@ -15,7 +15,7 @@ export const LANGUAGES = [
   { code: 'yo', label: 'Yoruba', nativeLabel: 'Yorùbá' },
 ];
 
-export const STORAGE_KEY = 'sendam.lang';
+export const STORAGE_KEY = 'chatpay.lang';
 
 export const DICTIONARY = {
   en: {

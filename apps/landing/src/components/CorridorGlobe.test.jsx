@@ -31,7 +31,7 @@ describe('CorridorGlobe', () => {
   it('renders the section with heading and canvas', () => {
     render(<CorridorGlobe />);
     expect(screen.getByRole('heading', { level: 2, name: /live cross-border corridors/i })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /interactive 3d globe illustrating sendam remittance corridors/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /interactive 3d globe illustrating chatpay remittance corridors/i })).toBeInTheDocument();
   });
 
   it('renders all active remittance corridors', () => {

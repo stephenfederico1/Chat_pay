@@ -4,7 +4,7 @@ import { whatsappUrl } from '@/lib/links.js';
 import { compressImageForUpload } from '@/lib/imageCompression.js';
 import { COUNTRY_PRESETS, formatE164 } from '@/lib/phoneFormat.js';
 
-const STORAGE_KEY = 'sendam_onboarding_draft_v1';
+const STORAGE_KEY = 'chatpay_onboarding_draft_v1';
 const DEFAULT_AMOUNT = '25.00';
 const DEFAULT_RECIPIENT = '+233 241 987 654';
 
@@ -393,7 +393,7 @@ export default function OnboardingWizard() {
             Experience 3-step onboarding in 60 seconds
           </h2>
           <p className="mt-3 text-slate-600 text-base sm:text-lg">
-            No crypto downloads, seed phrases, or gas fees. Test how SendAm turns any WhatsApp account into an instant Stellar payment wallet.
+            No crypto downloads, seed phrases, or gas fees. Test how ChatPay turns any WhatsApp account into an instant Stellar payment wallet.
           </p>
         </div>
 
@@ -476,7 +476,7 @@ export default function OnboardingWizard() {
                     <div>
                       <h3 className="text-xl font-bold text-slate-900">Enter your WhatsApp phone number</h3>
                       <p className="text-sm text-slate-600 mt-1">
-                        SendAm will automatically provision an on-chain non-custodial Stellar wallet tied to your phone number.
+                        ChatPay will automatically provision an on-chain non-custodial Stellar wallet tied to your phone number.
                       </p>
                     </div>
                     <div>

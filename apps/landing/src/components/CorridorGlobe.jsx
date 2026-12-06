@@ -529,7 +529,7 @@ export default function CorridorGlobe() {
             Live cross-border <span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">corridors</span> on Stellar.
           </h2>
           <p className="mt-4 text-base text-slate-400 sm:text-lg">
-            SendAm links remittance epicenters across the UK, US, and EU directly to bank accounts and mobile wallets in Nigeria, Ghana, and Kenya with near-zero latency.
+            ChatPay links remittance epicenters across the UK, US, and EU directly to bank accounts and mobile wallets in Nigeria, Ghana, and Kenya with near-zero latency.
           </p>
         </div>
 
@@ -637,7 +637,7 @@ export default function CorridorGlobe() {
                   ref={canvasRef}
                   width={600}
                   height={600}
-                  aria-label="Interactive 3D globe illustrating SendAm remittance corridors connecting UK, USA, EU to Nigeria, Ghana, and Kenya"
+                  aria-label="Interactive 3D globe illustrating ChatPay remittance corridors connecting UK, USA, EU to Nigeria, Ghana, and Kenya"
                   role="img"
                   onPointerDown={handlePointerDown}
                   onPointerMove={handlePointerMove}

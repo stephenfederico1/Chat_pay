@@ -25,7 +25,7 @@ describe('configured link constants', () => {
   });
 
   it('exposes the project GitHub and Stellar links', () => {
-    expect(GITHUB_URL).toBe('https://github.com/Gozirimdev/SendAm');
+    expect(GITHUB_URL).toBe('https://github.com/stephenfederico1/Chat_pay');
     expect(STELLAR_URL).toBe('https://stellar.org');
   });
 });
@@ -38,7 +38,7 @@ describe('normalizeAdminUrl', () => {
   });
 
   it('trims and keeps a configured URL', () => {
-    expect(normalizeAdminUrl('https://admin.sendam.io')).toBe('https://admin.sendam.io');
-    expect(normalizeAdminUrl('  https://admin.sendam.io  ')).toBe('https://admin.sendam.io');
+    expect(normalizeAdminUrl('https://admin.chatpay.io')).toBe('https://admin.chatpay.io');
+    expect(normalizeAdminUrl('  https://admin.chatpay.io  ')).toBe('https://admin.chatpay.io');
   });
 });

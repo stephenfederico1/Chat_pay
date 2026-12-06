@@ -170,7 +170,7 @@ export default function Navbar({ theme = 'light', onToggleTheme } = {}) {
       <div className="container mx-auto flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2 text-lg font-bold text-primary sm:text-xl">
           <img src="/logo-sent-mark.svg" alt="" className="h-7 w-7 shrink-0" aria-hidden="true" />
-          <span>SendAm</span>
+          <span>ChatPay</span>
         </Link>
 
         <div className="hidden items-center gap-7 md:flex">

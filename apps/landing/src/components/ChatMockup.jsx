@@ -20,7 +20,7 @@ const messages = [
   { from: 'user', text: 'voice note: what is my balance', time: '9:43', voice: true },
   {
     from: 'bot',
-    text: 'Your SendAm balance:\nstellar: 340 XLM',
+    text: 'Your ChatPay balance:\nstellar: 340 XLM',
     time: '9:43',
   },
 ];
@@ -173,7 +173,7 @@ export default function ChatMockup({
             />
           </div>
           <div className="leading-tight">
-            <p className="text-sm font-semibold">SendAm</p>
+            <p className="text-sm font-semibold">ChatPay</p>
             <p className="text-[11px] text-white/70">online</p>
           </div>
         </div>

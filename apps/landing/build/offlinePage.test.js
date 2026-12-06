@@ -24,8 +24,8 @@ describe('renderOfflinePage', () => {
 
   it('is a branded, self-contained page with a retry button', () => {
     expect(html).toMatch(/^<!doctype html>/);
-    expect(html).toContain("<title>You're offline | SendAm</title>");
-    expect(html).toContain('<span>SendAm</span>');
+    expect(html).toContain("<title>You're offline | ChatPay</title>");
+    expect(html).toContain('<span>ChatPay</span>');
     expect(html).toContain('<svg aria-hidden="true"></svg>');
     expect(html).toMatch(/<button type="button" id="retry">Retry connection<\/button>/);
     expect(html).toContain("window.addEventListener('online', retry)");

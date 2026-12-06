@@ -139,13 +139,13 @@ describe('OnboardingWizard Component', () => {
     fireEvent.change(pin0, { target: { value: '9' } });
 
     // Timer not advanced yet - debounced
-    expect(localStorage.getItem('sendam_onboarding_draft_v1')).toBeNull();
+    expect(localStorage.getItem('chatpay_onboarding_draft_v1')).toBeNull();
 
     act(() => {
       vi.advanceTimersByTime(500);
     });
 
-    const savedRaw = localStorage.getItem('sendam_onboarding_draft_v1');
+    const savedRaw = localStorage.getItem('chatpay_onboarding_draft_v1');
     expect(savedRaw).not.toBeNull();
     const saved = JSON.parse(savedRaw);
 
@@ -160,7 +160,7 @@ describe('OnboardingWizard Component', () => {
 
   it('restores draft state on mount and displays Resume your application banner', () => {
     localStorage.setItem(
-      'sendam_onboarding_draft_v1',
+      'chatpay_onboarding_draft_v1',
       JSON.stringify({
         phone: '+234 999 888 7777',
         transferAmount: '150.00',
@@ -187,7 +187,7 @@ describe('OnboardingWizard Component', () => {
 
   it('discards draft and resets form when clear button is clicked', () => {
     localStorage.setItem(
-      'sendam_onboarding_draft_v1',
+      'chatpay_onboarding_draft_v1',
       JSON.stringify({
         phone: '+234 999 888 7777',
         transferAmount: '150.00',
@@ -202,7 +202,7 @@ describe('OnboardingWizard Component', () => {
     // Click clear draft
     fireEvent.click(screen.getByRole('button', { name: /Clear draft/i }));
 
-    expect(localStorage.getItem('sendam_onboarding_draft_v1')).toBeNull();
+    expect(localStorage.getItem('chatpay_onboarding_draft_v1')).toBeNull();
     expect(screen.queryByTestId('resume-draft-banner')).not.toBeInTheDocument();
     // Resets to step 1 with default phone
     expect(screen.getByLabelText(/WhatsApp Phone Number/i)).toHaveValue('+234 801 234 5678');
@@ -213,7 +213,7 @@ describe('OnboardingWizard Component', () => {
   it('clears draft from localStorage when simulation completes', async () => {
     vi.useFakeTimers();
     localStorage.setItem(
-      'sendam_onboarding_draft_v1',
+      'chatpay_onboarding_draft_v1',
       JSON.stringify({
         phone: '+234 999 888 7777',
         transferAmount: '150.00',
@@ -231,14 +231,14 @@ describe('OnboardingWizard Component', () => {
     });
 
     expect(screen.getByText(/Simulated Onboarding & Transfer Complete!/i)).toBeInTheDocument();
-    expect(localStorage.getItem('sendam_onboarding_draft_v1')).toBeNull();
+    expect(localStorage.getItem('chatpay_onboarding_draft_v1')).toBeNull();
 
     vi.useRealTimers();
     localStorage.clear();
   });
 
   it('handles corrupted localStorage payload gracefully without throwing', () => {
-    localStorage.setItem('sendam_onboarding_draft_v1', 'corrupted-json{');
+    localStorage.setItem('chatpay_onboarding_draft_v1', 'corrupted-json{');
     expect(() => render(<OnboardingWizard />)).not.toThrow();
     expect(screen.queryByTestId('resume-draft-banner')).not.toBeInTheDocument();
     expect(screen.getByLabelText(/WhatsApp Phone Number/i)).toHaveValue('+234 801 234 5678');

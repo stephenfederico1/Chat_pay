@@ -19,7 +19,7 @@ const alias = {
 export default defineConfig({
   plugins: [react(), offlinePage(), visualizer({
     filename: path.resolve(__dirname, 'dist/stats.html'),
-    title: 'SendAm Landing Bundle Analysis',
+    title: 'ChatPay Landing Bundle Analysis',
     template: 'treemap',
     gzipSize: true,
     brotliSize: true,
@@ -42,9 +42,9 @@ export default defineConfig({
     },
     includeAssets: ['favicon.svg', 'icons/*.png', 'icons/*.svg'],
     manifest: {
-      name: 'SendAm',
-      short_name: 'SendAm',
-      description: 'Send money like you send a text. WhatsApp-first payments powered by the Stellar network.',
+      name: 'ChatPay',
+      short_name: 'ChatPay',
+      description: 'Send money like you send a text. Chat-first payments powered by the Stellar network.',
       theme_color: '#0d9488',
       background_color: '#0d9488',
       display: 'standalone',
@@ -65,14 +65,14 @@ export default defineConfig({
         { src: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
       ],
       screenshots: [
-        { src: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png', form_factor: 'narrow', label: 'SendAm Home Screen' },
-        { src: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png', form_factor: 'wide', label: 'SendAm Desktop View' },
+        { src: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png', form_factor: 'narrow', label: 'ChatPay Home Screen' },
+        { src: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png', form_factor: 'wide', label: 'ChatPay Desktop View' },
       ],
       shortcuts: [
         {
           name: 'Send Money',
           short_name: 'Send',
-          description: 'Send money via WhatsApp',
+          description: 'Send money via WhatsApp or Telegram',
           url: '/',
           icons: [{ src: '/icons/icon-192x192.png', sizes: '192x192' }],
         },
@@ -92,7 +92,7 @@ export default defineConfig({
           urlPattern: /^https:\/\/fonts\./,
           handler: 'CacheFirst',
           options: {
-            cacheName: 'sendam-fonts',
+            cacheName: 'chatpay-fonts',
             expiration: {
               maxEntries: 10,
               maxAgeSeconds: 365 * 24 * 60 * 60,
@@ -103,14 +103,14 @@ export default defineConfig({
           urlPattern: /\.(?:png|jpg|jpeg|gif|svg|webp|avif|ico|css|js|woff|woff2|ttf|eot)$/,
           handler: 'StaleWhileRevalidate',
           options: {
-            cacheName: 'sendam-assets',
+            cacheName: 'chatpay-assets',
           },
         },
         {
           urlPattern: /\.(?:json|xml)$/,
           handler: 'NetworkFirst',
           options: {
-            cacheName: 'sendam-dynamic',
+            cacheName: 'chatpay-dynamic',
           },
         },
       ],

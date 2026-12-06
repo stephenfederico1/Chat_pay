@@ -1,6 +1,6 @@
-import { MessageCircle, ArrowDown, ShieldCheck, Zap, Smartphone } from 'lucide-react';
+import { MessageCircle, Send, ArrowDown, ShieldCheck, Zap, Smartphone } from 'lucide-react';
 import ChatMockup from './ChatMockup.jsx';
-import { whatsappUrl } from '@/lib/links.js';
+import { whatsappUrl, telegramUrl, hasTelegram } from '@/lib/links.js';
 
 export default function Hero() {
   return (
@@ -9,11 +9,11 @@ export default function Hero() {
         <div className="animate-fade-up text-center lg:text-left">
 
           <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-dark sm:text-5xl lg:text-6xl">
-            WhatsApp payments with <span className="text-primary">chat and voice</span>.
+            WhatsApp and Telegram payments with <span className="text-primary">chat and voice</span>.
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-base text-slate-600 sm:text-lg lg:mx-0">
-            SendAm maps your phone number to a managed wallet, routes each
+            ChatPay maps your phone number to a managed wallet, routes each
             payment over the best rail, and lets you send and receive money
             without installing a crypto app.
           </p>
@@ -28,6 +28,17 @@ export default function Hero() {
               <MessageCircle size={20} aria-hidden="true" />
               Start on WhatsApp
             </a>
+            {hasTelegram && (
+              <a
+                href={telegramUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-4 font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:text-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <Send size={20} aria-hidden="true" />
+                Start on Telegram
+              </a>
+            )}
             <a
               href="#how-it-works"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-4 font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:text-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

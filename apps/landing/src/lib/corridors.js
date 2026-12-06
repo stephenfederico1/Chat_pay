@@ -1,4 +1,4 @@
-// Geo coordinates for major SendAm corridor hubs
+// Geo coordinates for major ChatPay corridor hubs
 export const CORRIDOR_HUBS = {
   london: { id: 'london', name: 'London, UK', country: 'United Kingdom', flag: '🇬🇧', lat: 51.5074, lng: -0.1278, currency: 'GBP' },
   newyork: { id: 'newyork', name: 'New York, USA', country: 'United States', flag: '🇺🇸', lat: 40.7128, lng: -74.006, currency: 'USD' },

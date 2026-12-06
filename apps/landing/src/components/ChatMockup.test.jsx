@@ -3,9 +3,9 @@ import { render, screen } from '@testing-library/react';
 import ChatMockup from './ChatMockup.jsx';
 
 describe('ChatMockup', () => {
-  it('renders the chat header with the SendAm contact and presence', () => {
+  it('renders the chat header with the ChatPay contact and presence', () => {
     render(<ChatMockup />);
-    expect(screen.getByText('SendAm')).toBeInTheDocument();
+    expect(screen.getByText('ChatPay')).toBeInTheDocument();
     expect(screen.getByText('online')).toBeInTheDocument();
   });
 
@@ -49,7 +49,7 @@ describe('ChatMockup', () => {
   });
 
   it('marks the decorative avatar and status icons as decorative (alt="")', () => {
-    // The avatar sits next to the visible "SendAm" name and the status-bar
+    // The avatar sits next to the visible "ChatPay" name and the status-bar
     // icons are chrome, so none of them carry information of their own.
     const { container } = render(<ChatMockup />);
     const images = Array.from(container.querySelectorAll('img'));

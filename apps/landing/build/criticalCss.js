@@ -117,7 +117,7 @@ export default function criticalCss({ renderMarkup = async () => ({ analysis: ''
   let base = '/';
   let logger = console;
   return {
-    name: 'sendam:critical-css',
+    name: 'chatpay:critical-css',
     apply: 'build',
     configResolved(config) {
       base = config.base;

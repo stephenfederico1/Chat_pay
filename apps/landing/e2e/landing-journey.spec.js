@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('SendAm Landing Page E2E Smoke Tests', () => {
+test.describe('ChatPay Landing Page E2E Smoke Tests', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
   });
 
   test('loads landing page successfully with hero elements and navigation', async ({ page }) => {
-    await expect(page).toHaveTitle(/SendAm/i);
+    await expect(page).toHaveTitle(/ChatPay/i);
     const heading = page.locator('h1');
     await expect(heading).toBeVisible();
     await expect(heading).toContainText(/WhatsApp payments/i);
