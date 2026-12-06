@@ -6,7 +6,7 @@ const { verifyPinAttempt, verifyPin } = require('../compliance/pin.service');
 const TOKEN_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
 
 function getSecretKey() {
-  return config.encryptionKey || config.admin?.jwtSecret || 'sendam-pin-flow-secret';
+  return config.encryptionKey || config.admin?.jwtSecret || 'chatpay-pin-flow-secret';
 }
 
 /**
@@ -70,7 +70,7 @@ function verifyEphemeralPinToken(token) {
  * Generates web entry URL for secure PIN confirmation.
  */
 function getWebPinEntryUrl(token) {
-  const baseUrl = process.env.PIN_WEB_BASE_URL || process.env.APP_BASE_URL || 'https://sendam.app';
+  const baseUrl = process.env.PIN_WEB_BASE_URL || process.env.APP_BASE_URL || 'https://chatpay.app';
   return `${baseUrl.replace(/\/+$/, '')}/auth/pin?token=${token}`;
 }
 

@@ -11,7 +11,7 @@
 // Security: Raw national ID numbers and Ghana Card numbers are NEVER stored or
 // logged. An HMAC-SHA256 hash (keyed with KYC_ID_HASH_SECRET) and the last 4
 // characters are stored. The hash prevents an ID from being used across multiple
-// SendAm accounts.
+// ChatPay accounts.
 
 const crypto = require('crypto');
 const prisma = require('../../common/prisma');
@@ -415,7 +415,7 @@ const handleRegionalKycPrompt = async ({ phoneNumber, user, text, notify, db = p
 
   if (intent.promptOnly) {
     if (user?.kycTier >= 1) {
-      await notify(phoneNumber, 'Your SendAm account is already verified at Tier 1 with elevated transaction limits.');
+      await notify(phoneNumber, 'Your ChatPay account is already verified at Tier 1 with elevated transaction limits.');
       return true;
     }
 
@@ -466,7 +466,7 @@ const handleRegionalKycPrompt = async ({ phoneNumber, user, text, notify, db = p
     if (result.status === 'verified') {
       await notify(
         phoneNumber,
-        '✅ Identity verified successfully! Your SendAm account has been upgraded to Tier 1 with elevated send and transaction limits.',
+        '✅ Identity verified successfully! Your ChatPay account has been upgraded to Tier 1 with elevated send and transaction limits.',
       );
     } else if (result.status === 'already_verified') {
       await notify(phoneNumber, 'Your identity is already verified (Tier 1).');

@@ -1,6 +1,6 @@
 'use strict';
 
-// Centralized Redis connection policy for SendAm.
+// Centralized Redis connection policy for ChatPay.
 //
 // Queues (BullMQ), the WhatsApp dead-letter queue and per-sender ordering all
 // depend on Redis. Before this module every caller built its own ioredis
@@ -99,7 +99,7 @@ const buildRetryStrategy = (redis = {}, loggerFn = logger.warn.bind(logger)) => 
 
   return (times) => {
     if (maxReconnects !== Infinity && times > maxReconnects) {
-      increment('sendam_redis_retries_exhausted_total', {});
+      increment('chatpay_redis_retries_exhausted_total', {});
       loggerFn('redis_retry_exhausted', { attempt: times, maxReconnects });
       return null; // ioredis stops trying to reconnect after this
     }
@@ -182,15 +182,15 @@ const startHeartbeat = (client, opts = {}) => {
       ]);
       if (failures > 0) logger.info('redis_heartbeat_recovered', { redis: redisLabel, afterFailures: failures });
       failures = 0;
-      setGauge('sendam_redis_heartbeat_failures', 0, { redis: redisLabel });
+      setGauge('chatpay_redis_heartbeat_failures', 0, { redis: redisLabel });
     } catch (error) {
       failures += 1;
-      increment('sendam_redis_heartbeat_failures_total', { redis: redisLabel });
-      setGauge('sendam_redis_heartbeat_failures', failures, { redis: redisLabel });
+      increment('chatpay_redis_heartbeat_failures_total', { redis: redisLabel });
+      setGauge('chatpay_redis_heartbeat_failures', failures, { redis: redisLabel });
       logger.warn('redis_heartbeat_failed', { redis: redisLabel, failures, message: error?.message });
       if (failures >= maxFailures) {
         failures = 0;
-        increment('sendam_redis_heartbeat_reconnects_total', { redis: redisLabel });
+        increment('chatpay_redis_heartbeat_reconnects_total', { redis: redisLabel });
         logger.error('redis_heartbeat_forcing_reconnect', { redis: redisLabel });
         try {
           client.disconnect(true);
@@ -227,7 +227,7 @@ const createStatusTracker = (redisLabel = 'default') => {
     const prev = state.status;
     state.status = next;
     if (node) state.node = node;
-    setGauge('sendam_redis_status', next === 'ready' || next === 'connected' ? 1 : 0, { redis: redisLabel });
+    setGauge('chatpay_redis_status', next === 'ready' || next === 'connected' ? 1 : 0, { redis: redisLabel });
     return prev;
   };
 
@@ -235,10 +235,10 @@ const createStatusTracker = (redisLabel = 'default') => {
     const prev = setStatus('connected', { node });
     if (prev === 'disconnected') {
       // A fresh (re)connect after being fully down → count as a recovery.
-      increment('sendam_redis_ready_total', { redis: redisLabel, type: 'reconnect' });
+      increment('chatpay_redis_ready_total', { redis: redisLabel, type: 'reconnect' });
       logger.warn('redis_reconnected', { redis: redisLabel, node: node || null });
     } else {
-      increment('sendam_redis_ready_total', { redis: redisLabel, type: 'first' });
+      increment('chatpay_redis_ready_total', { redis: redisLabel, type: 'first' });
       logger.info('redis_connected', { redis: redisLabel, node: node || null });
     }
   };
@@ -254,14 +254,14 @@ const createStatusTracker = (redisLabel = 'default') => {
     // Recovery: only count as "recovered" when we are coming back after a real
     // disconnect; a clean first connect is not a recovery.
     if (state.disconnectedAt) {
-      increment('sendam_redis_disconnect_recovered_total', { redis: redisLabel });
-      observeDuration('sendam_redis_recovery_seconds', { redis: redisLabel }, recoveryDurationSeconds());
+      increment('chatpay_redis_disconnect_recovered_total', { redis: redisLabel });
+      observeDuration('chatpay_redis_recovery_seconds', { redis: redisLabel }, recoveryDurationSeconds());
     }
   };
 
   const onReconnecting = (delayMs, attempt) => {
     setStatus('connecting');
-    increment('sendam_redis_reconnects_total', { redis: redisLabel });
+    increment('chatpay_redis_reconnects_total', { redis: redisLabel });
     logger.warn('redis_reconnecting', {
       redis: redisLabel,
       attempt,
@@ -270,7 +270,7 @@ const createStatusTracker = (redisLabel = 'default') => {
   };
 
   const onError = (error) => {
-    increment('sendam_redis_errors_total', { redis: redisLabel });
+    increment('chatpay_redis_errors_total', { redis: redisLabel });
     logger.error('redis_error', { redis: redisLabel, message: error?.message || String(error) });
     captureException(error, { source: 'redis', redis: redisLabel });
   };
@@ -278,14 +278,14 @@ const createStatusTracker = (redisLabel = 'default') => {
   const onDisconnected = (endpoint, reason) => {
     const prev = setStatus('disconnected', { node: endpoint || null });
     if (prev === 'ready' || prev === 'connected') {
-      increment('sendam_redis_disconnects_total', { redis: redisLabel, reason: reason || 'close' });
+      increment('chatpay_redis_disconnects_total', { redis: redisLabel, reason: reason || 'close' });
       state.disconnectedAt = Date.now();
       logger.error('redis_disconnected', { redis: redisLabel, endpoint: endpoint || null, reason: reason || 'close' });
     }
   };
 
   const onFailover = (node) => {
-    increment('sendam_redis_failovers_total', { redis: redisLabel });
+    increment('chatpay_redis_failovers_total', { redis: redisLabel });
     state.node = node;
     logger.warn('redis_failover', { redis: redisLabel, node: node || null });
   };

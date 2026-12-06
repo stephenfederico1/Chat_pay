@@ -122,7 +122,7 @@ const defaultSendWebhook = async ({ testId, body, webhookUrl, webhookToken, time
     message: body,
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV || 'development',
-    service: process.env.SERVICE_NAME || 'sendam-api',
+    service: process.env.SERVICE_NAME || 'chatpay-api',
   });
 
   return new Promise((resolve, reject) => {
@@ -190,7 +190,7 @@ const runAlertDeliveryTest = async ({
   const webhookToken = config.observability?.errorMonitorToken;
   const messageTransport = config.messageTransport || 'meta';
 
-  const body = `[SYNTHETIC TEST] SendAm alert delivery verification. Test ID: ${testId}. This is an automated internal test — no action required.`;
+  const body = `[SYNTHETIC TEST] ChatPay alert delivery verification. Test ID: ${testId}. This is an automated internal test — no action required.`;
 
   const routes = [];
 
@@ -222,7 +222,7 @@ const runAlertDeliveryTest = async ({
       primaryRoute.result = error.message?.includes('timed out') ? RESULT.TIMEOUT : RESULT.FAILURE;
       primaryRoute.error = sanitizeErrorMessage(error);
       logger.error('alert_delivery_test_primary_failed', { testId, error: primaryRoute.error });
-      increment('sendam_alert_delivery_test_total', { route: 'whatsapp', result: 'failure' });
+      increment('chatpay_alert_delivery_test_total', { route: 'whatsapp', result: 'failure' });
     }
   } else if (messageTransport !== 'meta') {
     primaryRoute.attempted = false;
@@ -261,7 +261,7 @@ const runAlertDeliveryTest = async ({
         fallbackRoute.result = error.message?.includes('timed out') ? RESULT.TIMEOUT : RESULT.FAILURE;
         fallbackRoute.error = sanitizeErrorMessage(error);
         logger.error('alert_delivery_test_fallback_failed', { testId, error: fallbackRoute.error });
-        increment('sendam_alert_delivery_test_total', { route: 'webhook', result: 'failure' });
+        increment('chatpay_alert_delivery_test_total', { route: 'webhook', result: 'failure' });
       }
     }
   } else if (primaryRoute.result === RESULT.FAILURE || primaryRoute.result === RESULT.TIMEOUT) {
@@ -307,10 +307,10 @@ const runAlertDeliveryTest = async ({
   };
 
   // Prometheus counters
-  increment('sendam_alert_delivery_test_total', { result: overallResult });
-  setGauge('sendam_alert_delivery_test_last_run_timestamp_seconds', completedAt.getTime() / 1000);
+  increment('chatpay_alert_delivery_test_total', { result: overallResult });
+  setGauge('chatpay_alert_delivery_test_last_run_timestamp_seconds', completedAt.getTime() / 1000);
   if (overallResult === RESULT.SUCCESS || overallResult === RESULT.FALLBACK_SUCCESS) {
-    setGauge('sendam_alert_delivery_test_last_success_timestamp_seconds', completedAt.getTime() / 1000);
+    setGauge('chatpay_alert_delivery_test_last_success_timestamp_seconds', completedAt.getTime() / 1000);
   }
 
   return record;
@@ -491,13 +491,13 @@ const startAlertDeliveryTestPoller = ({
       });
 
       if (record.overallResult === RESULT.FAILURE || record.overallResult === RESULT.TIMEOUT) {
-        increment('sendam_alert_delivery_test_failures_total');
+        increment('chatpay_alert_delivery_test_failures_total');
       }
     } catch (error) {
       // Should never reach here since runAlertDeliveryTest itself captures errors,
       // but protect the scheduler from stopping entirely if it somehow does.
       logger.error('alert_delivery_test_scheduler_error', { testId, error: error.message });
-      increment('sendam_alert_delivery_test_failures_total');
+      increment('chatpay_alert_delivery_test_failures_total');
     } finally {
       running = false;
     }

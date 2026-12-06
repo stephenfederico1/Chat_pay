@@ -143,15 +143,15 @@ const sendSecurityAlert = async ({ user, attempts, lockout, db, channel = 'whats
   let alertMessage;
   if (lockout.requiresOperatorUnlock) {
     alertMessage =
-      `Security Alert: Your SendAm account has been locked after ${attempts} failed PIN attempts. ` +
-      'For your protection, a manual operator unlock is required. Please contact SendAm support.';
+      `Security Alert: Your ChatPay account has been locked after ${attempts} failed PIN attempts. ` +
+      'For your protection, a manual operator unlock is required. Please contact ChatPay support.';
   } else if (lockout.tier === 2) {
     alertMessage =
-      `Security Alert: ${attempts} failed PIN attempts detected. Your SendAm account is temporarily ` +
+      `Security Alert: ${attempts} failed PIN attempts detected. Your ChatPay account is temporarily ` +
       'locked for 30 minutes. If this was not you, please contact support immediately.';
   } else {
     alertMessage =
-      `Security Alert: ${attempts} failed PIN attempts detected. Your SendAm account is temporarily ` +
+      `Security Alert: ${attempts} failed PIN attempts detected. Your ChatPay account is temporarily ` +
       'locked for 5 minutes.';
   }
 

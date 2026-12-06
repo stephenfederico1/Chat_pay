@@ -224,7 +224,7 @@ const withOrdering = (processor, options = {}) => {
       const decision = await evaluateOrdering(store, senderKey, providerTimestamp, messageId, ownerId);
 
       if (decision.action === 'stale') {
-        increment('sendam_whatsapp_ordering_violations_total', { reason: decision.reason });
+        increment('chatpay_whatsapp_ordering_violations_total', { reason: decision.reason });
         logger.warn('whatsapp_message_ordering_stale_drop', {
           senderKey, providerTimestamp, messageId, reason: decision.reason,
         });
@@ -245,7 +245,7 @@ const withOrdering = (processor, options = {}) => {
       attempt += 1;
       if (attempt > maxRequeues) {
         logger.error('whatsapp_message_ordering_requeue_exhausted', { senderKey, messageId, attempt });
-        increment('sendam_whatsapp_ordering_violations_total', { reason: 'requeue-exhausted' });
+        increment('chatpay_whatsapp_ordering_violations_total', { reason: 'requeue-exhausted' });
       }
 
       if (isDelayableBullMqJob && token) {

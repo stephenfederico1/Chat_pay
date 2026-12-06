@@ -20,7 +20,7 @@ const createAccountRateLimit = ({ windowMs, max, prefix }) => rateLimit({
   store: new PostgresRateStore(prefix),
   keyGenerator: accountOrIpKey,
   handler: (req, _res, next) => {
-    increment('sendam_rate_limit_exceeded_total', {
+    increment('chatpay_rate_limit_exceeded_total', {
       scope: req.restUser && req.restUser.id ? 'account' : 'ip',
       route: req.baseUrl + (req.route ? req.route.path : req.path),
     });

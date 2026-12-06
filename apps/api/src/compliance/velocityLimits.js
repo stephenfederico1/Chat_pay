@@ -68,7 +68,7 @@ const enforceVelocityLimit = async ({
     if (config.env === 'test') return { enforced: false, reason: 'redis_unconfigured_test' };
     throw Object.assign(new Error('Transaction velocity controls are unavailable; this payment cannot be authorized.'), { statusCode: 503, code: 'VELOCITY_LIMITS_UNAVAILABLE' });
   }
-  const key = `sendam:velocity:${user.id}`;
+  const key = `chatpay:velocity:${user.id}`;
   const member = `${amountCents}:${reservationId}`;
   let result;
   try {

@@ -663,8 +663,8 @@ const startDepositPoller = ({
 } = {}) => {
   const deps = { horizon, prismaClient, notify, fetchRate };
   let lastSuccessfulSweepAt = 0;
-  setGauge('sendam_deposit_sweep_last_success_timestamp_seconds', () => lastSuccessfulSweepAt / 1000);
-  setGauge('sendam_deposit_sweep_age_seconds', () => (
+  setGauge('chatpay_deposit_sweep_last_success_timestamp_seconds', () => lastSuccessfulSweepAt / 1000);
+  setGauge('chatpay_deposit_sweep_age_seconds', () => (
     lastSuccessfulSweepAt ? Math.max(0, (Date.now() - lastSuccessfulSweepAt) / 1000) : -1
   ));
 

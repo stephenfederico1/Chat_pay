@@ -21,12 +21,12 @@ const evaluateQueueHealth = (queueName, stats = {}) => {
   const backlog = waiting + active;
 
   // Update Prometheus gauges
-  setGauge('sendam_queue_backlog_size', backlog, { queue: queueName });
-  setGauge('sendam_queue_waiting_jobs', waiting, { queue: queueName });
-  setGauge('sendam_queue_active_jobs', active, { queue: queueName });
-  setGauge('sendam_queue_failed_jobs', failed, { queue: queueName });
-  setGauge('sendam_queue_delayed_jobs', delayed, { queue: queueName });
-  setGauge('sendam_queue_lag_seconds', oldestJobAgeSeconds, { queue: queueName });
+  setGauge('chatpay_queue_backlog_size', backlog, { queue: queueName });
+  setGauge('chatpay_queue_waiting_jobs', waiting, { queue: queueName });
+  setGauge('chatpay_queue_active_jobs', active, { queue: queueName });
+  setGauge('chatpay_queue_failed_jobs', failed, { queue: queueName });
+  setGauge('chatpay_queue_delayed_jobs', delayed, { queue: queueName });
+  setGauge('chatpay_queue_lag_seconds', oldestJobAgeSeconds, { queue: queueName });
 
   const alerts = [];
 
@@ -35,12 +35,12 @@ const evaluateQueueHealth = (queueName, stats = {}) => {
     const msg = `CRITICAL: Queue "${queueName}" backlog (${backlog}) exceeds critical threshold (${THRESHOLDS.BACKLOG_CRITICAL})`;
     alerts.push(msg);
     logger.error('queue_backlog_critical', { queue: queueName, backlog, threshold: THRESHOLDS.BACKLOG_CRITICAL });
-    increment('sendam_queue_alerts_total', { queue: queueName, severity: 'critical', type: 'backlog' });
+    increment('chatpay_queue_alerts_total', { queue: queueName, severity: 'critical', type: 'backlog' });
   } else if (backlog >= THRESHOLDS.BACKLOG_WARNING) {
     const msg = `WARNING: Queue "${queueName}" backlog (${backlog}) exceeds warning threshold (${THRESHOLDS.BACKLOG_WARNING})`;
     alerts.push(msg);
     logger.warn('queue_backlog_warning', { queue: queueName, backlog, threshold: THRESHOLDS.BACKLOG_WARNING });
-    increment('sendam_queue_alerts_total', { queue: queueName, severity: 'warning', type: 'backlog' });
+    increment('chatpay_queue_alerts_total', { queue: queueName, severity: 'warning', type: 'backlog' });
   }
 
   // Check latency/lag thresholds
@@ -48,12 +48,12 @@ const evaluateQueueHealth = (queueName, stats = {}) => {
     const msg = `CRITICAL: Queue "${queueName}" oldest job age (${oldestJobAgeSeconds}s) exceeds critical lag threshold (${THRESHOLDS.JOB_LAG_CRITICAL_SECONDS}s)`;
     alerts.push(msg);
     logger.error('queue_lag_critical', { queue: queueName, lagSeconds: oldestJobAgeSeconds, threshold: THRESHOLDS.JOB_LAG_CRITICAL_SECONDS });
-    increment('sendam_queue_alerts_total', { queue: queueName, severity: 'critical', type: 'lag' });
+    increment('chatpay_queue_alerts_total', { queue: queueName, severity: 'critical', type: 'lag' });
   } else if (oldestJobAgeSeconds >= THRESHOLDS.JOB_LAG_WARNING_SECONDS) {
     const msg = `WARNING: Queue "${queueName}" oldest job age (${oldestJobAgeSeconds}s) exceeds warning lag threshold (${THRESHOLDS.JOB_LAG_WARNING_SECONDS}s)`;
     alerts.push(msg);
     logger.warn('queue_lag_warning', { queue: queueName, lagSeconds: oldestJobAgeSeconds, threshold: THRESHOLDS.JOB_LAG_WARNING_SECONDS });
-    increment('sendam_queue_alerts_total', { queue: queueName, severity: 'warning', type: 'lag' });
+    increment('chatpay_queue_alerts_total', { queue: queueName, severity: 'warning', type: 'lag' });
   }
 
   // Check failed jobs
@@ -61,7 +61,7 @@ const evaluateQueueHealth = (queueName, stats = {}) => {
     const msg = `CRITICAL: Queue "${queueName}" failed jobs count (${failed}) exceeds threshold (${THRESHOLDS.FAILED_JOBS_THRESHOLD})`;
     alerts.push(msg);
     logger.error('queue_failed_jobs_critical', { queue: queueName, failed, threshold: THRESHOLDS.FAILED_JOBS_THRESHOLD });
-    increment('sendam_queue_alerts_total', { queue: queueName, severity: 'critical', type: 'failures' });
+    increment('chatpay_queue_alerts_total', { queue: queueName, severity: 'critical', type: 'failures' });
   }
 
   return {

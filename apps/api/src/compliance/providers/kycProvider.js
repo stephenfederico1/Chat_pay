@@ -13,7 +13,7 @@
 // The raw BVN/NIN is never stored or logged: only an HMAC-SHA256 of it (keyed
 // with KYC_ID_HASH_SECRET, so it can't be brute-forced from the 11-digit space
 // without the key) and its last four digits. The hash also stops one BVN/NIN
-// from verifying more than one SendAm account.
+// from verifying more than one ChatPay account.
 
 const crypto = require('crypto');
 const prisma = require('../../common/prisma');

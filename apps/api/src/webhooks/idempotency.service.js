@@ -130,7 +130,7 @@ const withIdempotency = async (
   const eventAt = toDate(eventTimestamp);
 
   const report = (outcome, extra = {}) => {
-    increment('sendam_webhook_idempotency_total', { source, outcome });
+    increment('chatpay_webhook_idempotency_total', { source, outcome });
     const log = outcome === OUTCOME.PROCESSED ? logger.info : logger.warn;
     log('webhook_idempotency', { source, eventKey, subjectId, outcome, ...extra });
   };

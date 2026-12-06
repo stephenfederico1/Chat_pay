@@ -1,7 +1,7 @@
 const config = require('../config/env');
 const { getRedisConnection } = require('../config/redis');
 
-const keyFor = (id) => `sendam:whatsapp:accepted:${id}`;
+const keyFor = (id) => `chatpay:whatsapp:accepted:${id}`;
 
 // Cache only messages already accepted by the durable inbox/queue. A cache
 // failure or miss falls through to the existing database idempotency check.

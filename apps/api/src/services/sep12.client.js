@@ -12,7 +12,7 @@ const SEP12_STATUSES = Object.freeze({
   REJECTED: 'REJECTED',
 });
 
-// Mapping from SendAm KYC ID types (Smile ID / Dojah / African corridors)
+// Mapping from ChatPay KYC ID types (Smile ID / Dojah / African corridors)
 // to standard SEP-9 id_type values expected by Stellar SEP-12 anchors.
 const ID_TYPE_MAP = Object.freeze({
   BVN: 'tax_id',
@@ -86,7 +86,7 @@ const pickFirstNonEmpty = (...values) => {
 };
 
 /**
- * Maps a SendAm KycProfile (and optional User / extra fields) to standard
+ * Maps a ChatPay KycProfile (and optional User / extra fields) to standard
  * SEP-9 / SEP-12 customer identity fields for anchor KYC submission.
  */
 const mapKycProfileToSep12 = (profile = {}, user = {}, extraFields = {}) => {
@@ -439,7 +439,7 @@ const putCustomer = async (params = {}, options = {}) => {
 };
 
 /**
- * High-level helper that maps a SendAm KycProfile, submits it to the anchor's
+ * High-level helper that maps a ChatPay KycProfile, submits it to the anchor's
  * SEP-12 endpoint, and optionally records the returned customer ID in KycProfile.metadata.
  */
 const submitKycProfile = async (params = {}, options = {}) => {

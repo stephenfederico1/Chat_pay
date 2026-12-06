@@ -41,7 +41,7 @@ const resolveSigningKey = () => {
  * Resolve endpoint URLs dynamically based on environment or incoming request.
  */
 const resolveEndpoints = (req = null) => {
-  const homeDomain = config.stellar?.auth?.homeDomain || process.env.STELLAR_HOME_DOMAIN || 'sendam.app';
+  const homeDomain = config.stellar?.auth?.homeDomain || process.env.STELLAR_HOME_DOMAIN || 'chatpay.app';
   const webAuthDomain = config.stellar?.auth?.webAuthDomain || process.env.STELLAR_WEB_AUTH_DOMAIN || `api.${homeDomain}`;
 
   let requestProtocol = 'https';
@@ -154,22 +154,22 @@ const getStellarTomlData = (options = {}) => {
   }
 
   data.DOCUMENTATION = {
-    ORG_NAME: process.env.STELLAR_ORG_NAME || 'SendAm',
-    ORG_DBA: process.env.STELLAR_ORG_DBA || 'SendAm',
+    ORG_NAME: process.env.STELLAR_ORG_NAME || 'ChatPay',
+    ORG_DBA: process.env.STELLAR_ORG_DBA || 'ChatPay',
     ORG_URL: process.env.STELLAR_ORG_URL || `https://${endpoints.homeDomain}`,
     ORG_LOGO: process.env.STELLAR_ORG_LOGO || `https://${endpoints.homeDomain}/logo-sent.svg`,
-    ORG_DESCRIPTION: process.env.STELLAR_ORG_DESCRIPTION || 'WhatsApp-first Stellar remittance and payment bridge for Africa',
-    ORG_OFFICIAL_EMAIL: process.env.STELLAR_ORG_OFFICIAL_EMAIL || 'support@sendam.app',
-    ORG_SUPPORT_EMAIL: process.env.STELLAR_ORG_SUPPORT_EMAIL || 'support@sendam.app',
-    ORG_GITHUB: process.env.STELLAR_ORG_GITHUB || 'https://github.com/EF-CHAIN/SendAm',
-    ORG_TWITTER: process.env.STELLAR_ORG_TWITTER || '@SendAmApp',
+    ORG_DESCRIPTION: process.env.STELLAR_ORG_DESCRIPTION || 'Chat-first Stellar remittance and payment bridge for Africa',
+    ORG_OFFICIAL_EMAIL: process.env.STELLAR_ORG_OFFICIAL_EMAIL || 'support@chatpay.app',
+    ORG_SUPPORT_EMAIL: process.env.STELLAR_ORG_SUPPORT_EMAIL || 'support@chatpay.app',
+    ORG_GITHUB: process.env.STELLAR_ORG_GITHUB || 'https://github.com/stephenfederico1/Chat_pay',
+    ORG_TWITTER: process.env.STELLAR_ORG_TWITTER || '@ChatPayApp',
   };
 
   data.PRINCIPALS = [
     {
-      name: 'SendAm Operations',
-      email: 'support@sendam.app',
-      github: 'https://github.com/EF-CHAIN/SendAm',
+      name: 'ChatPay Operations',
+      email: 'support@chatpay.app',
+      github: 'https://github.com/stephenfederico1/Chat_pay',
     },
   ];
 
@@ -201,7 +201,7 @@ const formatValue = (val) => {
  */
 const serializeToml = (data) => {
   const lines = [
-    '# Stellar SEP-1 Discovery Configuration for SendAm',
+    '# Stellar SEP-1 Discovery Configuration for ChatPay',
     '# Specification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md',
     '',
   ];

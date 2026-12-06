@@ -16,10 +16,10 @@ const createWorkerHealth = ({
   let ready = false;
   const labels = { worker_id: workerId };
 
-  setGauge('sendam_worker_info', 1, labels);
-  setGauge('sendam_worker_ready', () => (ready ? 1 : 0), labels);
-  setGauge('sendam_worker_last_heartbeat_timestamp_seconds', () => lastHeartbeatAt / 1000, labels);
-  setGauge('sendam_worker_heartbeat_age_seconds', () => Math.max(0, (now() - lastHeartbeatAt) / 1000), labels);
+  setGauge('chatpay_worker_info', 1, labels);
+  setGauge('chatpay_worker_ready', () => (ready ? 1 : 0), labels);
+  setGauge('chatpay_worker_last_heartbeat_timestamp_seconds', () => lastHeartbeatAt / 1000, labels);
+  setGauge('chatpay_worker_heartbeat_age_seconds', () => Math.max(0, (now() - lastHeartbeatAt) / 1000), labels);
 
   const check = async () => {
     const [database, redis] = await Promise.all([

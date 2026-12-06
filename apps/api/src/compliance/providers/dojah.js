@@ -3,7 +3,7 @@
 // Dojah identity lookup for Nigerian BVN / NIN (#982).
 //
 // Dojah's KYC lookups are synchronous: the identity record comes back in the
-// response, so SendAm can compare name and date of birth and decide at once.
+// response, so ChatPay can compare name and date of birth and decide at once.
 // Auth is the `AppId` + `Authorization` (secret key) header pair.
 //
 // Before enabling in production, confirm the endpoint paths and response

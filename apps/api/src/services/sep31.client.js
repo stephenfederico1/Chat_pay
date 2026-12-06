@@ -280,11 +280,11 @@ const getInfo = async ({ directPaymentServerUrl, lang, jwt } = {}, options = {})
       },
       timeout,
     });
-    increment('sendam_sep31_requests_total', { operation: 'info', result: 'success' });
+    increment('chatpay_sep31_requests_total', { operation: 'info', result: 'success' });
     return response.data || {};
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'info');
-    increment('sendam_sep31_requests_total', { operation: 'info', result: wrapped.code });
+    increment('chatpay_sep31_requests_total', { operation: 'info', result: wrapped.code });
     throw wrapped;
   }
 };
@@ -399,10 +399,10 @@ const createTransaction = async (
       timeout,
     });
     data = response.data || {};
-    increment('sendam_sep31_requests_total', { operation: 'create_transaction', result: 'success' });
+    increment('chatpay_sep31_requests_total', { operation: 'create_transaction', result: 'success' });
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'create_transaction');
-    increment('sendam_sep31_requests_total', { operation: 'create_transaction', result: wrapped.code });
+    increment('chatpay_sep31_requests_total', { operation: 'create_transaction', result: wrapped.code });
     throw wrapped;
   }
 
@@ -463,11 +463,11 @@ const getTransaction = async ({ directPaymentServerUrl, jwt, id, lang } = {}, op
       },
       timeout,
     });
-    increment('sendam_sep31_requests_total', { operation: 'get_transaction', result: 'success' });
+    increment('chatpay_sep31_requests_total', { operation: 'get_transaction', result: 'success' });
     return normalizeSep31Transaction(response.data);
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'get_transaction');
-    increment('sendam_sep31_requests_total', { operation: 'get_transaction', result: wrapped.code });
+    increment('chatpay_sep31_requests_total', { operation: 'get_transaction', result: wrapped.code });
     throw wrapped;
   }
 };
@@ -505,11 +505,11 @@ const updateTransaction = async ({ directPaymentServerUrl, jwt, id, fields } = {
         timeout,
       },
     );
-    increment('sendam_sep31_requests_total', { operation: 'update_transaction', result: 'success' });
+    increment('chatpay_sep31_requests_total', { operation: 'update_transaction', result: 'success' });
     return response.data || { updated: true };
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'update_transaction');
-    increment('sendam_sep31_requests_total', { operation: 'update_transaction', result: wrapped.code });
+    increment('chatpay_sep31_requests_total', { operation: 'update_transaction', result: wrapped.code });
     throw wrapped;
   }
 };
@@ -548,11 +548,11 @@ const registerCallback = async ({ directPaymentServerUrl, jwt, id, callbackUrl }
         timeout,
       },
     );
-    increment('sendam_sep31_requests_total', { operation: 'register_callback', result: 'success' });
+    increment('chatpay_sep31_requests_total', { operation: 'register_callback', result: 'success' });
     return response.data || { registered: true, url };
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'register_callback');
-    increment('sendam_sep31_requests_total', { operation: 'register_callback', result: wrapped.code });
+    increment('chatpay_sep31_requests_total', { operation: 'register_callback', result: wrapped.code });
     throw wrapped;
   }
 };

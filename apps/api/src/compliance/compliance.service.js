@@ -184,7 +184,7 @@ const startKycVerification = async ({ user, applicant }) => {
   // A provider job id is stable for the profile. Repeated client requests and
   // retry-after-timeout submissions therefore cannot create multiple jobs.
   if (profile.status === 'pending' && profile.providerReference) return profile;
-  const jobId = profile.providerReference || `sendam-${profile.id}`;
+  const jobId = profile.providerReference || `chatpay-${profile.id}`;
   await prisma.kycProfile.update({
     where: { id: profile.id },
     data: {

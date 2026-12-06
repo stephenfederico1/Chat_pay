@@ -136,12 +136,12 @@ const setGauge = (name, value, labels = {}) => {
 
 const renderMetrics = () => {
   const lines = [
-    '# HELP sendam_process_uptime_seconds Process uptime.',
-    '# TYPE sendam_process_uptime_seconds gauge',
-    `sendam_process_uptime_seconds ${process.uptime()}`,
-    '# HELP sendam_process_resident_memory_bytes Resident memory.',
-    '# TYPE sendam_process_resident_memory_bytes gauge',
-    `sendam_process_resident_memory_bytes ${process.memoryUsage().rss}`,
+    '# HELP chatpay_process_uptime_seconds Process uptime.',
+    '# TYPE chatpay_process_uptime_seconds gauge',
+    `chatpay_process_uptime_seconds ${process.uptime()}`,
+    '# HELP chatpay_process_resident_memory_bytes Resident memory.',
+    '# TYPE chatpay_process_resident_memory_bytes gauge',
+    `chatpay_process_resident_memory_bytes ${process.memoryUsage().rss}`,
   ];
   const names = new Set();
   for (const metric of counters.values()) {
@@ -205,8 +205,8 @@ const requestMetrics = (req, res, next) => {
     });
 
     const labels = { method: req.method, route, status_code: res.statusCode };
-    increment('sendam_http_requests_total', labels);
-    observeDuration('sendam_http_request_duration_seconds', labels, Number(process.hrtime.bigint() - started) / 1e9);
+    increment('chatpay_http_requests_total', labels);
+    observeDuration('chatpay_http_request_duration_seconds', labels, Number(process.hrtime.bigint() - started) / 1e9);
   };
 
   res.once('finish', capture);

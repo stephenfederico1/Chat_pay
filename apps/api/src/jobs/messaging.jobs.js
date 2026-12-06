@@ -39,7 +39,7 @@ const startWebhookInboxDrain = ({
       // Backlog age matters more than depth: a small queue that is not moving
       // is the real failure, and is what should page someone.
       const stats = await webhookInbox.inboxStats(db);
-      increment('sendam_webhook_inbox_backlog', { size: String(stats.backlog) });
+      increment('chatpay_webhook_inbox_backlog', { size: String(stats.backlog) });
       if (stats.deadLettered > 0) {
         logger.warn('webhook_inbox_dead_letters', { count: stats.deadLettered });
       }
@@ -72,7 +72,7 @@ const startOutboxReconciler = ({
     try {
       const flagged = await outbox.reconcileUnresolvedSends(db, { olderThanMs });
       if (flagged.length) {
-        increment('sendam_notification_unresolved_total', { count: String(flagged.length) });
+        increment('chatpay_notification_unresolved_total', { count: String(flagged.length) });
       }
     } catch (error) {
       logger.error(`Notification outbox reconciliation failed: ${error.message}`);

@@ -25,7 +25,7 @@ const submitVerification = async ({ jobId, userId, phoneNumber, applicant }) => 
   const timestamp = new Date().toISOString();
   const payload = {
     source_sdk: 'rest_api',
-    source_sdk_version: 'sendam-1.0',
+    source_sdk_version: 'chatpay-1.0',
     partner_id: String(config.compliance.smileId.partnerId),
     signature: signatureFor(timestamp),
     timestamp,

@@ -4,7 +4,7 @@ const { Pool } = require('pg');
 const config = require('../config/env');
 const { increment, observeDuration, setGauge } = require('../observability/metrics');
 
-const dbUrl = config.databaseUrl || process.env.DATABASE_URL || 'postgresql://user:pass@localhost:5432/sendam_dev';
+const dbUrl = config.databaseUrl || process.env.DATABASE_URL || 'postgresql://user:pass@localhost:5432/chatpay_dev';
 
 if (!dbUrl) {
   throw new Error('DATABASE_URL must be set. Use your Neon PostgreSQL connection string.');
@@ -19,8 +19,8 @@ const pool = new Pool({
   connectionTimeoutMillis: poolConfig.connectionTimeoutMs || 5000,
   idleTimeoutMillis: poolConfig.poolTimeoutMs || 10000,
 });
-pool.on('error', (error) => increment('sendam_database_pool_errors_total', { message: error.message }));
-pool.on('acquire', () => setGauge('sendam_database_pool_waiting', pool.waitingCount));
+pool.on('error', (error) => increment('chatpay_database_pool_errors_total', { message: error.message }));
+pool.on('acquire', () => setGauge('chatpay_database_pool_waiting', pool.waitingCount));
 const connectFromPool = pool.connect.bind(pool);
 pool.connect = (...args) => {
   if (typeof args[0] === 'function') {
@@ -37,14 +37,14 @@ pool.connect = (...args) => {
     const timeout = new Promise((_, reject) => {
       timeoutHandle = setTimeout(() => {
         expired = true;
-        increment('sendam_database_pool_timeouts_total');
+        increment('chatpay_database_pool_timeouts_total');
         reject(new Error('Database pool wait timed out'));
       }, poolConfig.poolTimeoutMs || 10000);
     });
     return Promise.race([connection, timeout]).finally(() => {
       clearTimeout(timeoutHandle);
       observeDuration(
-        'sendam_database_pool_wait_seconds',
+        'chatpay_database_pool_wait_seconds',
         {},
         Number(process.hrtime.bigint() - started) / 1e9,
       );
@@ -56,9 +56,9 @@ pool.connect = (...args) => {
 const adapter = new PrismaPg(pool, { disposeExternalPool: true });
 
 const updatePoolMetrics = () => {
-  setGauge('sendam_database_pool_total', pool.totalCount);
-  setGauge('sendam_database_pool_idle', pool.idleCount);
-  setGauge('sendam_database_pool_waiting', pool.waitingCount);
+  setGauge('chatpay_database_pool_total', pool.totalCount);
+  setGauge('chatpay_database_pool_idle', pool.idleCount);
+  setGauge('chatpay_database_pool_waiting', pool.waitingCount);
 };
 setInterval(updatePoolMetrics, 1000).unref();
 

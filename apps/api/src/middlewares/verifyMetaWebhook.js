@@ -77,7 +77,7 @@ function createVerifyMetaWebhook({
       });
 
       try {
-        increment('sendam_webhook_security_alerts_total', { reason });
+        increment('chatpay_webhook_security_alerts_total', { reason });
       } catch (_err) {
         // Safe fallback if metrics unavailable
       }

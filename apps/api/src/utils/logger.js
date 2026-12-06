@@ -45,7 +45,7 @@ const write = (level, args) => {
   const record = {
     timestamp: new Date().toISOString(),
     level,
-    service: process.env.SERVICE_NAME || 'sendam-api',
+    service: process.env.SERVICE_NAME || 'chatpay-api',
     environment: process.env.NODE_ENV || 'development',
     ...sanitize(getContext()),
     ...normalizeArgs(args),

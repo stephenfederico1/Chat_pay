@@ -270,7 +270,7 @@ const generateSarDraft = async ({
         userId,
         channel: 'compliance',
         type: 'COMPLIANCE_SAR_ALERT',
-        recipient: 'compliance-desk@sendam.internal',
+        recipient: 'compliance-desk@chatpay.internal',
         body: `SUSPICIOUS ACTIVITY ALERT: Structuring detected for user ${userId}. Draft SAR ${reportNumber} generated ($${detectionResult.totalAmountUsd}).`,
         status: 'queued',
         referenceType: 'SarReport',

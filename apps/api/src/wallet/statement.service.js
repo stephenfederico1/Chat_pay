@@ -53,7 +53,7 @@ const buildPdfDocument = ({ title, metadata = [], summary = [], headers = [], ro
   // Subtitle / Brand
   lines.push('/F1 10 Tf');
   lines.push('0 -16 Td');
-  lines.push('(SendAm Direct-Custody Stellar Account Statement) Tj');
+  lines.push('(ChatPay Direct-Custody Stellar Account Statement) Tj');
 
   // Metadata block
   lines.push('/F1 9 Tf');
@@ -280,7 +280,7 @@ const exportStatementCsv = async ({ userId, startDate, endDate, asset, actingAct
   const data = await buildStatementData({ userId, startDate, endDate, asset });
 
   const metadataHeaders = [
-    `# SendAm Account Statement - ${data.statementId}`,
+    `# ChatPay Account Statement - ${data.statementId}`,
     `# Customer Phone: ${data.user.phoneNumber || 'N/A'}`,
     `# Wallet Address: ${data.wallet?.publicKey || 'N/A'}`,
     `# Period: ${data.period.startDate} to ${data.period.endDate}`,

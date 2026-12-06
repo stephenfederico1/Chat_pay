@@ -21,7 +21,7 @@ const { setGauge, metricsHandler, isMetricsAuthorized } = require('./metrics');
 const KNOWN_QUEUES = Object.freeze([
   'whatsapp-inbound',
   'whatsapp-outbound-retry',
-  'sendam-jobs',
+  'chatpay-jobs',
   'partner-webhooks',
   'receipts',
   'batch-settlements',

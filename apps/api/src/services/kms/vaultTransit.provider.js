@@ -4,7 +4,7 @@ const axios = require('axios');
 const logger = require('../../utils/logger');
 
 const DEFAULT_MOUNT = 'transit';
-const DEFAULT_KEY_NAME = 'sendam-wallet-key';
+const DEFAULT_KEY_NAME = 'chatpay-wallet-key';
 const DEFAULT_TIMEOUT_MS = 5000;
 const DEFAULT_RENEW_THRESHOLD_SEC = 300;
 const EXPECTED_DEK_BYTES = 32;

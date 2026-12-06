@@ -1,4 +1,4 @@
-// One-time welcome for recipients who receive money on SendAm before they've
+// One-time welcome for recipients who receive money on ChatPay before they've
 // ever talked to the bot. The welcome fires exactly once per user, keyed on
 // the User row (welcomeSentAt), not on message history.
 //
@@ -9,7 +9,7 @@
 //
 // prisma is injected (not required here) so this stays unit-testable offline.
 
-const WELCOME_MESSAGE = 'You\'ve received money on SendAm — reply "balance" to see it, "help" for commands.';
+const WELCOME_MESSAGE = 'You\'ve received money on ChatPay — reply "balance" to see it, "help" for commands.';
 
 const claimWelcome = async ({ prisma, userId }) => {
   const result = await prisma.user.updateMany({

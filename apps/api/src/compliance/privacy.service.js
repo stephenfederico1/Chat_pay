@@ -62,7 +62,7 @@ const collectExport = async (userId) => {
 
   return {
     exportedAt: new Date().toISOString(),
-    schema: 'sendam-privacy-export/v1',
+    schema: 'chatpay-privacy-export/v1',
     user: user ? stripSecrets(user) : null,
     wallets: wallets.map(stripSecrets),
     transactions: transactions.map(stripSecrets),

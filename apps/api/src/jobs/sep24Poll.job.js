@@ -322,7 +322,7 @@ const applySep24StatusUpdate = async ({
     });
   }
 
-  increment('sendam_sep24_status_transitions_total', {
+  increment('chatpay_sep24_status_transitions_total', {
     from: currentAnchorStatus || 'none',
     to: nextAnchorStatus,
     source,
@@ -402,7 +402,7 @@ const applySep24StatusUpdate = async ({
         || sendResult?.outcome === 'unknown';
 
       if (failedOutcome) {
-        increment('sendam_sep24_notifications_total', { status: nextAnchorStatus, result: 'failed' });
+        increment('chatpay_sep24_notifications_total', { status: nextAnchorStatus, result: 'failed' });
         logger.warn('sep24_notification_failed', {
           transactionId: transaction.id,
           anchorTransactionId,
@@ -427,10 +427,10 @@ const applySep24StatusUpdate = async ({
             },
           });
         }
-        increment('sendam_sep24_notifications_total', { status: nextAnchorStatus, result: 'sent' });
+        increment('chatpay_sep24_notifications_total', { status: nextAnchorStatus, result: 'sent' });
       }
     } catch (err) {
-      increment('sendam_sep24_notifications_total', { status: nextAnchorStatus, result: 'failed' });
+      increment('chatpay_sep24_notifications_total', { status: nextAnchorStatus, result: 'failed' });
       logger.warn('sep24_notification_error', {
         transactionId: transaction.id,
         anchorTransactionId,
@@ -581,8 +581,8 @@ const startSep24Poller = ({
   let lastSuccessfulSweepAt = 0;
   let inFlight = false;
 
-  setGauge('sendam_sep24_poll_sweep_last_success_timestamp_seconds', () => lastSuccessfulSweepAt / 1000);
-  setGauge('sendam_sep24_poll_sweep_age_seconds', () => (
+  setGauge('chatpay_sep24_poll_sweep_last_success_timestamp_seconds', () => lastSuccessfulSweepAt / 1000);
+  setGauge('chatpay_sep24_poll_sweep_age_seconds', () => (
     lastSuccessfulSweepAt ? Math.max(0, (Date.now() - lastSuccessfulSweepAt) / 1000) : -1
   ));
 
@@ -693,7 +693,7 @@ const handleSep24WebhookCallback = async (payload, options = {}) => {
   }
 
   if (!dbTransaction) {
-    increment('sendam_sep24_webhooks_total', { status: txPayload.status, result: 'unmatched' });
+    increment('chatpay_sep24_webhooks_total', { status: txPayload.status, result: 'unmatched' });
     logger.info('sep24_webhook_unmatched', {
       anchorTransactionId: txPayload.id,
       status: txPayload.status,
@@ -718,7 +718,7 @@ const handleSep24WebhookCallback = async (payload, options = {}) => {
     appendEvent: options.appendEvent || getDefaultEventAppender(),
   });
 
-  increment('sendam_sep24_webhooks_total', {
+  increment('chatpay_sep24_webhooks_total', {
     status: txPayload.status,
     result: result.updated ? 'updated' : 'ignored',
   });
@@ -751,7 +751,7 @@ const createSep24WebhookHandler = (options = {}) => async (req, res, next) => {
         : JSON.stringify(req.body || {});
 
       if (!verifyAnchorWebhookSignature({ rawBody, signature, secret })) {
-        increment('sendam_sep24_webhooks_total', { status: 'unknown', result: 'invalid_signature' });
+        increment('chatpay_sep24_webhooks_total', { status: 'unknown', result: 'invalid_signature' });
         return res.status(401).json({
           success: false,
           error: 'Invalid or missing SEP-24 webhook signature',
@@ -766,7 +766,7 @@ const createSep24WebhookHandler = (options = {}) => async (req, res, next) => {
     });
   } catch (error) {
     if (error.statusCode === 400) {
-      increment('sendam_sep24_webhooks_total', { status: 'unknown', result: 'malformed' });
+      increment('chatpay_sep24_webhooks_total', { status: 'unknown', result: 'malformed' });
       return res.status(400).json({
         success: false,
         error: error.message,

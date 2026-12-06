@@ -260,7 +260,7 @@ const createFirmCorridorQuote = async (
   }
 
   const aliased = withIdAlias(persisted);
-  increment('sendam_sep38_firm_quotes_total', {
+  increment('chatpay_sep38_firm_quotes_total', {
     source: resolvedSourceCode,
     target: resolvedTargetCode,
     context,
@@ -302,12 +302,12 @@ const assertFirmQuoteValidForExecution = ({
   now = new Date(),
 } = {}) => {
   if (!quote) {
-    increment('sendam_quote_rejected_total', { reason: 'not_found' });
+    increment('chatpay_quote_rejected_total', { reason: 'not_found' });
     throw new QuoteError(QUOTE_ERROR_CODES.NOT_FOUND, 'Quote not found.');
   }
 
   if (quote.status !== QUOTE_STATUS.ACTIVE) {
-    increment('sendam_quote_rejected_total', { reason: 'not_active' });
+    increment('chatpay_quote_rejected_total', { reason: 'not_active' });
     throw new QuoteError(QUOTE_ERROR_CODES.NOT_ACTIVE, `Quote is ${quote.status} and cannot be submitted.`);
   }
 
@@ -318,31 +318,31 @@ const assertFirmQuoteValidForExecution = ({
   const effectiveExpiresMs = Math.min(localExpiresMs, anchorExpiresMs);
 
   if (!Number.isFinite(localExpiresMs) || effectiveExpiresMs <= nowMs) {
-    increment('sendam_quote_rejected_total', { reason: 'expired' });
+    increment('chatpay_quote_rejected_total', { reason: 'expired' });
     throw new QuoteError(QUOTE_ERROR_CODES.EXPIRED, 'Guaranteed firm quote validity window has expired.');
   }
 
   if (quote.userId == null || String(quote.userId) !== String(userId)) {
-    increment('sendam_quote_rejected_total', { reason: 'ownership' });
+    increment('chatpay_quote_rejected_total', { reason: 'ownership' });
     throw new QuoteError(QUOTE_ERROR_CODES.OWNERSHIP, 'Quote does not belong to this user.');
   }
 
   const normalizedSource = String(sourceAsset || '').trim().toUpperCase();
   if (String(quote.sourceCurrency || '').trim().toUpperCase() !== normalizedSource) {
-    increment('sendam_quote_rejected_total', { reason: 'asset_pair' });
+    increment('chatpay_quote_rejected_total', { reason: 'asset_pair' });
     throw new QuoteError(QUOTE_ERROR_CODES.ASSET_PAIR, 'Quote source currency does not match the payment.');
   }
 
   if (targetAsset) {
     const normalizedTarget = String(targetAsset).trim().toUpperCase();
     if (String(quote.targetCurrency || '').trim().toUpperCase() !== normalizedTarget) {
-      increment('sendam_quote_rejected_total', { reason: 'asset_pair' });
+      increment('chatpay_quote_rejected_total', { reason: 'asset_pair' });
       throw new QuoteError(QUOTE_ERROR_CODES.ASSET_PAIR, 'Quote target currency does not match the payment.');
     }
   }
 
   if (!ratiosEqual(quote.sourceAmount, amount)) {
-    increment('sendam_quote_rejected_total', { reason: 'amount' });
+    increment('chatpay_quote_rejected_total', { reason: 'amount' });
     throw new QuoteError(QUOTE_ERROR_CODES.AMOUNT, 'Quote amount does not match the payment.');
   }
 

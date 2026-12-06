@@ -203,7 +203,7 @@ const buildInteractiveRequestPayload = (params = {}) => {
   if (params.walletName || params.wallet_name) {
     payload.wallet_name = String(params.walletName || params.wallet_name).trim();
   } else {
-    payload.wallet_name = 'SendAm';
+    payload.wallet_name = 'ChatPay';
   }
   if (params.walletUrl || params.wallet_url) {
     payload.wallet_url = String(params.walletUrl || params.wallet_url).trim();

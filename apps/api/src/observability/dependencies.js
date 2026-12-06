@@ -119,8 +119,8 @@ const checkDependency = async (dependency, { timeoutMs = config.health.timeoutMs
     const slow = dependency.degradedAboveMs != null && latencyMs > dependency.degradedAboveMs;
     const status = slow ? STATUS.DEGRADED : STATUS.HEALTHY;
 
-    observeDuration('sendam_dependency_check_duration_seconds', { dependency: dependency.name }, latencyMs / 1000);
-    increment('sendam_dependency_checks_total', { dependency: dependency.name, status });
+    observeDuration('chatpay_dependency_check_duration_seconds', { dependency: dependency.name }, latencyMs / 1000);
+    increment('chatpay_dependency_checks_total', { dependency: dependency.name, status });
 
     return {
       name: dependency.name,
@@ -134,7 +134,7 @@ const checkDependency = async (dependency, { timeoutMs = config.health.timeoutMs
     };
   } catch (error) {
     const latencyMs = Date.now() - startedAt;
-    increment('sendam_dependency_checks_total', { dependency: dependency.name, status: STATUS.UNHEALTHY });
+    increment('chatpay_dependency_checks_total', { dependency: dependency.name, status: STATUS.UNHEALTHY });
     return {
       name: dependency.name,
       criticality: dependency.criticality,
@@ -177,7 +177,7 @@ const aggregate = (results) => {
 const raiseAlerts = (results) => {
   for (const result of results) {
     if (result.status === STATUS.HEALTHY) continue;
-    increment('sendam_dependency_alerts_total', {
+    increment('chatpay_dependency_alerts_total', {
       dependency: result.name,
       status: result.status,
       criticality: result.criticality,
@@ -217,7 +217,7 @@ const checkAll = async (options = {}) => {
   // A gauge per dependency, so an alert rule can fire on the dependency being
   // down rather than on the absence of a log line.
   for (const dependency of dependencies) {
-    setGauge('sendam_dependency_up', dependency.status === STATUS.UNHEALTHY ? 0 : 1, {
+    setGauge('chatpay_dependency_up', dependency.status === STATUS.UNHEALTHY ? 0 : 1, {
       dependency: dependency.name,
       criticality: dependency.criticality,
     });

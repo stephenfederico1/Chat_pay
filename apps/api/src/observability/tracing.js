@@ -21,7 +21,7 @@
 const { context, propagation, trace, SpanKind, SpanStatusCode } = require('@opentelemetry/api');
 const logger = require('../utils/logger');
 
-const TRACER_NAME = 'sendam-api';
+const TRACER_NAME = 'chatpay-api';
 const TRACE_CONTEXT_FIELD = 'traceContext';
 
 const truthy = (value) => String(value || '').trim().toLowerCase() === 'true';
@@ -63,7 +63,7 @@ let activeSdk = null;
  */
 const startTracing = ({
   env = process.env,
-  serviceName = env.OTEL_SERVICE_NAME || env.SERVICE_NAME || 'sendam-api',
+  serviceName = env.OTEL_SERVICE_NAME || env.SERVICE_NAME || 'chatpay-api',
   sdkFactory = defaultSdkFactory,
 } = {}) => {
   if (activeSdk) return { enabled: true, shutdown: shutdownTracing };

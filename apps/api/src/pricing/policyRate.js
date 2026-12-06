@@ -67,7 +67,7 @@ const toTimestamp = (value) => {
 };
 
 const throwUnavailable = (detail) => {
-  incrementMetric('sendam_policy_fx_unavailable_total', { reason: detail || 'unknown' });
+  incrementMetric('chatpay_policy_fx_unavailable_total', { reason: detail || 'unknown' });
   throw new PolicyError(
     POLICY_ERROR_CODES.FX_UNAVAILABLE,
     'Pricing is unavailable; this payment cannot be evaluated against compliance limits.',
@@ -75,7 +75,7 @@ const throwUnavailable = (detail) => {
 };
 
 const throwStale = () => {
-  incrementMetric('sendam_policy_fx_stale_total');
+  incrementMetric('chatpay_policy_fx_stale_total');
   throw new PolicyError(
     POLICY_ERROR_CODES.FX_STALE,
     'Pricing is stale; this payment cannot be evaluated against compliance limits.',

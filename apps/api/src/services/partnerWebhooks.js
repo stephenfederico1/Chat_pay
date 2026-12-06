@@ -11,8 +11,8 @@
 // `buildWebhookConfig()` to produce the stored shape.
 //
 // Wire format (what a partner verifies):
-//   X-SendAm-Timestamp: <unix seconds>
-//   X-SendAm-Signature: sha256=<hex HMAC-SHA256(secret, `${timestamp}.${rawBody}`)>
+//   X-ChatPay-Timestamp: <unix seconds>
+//   X-ChatPay-Signature: sha256=<hex HMAC-SHA256(secret, `${timestamp}.${rawBody}`)>
 // Binding the timestamp into the MAC lets receivers reject replays.
 //
 // Delivery succeeds on any 2xx. Anything else (non-2xx, timeout, network error)
@@ -33,10 +33,10 @@ const BACKOFF_BASE_MS = 2000;
 const REQUEST_TIMEOUT_MS = 10000;
 const SIGNATURE_TOLERANCE_SECONDS = 300;
 
-const SIGNATURE_HEADER = 'X-SendAm-Signature';
-const TIMESTAMP_HEADER = 'X-SendAm-Timestamp';
-const EVENT_HEADER = 'X-SendAm-Event';
-const DELIVERY_HEADER = 'X-SendAm-Delivery';
+const SIGNATURE_HEADER = 'X-ChatPay-Signature';
+const TIMESTAMP_HEADER = 'X-ChatPay-Timestamp';
+const EVENT_HEADER = 'X-ChatPay-Event';
+const DELIVERY_HEADER = 'X-ChatPay-Delivery';
 
 const defaultCrypto = () => require('./crypto.service');
 
@@ -128,7 +128,7 @@ const buildDeliveryRequest = ({ secret, eventType, deliveryId, payload, now = Da
     body,
     headers: {
       'Content-Type': 'application/json',
-      'User-Agent': 'SendAm-Webhooks/1.0',
+      'User-Agent': 'ChatPay-Webhooks/1.0',
       [EVENT_HEADER]: eventType,
       [DELIVERY_HEADER]: deliveryId,
       [TIMESTAMP_HEADER]: timestamp,
@@ -152,7 +152,7 @@ const dispatchPartnerWebhook = async ({
     attempts: MAX_ATTEMPTS,
     backoff: { type: 'exponential', delay: BACKOFF_BASE_MS },
   });
-  increment('sendam_partner_webhooks_total', { status: 'enqueued' });
+  increment('chatpay_partner_webhooks_total', { status: 'enqueued' });
   return { deliveryId: id, job };
 };
 
@@ -188,9 +188,9 @@ const processPartnerWebhookJob = async (job, deps = {}) => {
   const attempt = (job.attemptsMade || 0) + 1;
 
   const record = async (outcome) => {
-    increment('sendam_partner_webhooks_total', { status: outcome.status });
+    increment('chatpay_partner_webhooks_total', { status: outcome.status });
     if (outcome.latencyMs !== undefined) {
-      observeDuration('sendam_partner_webhook_latency_seconds', { status: outcome.status }, outcome.latencyMs / 1000);
+      observeDuration('chatpay_partner_webhook_latency_seconds', { status: outcome.status }, outcome.latencyMs / 1000);
     }
     await audit({
       actorType: 'system',

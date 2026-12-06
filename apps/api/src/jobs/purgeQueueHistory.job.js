@@ -63,10 +63,10 @@ const purgeQueueHistory = async ({
     for (const status of PURGE_STATUSES) {
       try {
         const removed = await cleanStatus(queue, status, { retentionMs, batchSize, maxBatches });
-        if (removed > 0) increment('sendam_queue_history_purged_total', { queue: name, status }, removed);
+        if (removed > 0) increment('chatpay_queue_history_purged_total', { queue: name, status }, removed);
         results.push({ queue: name, status, removed });
       } catch (error) {
-        increment('sendam_queue_history_purge_failures_total', { queue: name, status });
+        increment('chatpay_queue_history_purge_failures_total', { queue: name, status });
         logger.error('queue_history_purge_failed', { queue: name, status, message: error.message });
         results.push({ queue: name, status, removed: 0, error: error.message });
       }

@@ -9,7 +9,7 @@ const crypto = require('crypto');
 
 class MetadataVerifier {
   constructor(options = {}) {
-    this.trustedSecret = options.trustedSecret || process.env.METADATA_SIGNING_SECRET || 'default_sendam_metadata_secret';
+    this.trustedSecret = options.trustedSecret || process.env.METADATA_SIGNING_SECRET || 'default_chatpay_metadata_secret';
     this.allowedAssets = options.allowedAssets || ['XLM', 'USDC', 'EURC', 'NGN'];
   }
 

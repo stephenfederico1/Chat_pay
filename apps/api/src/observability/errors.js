@@ -6,7 +6,7 @@ let initialized = false;
 
 const captureException = async (error, extra = {}) => {
   const context = { ...getContext(), ...extra };
-  increment('sendam_exceptions_total', { source: context.source || 'application' });
+  increment('chatpay_exceptions_total', { source: context.source || 'application' });
   const endpoint = process.env.ERROR_MONITOR_WEBHOOK_URL;
   if (!endpoint) return false;
 
@@ -22,8 +22,8 @@ const captureException = async (error, extra = {}) => {
         ...(process.env.ERROR_MONITOR_TOKEN && { authorization: `Bearer ${process.env.ERROR_MONITOR_TOKEN}` }),
       },
       body: JSON.stringify(logger.sanitize({
-        event: 'sendam_exception',
-        service: process.env.SERVICE_NAME || 'sendam-api',
+        event: 'chatpay_exception',
+        service: process.env.SERVICE_NAME || 'chatpay-api',
         environment: process.env.NODE_ENV || 'development',
         release: process.env.RELEASE_SHA,
         error,

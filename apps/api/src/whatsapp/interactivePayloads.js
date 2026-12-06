@@ -153,7 +153,7 @@ const buildPaymentConfirmationButtons = ({
   cancelTitle = 'Cancel',
   bodyText,
   header,
-  footer = 'SendAm Instant Settlement',
+  footer = 'ChatPay Instant Settlement',
 } = {}) => {
   let text = bodyText;
   if (!text) {
@@ -275,7 +275,7 @@ const buildListMenu = (bodyText, buttonText, sections, options = {}) => {
  * @param {string} [params.buttonText='Select Corridor']
  * @param {string} [params.sectionTitle='Available Corridors']
  * @param {string} [params.header]
- * @param {string} [params.footer='SendAm Cross-Border Rails']
+ * @param {string} [params.footer='ChatPay Cross-Border Rails']
  * @returns {object} WhatsApp interactive list payload.
  */
 const buildCorridorSelectionMenu = ({
@@ -290,7 +290,7 @@ const buildCorridorSelectionMenu = ({
   buttonText = 'Select Corridor',
   sectionTitle = 'Available Corridors',
   header,
-  footer = 'SendAm Cross-Border Rails',
+  footer = 'ChatPay Cross-Border Rails',
 } = {}) => {
   const rows = corridors.slice(0, LIMITS.LIST_MAX_TOTAL_ROWS).map((c, i) => {
     if (typeof c === 'string') {

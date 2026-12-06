@@ -81,7 +81,7 @@ const purgeModel = async (model, { now = new Date(), dryRun = false, db = prisma
     }));
   }
 
-  increment('sendam_retention_records_total', { model, action: policy.action });
+  increment('chatpay_retention_records_total', { model, action: policy.action });
   return { model, action: policy.action, cutoff, eligible, affected, dryRun: false };
 };
 
@@ -107,7 +107,7 @@ const runRetentionSweep = async ({ now = new Date(), dryRun = false, db = prisma
     try {
       results.push(await purgeModel(model, { now, dryRun, db, protectedUserIds }));
     } catch (error) {
-      increment('sendam_retention_failures_total', { model });
+      increment('chatpay_retention_failures_total', { model });
       logger.error('retention_model_failed', { model, message: error.message });
       results.push({ model, error: error.message });
     }

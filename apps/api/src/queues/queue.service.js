@@ -60,17 +60,17 @@ const { handleExhaustedJob } = require('./dlqManager');
 const { bullBackoffStrategy, FULL_JITTER_BACKOFF_TYPE } = require('./retryStrategy');
 
 const registerProcessor = (name, processor, { concurrency, lockDuration } = {}) => {
-  setGauge('sendam_worker_last_successful_processing_timestamp_seconds', 0, { queue: name });
+  setGauge('chatpay_worker_last_successful_processing_timestamp_seconds', 0, { queue: name });
   const observedProcessor = async (job, token) => {
     const correlationId = correlationIdFrom(job.data?.correlationId || String(job.id || ''));
     trackInFlight(name, 1);
     return runWithContext({ correlationId, jobId: job.id, queue: name }, async () => {
       const started = process.hrtime.bigint();
-      increment('sendam_queue_jobs_total', { queue: name, status: 'active' });
+      increment('chatpay_queue_jobs_total', { queue: name, status: 'active' });
       const enqueuedAt = Number(job.timestamp);
       if (Number.isFinite(enqueuedAt)) {
         const waitSeconds = Math.max(0, (Date.now() - enqueuedAt) / 1000);
-        observeDuration('sendam_queue_job_age_seconds', { queue: name }, waitSeconds);
+        observeDuration('chatpay_queue_job_age_seconds', { queue: name }, waitSeconds);
         observeDuration('bullmq_job_wait_seconds', { queue: name }, waitSeconds);
       }
       try {
@@ -85,11 +85,11 @@ const registerProcessor = (name, processor, { concurrency, lockDuration } = {}) 
             attributes: { 'messaging.system': 'bullmq', 'messaging.destination.name': name, 'messaging.message.id': String(job.id ?? '') },
           },
         );
-        increment('sendam_queue_jobs_total', { queue: name, status: 'completed' });
-        setGauge('sendam_worker_last_successful_processing_timestamp_seconds', Date.now() / 1000, { queue: name });
+        increment('chatpay_queue_jobs_total', { queue: name, status: 'completed' });
+        setGauge('chatpay_worker_last_successful_processing_timestamp_seconds', Date.now() / 1000, { queue: name });
         return result;
       } catch (error) {
-        increment('sendam_queue_jobs_total', { queue: name, status: 'failed' });
+        increment('chatpay_queue_jobs_total', { queue: name, status: 'failed' });
         logger.error('queue_job_failed', { queue: name, jobId: job.id, error });
         captureException(error, { source: 'worker', queue: name, jobId: job.id });
 
@@ -103,7 +103,7 @@ const registerProcessor = (name, processor, { concurrency, lockDuration } = {}) 
       } finally {
         trackInFlight(name, -1);
         const durationSeconds = Number(process.hrtime.bigint() - started) / 1e9;
-        observeDuration('sendam_queue_job_duration_seconds', { queue: name }, durationSeconds);
+        observeDuration('chatpay_queue_job_duration_seconds', { queue: name }, durationSeconds);
         observeDuration('bullmq_job_duration_seconds', { queue: name }, durationSeconds);
       }
     });
@@ -142,7 +142,7 @@ const registerProcessor = (name, processor, { concurrency, lockDuration } = {}) 
       }
     });
     worker.on('stalled', (jobId) => {
-      increment('sendam_queue_stalled_jobs_total', { queue: name });
+      increment('chatpay_queue_stalled_jobs_total', { queue: name });
       logger.error('queue_job_stalled', { queue: name, jobId });
     });
     worker.on('error', (error) => {
@@ -172,7 +172,7 @@ const enqueue = async (name, jobName, data, options = {}) => {
       removeOnFail: 5000,
       ...options,
     });
-    increment('sendam_queue_jobs_total', { queue: name, status: 'enqueued' });
+    increment('chatpay_queue_jobs_total', { queue: name, status: 'enqueued' });
     return job;
   }
 
@@ -184,7 +184,7 @@ const enqueue = async (name, jobName, data, options = {}) => {
     // durable enqueue — so we raise an explicit metric + alert instead of
     // silently degrading. Production is protected by validateEnv (rediss://
     // required) and enqueue() throwing when nothing can process the job.
-    increment('sendam_queue_inline_fallback_total', { queue: name });
+    increment('chatpay_queue_inline_fallback_total', { queue: name });
     logger.warn('queue_inline_fallback', {
       queue: name,
       reason: connection ? 'redis-not-ready' : 'redis-unconfigured',
@@ -195,7 +195,7 @@ const enqueue = async (name, jobName, data, options = {}) => {
     }));
     return { id: options.jobId || `inline-${Date.now()}` };
   }
-  increment('sendam_queue_jobs_total', { queue: name, status: 'failed' });
+  increment('chatpay_queue_jobs_total', { queue: name, status: 'failed' });
   throw new Error(`Queue "${name}" is unavailable: configure REDIS_URL and run the worker process`);
 };
 
@@ -248,13 +248,13 @@ const collectQueueMetrics = async () => {
     const queue = getQueue(name);
     if (!queue) continue;
     const counts = await queue.getJobCounts('waiting', 'active', 'failed', 'delayed');
-    setGauge('sendam_queue_jobs', counts.waiting || 0, { queue: name, status: 'waiting' });
-    setGauge('sendam_queue_jobs', counts.active || 0, { queue: name, status: 'active' });
-    setGauge('sendam_queue_jobs', counts.failed || 0, { queue: name, status: 'failed' });
-    setGauge('sendam_queue_jobs', counts.delayed || 0, { queue: name, status: 'delayed' });
+    setGauge('chatpay_queue_jobs', counts.waiting || 0, { queue: name, status: 'waiting' });
+    setGauge('chatpay_queue_jobs', counts.active || 0, { queue: name, status: 'active' });
+    setGauge('chatpay_queue_jobs', counts.failed || 0, { queue: name, status: 'failed' });
+    setGauge('chatpay_queue_jobs', counts.delayed || 0, { queue: name, status: 'delayed' });
     const [oldest] = await queue.getJobs(['waiting', 'delayed'], 0, 0, true);
     const lagSeconds = oldest?.timestamp ? Math.max(0, (Date.now() - oldest.timestamp) / 1000) : 0;
-    setGauge('sendam_queue_oldest_job_age_seconds', lagSeconds, { queue: name });
+    setGauge('chatpay_queue_oldest_job_age_seconds', lagSeconds, { queue: name });
   }
 };
 

@@ -203,11 +203,11 @@ const getInfo = async ({ quoteServerUrl, jwt } = {}, options = {}) => {
       },
       timeout,
     });
-    increment('sendam_sep38_requests_total', { operation: 'info', result: 'success' });
+    increment('chatpay_sep38_requests_total', { operation: 'info', result: 'success' });
     return response.data || {};
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'info');
-    increment('sendam_sep38_requests_total', { operation: 'info', result: wrapped.code });
+    increment('chatpay_sep38_requests_total', { operation: 'info', result: wrapped.code });
     throw wrapped;
   }
 };
@@ -273,11 +273,11 @@ const getPrices = async (
       },
       timeout,
     });
-    increment('sendam_sep38_requests_total', { operation: 'prices', result: 'success' });
+    increment('chatpay_sep38_requests_total', { operation: 'prices', result: 'success' });
     return response.data || {};
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'prices');
-    increment('sendam_sep38_requests_total', { operation: 'prices', result: wrapped.code });
+    increment('chatpay_sep38_requests_total', { operation: 'prices', result: wrapped.code });
     throw wrapped;
   }
 };
@@ -341,10 +341,10 @@ const getPrice = async (
       timeout,
     });
     data = response.data || {};
-    increment('sendam_sep38_requests_total', { operation: 'price', result: 'success' });
+    increment('chatpay_sep38_requests_total', { operation: 'price', result: 'success' });
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'price');
-    increment('sendam_sep38_requests_total', { operation: 'price', result: wrapped.code });
+    increment('chatpay_sep38_requests_total', { operation: 'price', result: wrapped.code });
     throw wrapped;
   }
 
@@ -479,10 +479,10 @@ const createFirmQuote = async (
       timeout,
     });
     data = response.data || {};
-    increment('sendam_sep38_requests_total', { operation: 'create_quote', result: 'success' });
+    increment('chatpay_sep38_requests_total', { operation: 'create_quote', result: 'success' });
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'create_quote');
-    increment('sendam_sep38_requests_total', { operation: 'create_quote', result: wrapped.code });
+    increment('chatpay_sep38_requests_total', { operation: 'create_quote', result: wrapped.code });
     throw wrapped;
   }
 
@@ -516,10 +516,10 @@ const getFirmQuote = async ({ quoteServerUrl, jwt, id } = {}, options = {}) => {
       timeout,
     });
     data = response.data || {};
-    increment('sendam_sep38_requests_total', { operation: 'get_quote', result: 'success' });
+    increment('chatpay_sep38_requests_total', { operation: 'get_quote', result: 'success' });
   } catch (error) {
     const wrapped = wrapAxiosError(error, 'get_quote');
-    increment('sendam_sep38_requests_total', { operation: 'get_quote', result: wrapped.code });
+    increment('chatpay_sep38_requests_total', { operation: 'get_quote', result: wrapped.code });
     throw wrapped;
   }
 

@@ -38,7 +38,7 @@ const STRINGS = {
 
 const TEMPLATES = {
   GREETING: (name) =>
-    `Hello ${name || 'there'}! Welcome to SendAm. Reply with 'help' to see available commands.`,
+    `Hello ${name || 'there'}! Welcome to ChatPay. Reply with 'help' to see available commands.`,
   GENERIC_ERROR: (message) => `Sorry, an error occurred: ${message}`,
   WALLETS_READY: (statusLines) => `Wallet setup complete.\n\n${statusLines}`,
   WALLETS_EXIST: (statusLines) => `You already have wallets.\n\n${statusLines}`,

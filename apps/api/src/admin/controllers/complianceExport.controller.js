@@ -96,7 +96,7 @@ async function* csvReport(rows) {
 }
 
 const signedPdf = async (rows, signer, generatedAt, filters) => {
-  const doc = new PDFDocument({ margin: 42, info: { Title: 'SendAm regulatory transaction report' } });
+  const doc = new PDFDocument({ margin: 42, info: { Title: 'ChatPay regulatory transaction report' } });
   const chunks = [];
   const buffer = new Promise((resolve, reject) => {
     doc.on('data', (chunk) => chunks.push(chunk));
@@ -105,7 +105,7 @@ const signedPdf = async (rows, signer, generatedAt, filters) => {
   });
   pdfkitAddPlaceholder({
     pdf: doc, reason: 'Regulatory transaction reporting',
-    name: 'SendAm', contactInfo: '', location: '', signatureLength: 16384,
+    name: 'ChatPay', contactInfo: '', location: '', signatureLength: 16384,
   });
   doc.fontSize(20).text('Regulatory transaction report');
   doc.moveDown().fontSize(10).text(`Generated ${generatedAt.toISOString()}`);

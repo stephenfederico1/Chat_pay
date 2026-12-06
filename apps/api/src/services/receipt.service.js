@@ -41,7 +41,7 @@ const buildStandardReceipt = (transaction, options = {}) => {
     },
     recipient,
     sender,
-    receiptUrl: transaction.explorerUrl || `https://send-am-web.vercel.app/receipt/${receiptId}`,
+    receiptUrl: transaction.explorerUrl || `https://chatpay.app/receipt/${receiptId}`,
     quoteId: transaction.quoteId || null,
     metadata: {
       rail: transaction.rail || 'stellar',
@@ -79,7 +79,7 @@ const formatChannelReceiptMessage = (receipt) => {
   }
 
   lines.push('━━━━━━━━━━━━━━━━━━━━');
-  lines.push(`Verify receipt: https://send-am-web.vercel.app/receipt/${receipt.receiptId}`);
+  lines.push(`Verify receipt: https://chatpay.app/receipt/${receipt.receiptId}`);
 
   return lines.join('\n');
 };

@@ -47,7 +47,7 @@ const validateProviderPayload = ({ payload, sourceCurrency, targetCurrency, now 
   const rawText = typeof payload === 'string' ? payload : JSON.stringify(payload);
   const match = rawText.match(/"conversion_rate"\s*:\s*([0-9.eE+-]+)/);
   if (!match || !match[1]) {
-    incrementMetric('sendam_pricing_provider_failures_total', { provider: 'exchangerate-api', reason: 'invalid_data' });
+    incrementMetric('chatpay_pricing_provider_failures_total', { provider: 'exchangerate-api', reason: 'invalid_data' });
     throw new PricingProviderError('PRICING_INVALID_DATA', 'Pricing provider response did not include a conversion rate.');
   }
 
@@ -55,14 +55,14 @@ const validateProviderPayload = ({ payload, sourceCurrency, targetCurrency, now 
   const rate = rateRatio.decimal;
   const maxRate = decimalToRatio(config.pricing?.maxRate ?? '1000000000');
   if (rateRatio.numerator * maxRate.denominator > maxRate.numerator * rateRatio.denominator) {
-    incrementMetric('sendam_pricing_provider_failures_total', { provider: 'exchangerate-api', reason: 'invalid_data' });
+    incrementMetric('chatpay_pricing_provider_failures_total', { provider: 'exchangerate-api', reason: 'invalid_data' });
     throw new PricingProviderError('PRICING_IMPLAUSIBLE_RATE', 'Pricing provider returned an implausible conversion rate.');
   }
 
   const sourceTimestampMatch = rawText.match(/"time_last_update_unix"\s*:\s*(\d+)/);
   const sourceTimestamp = sourceTimestampMatch ? new Date(Number(sourceTimestampMatch[1]) * 1000) : now;
   if (now.getTime() - sourceTimestamp.getTime() > Number(config.pricing?.maxSourceAgeMs ?? 86400000)) {
-    incrementMetric('sendam_pricing_provider_failures_total', { provider: 'exchangerate-api', reason: 'stale_data' });
+    incrementMetric('chatpay_pricing_provider_failures_total', { provider: 'exchangerate-api', reason: 'stale_data' });
     throw new PricingProviderError('PRICING_STALE_DATA', 'Pricing provider returned stale rate data.');
   }
 
@@ -108,7 +108,7 @@ const fetchExchangeRateQuote = async ({ sourceCurrency = 'NGN', targetCurrency =
   } catch (error) {
     if (error instanceof FxAggregatorError) {
       const code = AGGREGATOR_ERROR_CODES[error.code] || 'PRICING_UNAVAILABLE';
-      incrementMetric('sendam_pricing_provider_failures_total', {
+      incrementMetric('chatpay_pricing_provider_failures_total', {
         provider: 'aggregator',
         reason: error.code === 'FX_OPEN_CIRCUIT' ? 'open_circuit' : 'unavailable',
       });
@@ -286,35 +286,35 @@ const createQuote = async ({
 // check and the subsequent write are consistent.
 const validateQuoteForExecution = async ({ quote, userId, asset, amount }) => {
   if (!quote) {
-    incrementMetric('sendam_quote_rejected_total', { reason: 'not_found' });
+    incrementMetric('chatpay_quote_rejected_total', { reason: 'not_found' });
     throw new QuoteError(QUOTE_ERROR_CODES.NOT_FOUND, 'Quote not found.');
   }
 
   if (quote.provider === 'sep38' || quote.metadata?.firm === true) {
     if (quote.status !== QUOTE_STATUS.ACTIVE) {
-      incrementMetric('sendam_quote_rejected_total', { reason: 'not_active' });
+      incrementMetric('chatpay_quote_rejected_total', { reason: 'not_active' });
       throw new QuoteError(QUOTE_ERROR_CODES.NOT_ACTIVE, `Quote is ${quote.status} and cannot be submitted.`);
     }
 
     const anchorExpiresRaw = quote.metadata?.sep38?.anchorExpiresAt;
     const anchorExpiresMs = anchorExpiresRaw ? new Date(anchorExpiresRaw).getTime() : Infinity;
     if (Math.min(new Date(quote.expiresAt).getTime(), anchorExpiresMs) <= Date.now()) {
-      incrementMetric('sendam_quote_rejected_total', { reason: 'expired' });
+      incrementMetric('chatpay_quote_rejected_total', { reason: 'expired' });
       throw new QuoteError(QUOTE_ERROR_CODES.EXPIRED, 'Quote has expired.');
     }
 
     if (quote.userId == null || String(quote.userId) !== String(userId)) {
-      incrementMetric('sendam_quote_rejected_total', { reason: 'ownership' });
+      incrementMetric('chatpay_quote_rejected_total', { reason: 'ownership' });
       throw new QuoteError(QUOTE_ERROR_CODES.OWNERSHIP, 'Quote does not belong to this user.');
     }
 
     if (quote.sourceCurrency !== asset) {
-      incrementMetric('sendam_quote_rejected_total', { reason: 'asset_pair' });
+      incrementMetric('chatpay_quote_rejected_total', { reason: 'asset_pair' });
       throw new QuoteError(QUOTE_ERROR_CODES.ASSET_PAIR, 'Quote asset pair does not match the payment.');
     }
 
     if (compare(quote.sourceAmount, amount, asset) !== 0) {
-      incrementMetric('sendam_quote_rejected_total', { reason: 'amount' });
+      incrementMetric('chatpay_quote_rejected_total', { reason: 'amount' });
       throw new QuoteError(QUOTE_ERROR_CODES.AMOUNT, 'Quote amount does not match the payment.');
     }
 
@@ -322,27 +322,27 @@ const validateQuoteForExecution = async ({ quote, userId, asset, amount }) => {
   }
 
   if (quote.status === QUOTE_STATUS.CONSUMED || quote.status === QUOTE_STATUS.REPLACED || quote.status === QUOTE_STATUS.ORPHANED) {
-    incrementMetric('sendam_quote_rejected_total', { reason: 'not_active' });
+    incrementMetric('chatpay_quote_rejected_total', { reason: 'not_active' });
     throw new QuoteError(QUOTE_ERROR_CODES.NOT_ACTIVE, `Quote is ${quote.status} and cannot be submitted.`);
   }
 
   if (new Date(quote.expiresAt).getTime() <= Date.now()) {
-    incrementMetric('sendam_quote_rejected_total', { reason: 'expired' });
+    incrementMetric('chatpay_quote_rejected_total', { reason: 'expired' });
     throw new QuoteError(QUOTE_ERROR_CODES.EXPIRED, 'Quote has expired.');
   }
 
   if (quote.userId == null || String(quote.userId) !== String(userId)) {
-    incrementMetric('sendam_quote_rejected_total', { reason: 'ownership' });
+    incrementMetric('chatpay_quote_rejected_total', { reason: 'ownership' });
     throw new QuoteError(QUOTE_ERROR_CODES.OWNERSHIP, 'Quote does not belong to this user.');
   }
 
   if (quote.sourceCurrency !== asset || quote.targetCurrency !== asset) {
-    incrementMetric('sendam_quote_rejected_total', { reason: 'asset_pair' });
+    incrementMetric('chatpay_quote_rejected_total', { reason: 'asset_pair' });
     throw new QuoteError(QUOTE_ERROR_CODES.ASSET_PAIR, 'Quote asset pair does not match the payment.');
   }
 
   if (compare(quote.sourceAmount, amount, asset) !== 0) {
-    incrementMetric('sendam_quote_rejected_total', { reason: 'amount' });
+    incrementMetric('chatpay_quote_rejected_total', { reason: 'amount' });
     throw new QuoteError(QUOTE_ERROR_CODES.AMOUNT, 'Quote amount does not match the payment.');
   }
 
@@ -351,7 +351,7 @@ const validateQuoteForExecution = async ({ quote, userId, asset, amount }) => {
   // API key in tests) so availability of pricing never blocks a payment.
   const expectedRate = await getExchangeRate({ sourceCurrency: quote.sourceCurrency, targetCurrency: quote.targetCurrency });
   if (expectedRate != null && quote.rate != null && String(quote.rate) !== String(expectedRate)) {
-    incrementMetric('sendam_quote_rejected_total', { reason: 'rate_stale' });
+    incrementMetric('chatpay_quote_rejected_total', { reason: 'rate_stale' });
     throw new QuoteError(QUOTE_ERROR_CODES.RATE_STALE, 'Quote rate is no longer valid.');
   }
 
@@ -407,7 +407,7 @@ const requote = async ({ userId, quoteId, tx, emit = true } = {}) => {
       entityId: String(fresh.id),
       metadata: { replacedQuoteId: String(stale.id), reason: stale.status === QUOTE_STATUS.EXPIRED ? 'expired' : 'manual' },
     }).catch(() => {});
-    incrementMetric('sendam_quote_requoted_total', { reason: stale.status === QUOTE_STATUS.EXPIRED ? 'expired' : 'manual' });
+    incrementMetric('chatpay_quote_requoted_total', { reason: stale.status === QUOTE_STATUS.EXPIRED ? 'expired' : 'manual' });
   }
 
   return fresh;
@@ -441,8 +441,8 @@ const reconcileQuotes = async ({ prismaClient, now = new Date(), orphanGraceMs =
       entityType: 'Quote',
       metadata: { expired: expired.count, orphaned: orphaned.count },
     }).catch(() => {});
-    if (expired.count > 0) incrementMetric('sendam_quote_expired_total', { reason: 'reconciliation' }, expired.count);
-    if (orphaned.count > 0) incrementMetric('sendam_quote_expired_total', { reason: 'orphaned' }, orphaned.count);
+    if (expired.count > 0) incrementMetric('chatpay_quote_expired_total', { reason: 'reconciliation' }, expired.count);
+    if (orphaned.count > 0) incrementMetric('chatpay_quote_expired_total', { reason: 'orphaned' }, orphaned.count);
   }
 
   return { expired: expired.count, orphaned: orphaned.count };

@@ -5,8 +5,8 @@ const { isContractStrkey } = require('../config/soroban');
 const logger = require('../utils/logger');
 
 const DEFAULT_CHALLENGE_TTL_MS = 5 * 60 * 1000; // 5 minutes
-const DEFAULT_RP_ID = process.env.WEBAUTHN_RP_ID || 'sendam.me';
-const DEFAULT_ORIGIN = process.env.WEBAUTHN_ORIGIN || 'https://sendam.me';
+const DEFAULT_RP_ID = process.env.WEBAUTHN_RP_ID || 'chatpay.me';
+const DEFAULT_ORIGIN = process.env.WEBAUTHN_ORIGIN || 'https://chatpay.me';
 
 // NIST P-256 (secp256r1) SPKI prefix for uncompressed 65-byte point (0x04 || X || Y)
 const SECP256R1_SPKI_HEADER_HEX = '3059301306072a8648ce3d020106082a8648ce3d030107034200';

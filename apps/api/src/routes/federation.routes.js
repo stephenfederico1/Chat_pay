@@ -3,7 +3,7 @@ const prisma = require('../common/prisma');
 const { canonicalizePhoneNumber } = require('../utils/validators');
 const stellarAdapter = require('../wallet/stellar.adapter');
 
-const DEFAULT_FEDERATION_DOMAIN = (process.env.FEDERATION_DOMAIN || 'sendam.io').trim().toLowerCase();
+const DEFAULT_FEDERATION_DOMAIN = (process.env.FEDERATION_DOMAIN || 'chatpay.io').trim().toLowerCase();
 
 /**
  * Parses a SEP-2 federation address of the form `<name>*<domain>`.

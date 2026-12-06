@@ -55,7 +55,7 @@ const CATEGORIES = {
     label: 'Product announcements',
     required: false,
     defaultStatus: STATUS.DENIED,
-    description: 'New features and changes to how SendAm works.',
+    description: 'New features and changes to how ChatPay works.',
   },
   marketing: {
     label: 'Offers and promotions',

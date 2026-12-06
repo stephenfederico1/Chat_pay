@@ -258,11 +258,11 @@ const performGet = async ({ url, params, jwt, operation, options = {} }) => {
 
   try {
     const response = await axiosImpl.get(url, { params, headers, timeout });
-    increment('sendam_sep6_requests_total', { operation, result: 'success' });
+    increment('chatpay_sep6_requests_total', { operation, result: 'success' });
     return response.data || {};
   } catch (error) {
     const wrapped = wrapAxiosError(error, operation);
-    increment('sendam_sep6_requests_total', { operation, result: wrapped.code });
+    increment('chatpay_sep6_requests_total', { operation, result: wrapped.code });
     throw wrapped;
   }
 };

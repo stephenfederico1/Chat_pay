@@ -1,5 +1,5 @@
 /**
- * Localized Message Catalog for SendAm
+ * Localized Message Catalog for ChatPay
  *
  * Structure & Conventions:
  * - The `catalog` object organizes translation strings hierarchically by locale code (e.g., `en`, `fr`, `es`).
@@ -22,10 +22,10 @@
 
 const catalog = {
   en: {
-    welcome_help: 'SendAm can help with send money, receive money, balance, contacts, transaction history, and receipts.',
-    balances_header: 'Your SendAm balances:\n{lines}',
+    welcome_help: 'ChatPay can help with send money, receive money, balance, contacts, transaction history, and receipts.',
+    balances_header: 'Your ChatPay balances:\n{lines}',
     balance_spendable: '{amount} available to send',
-    receive_header: 'Share one of these to receive money on SendAm:\n{lines}',
+    receive_header: 'Share one of these to receive money on ChatPay:\n{lines}',
     history_empty: 'No transactions yet.',
     high_risk_warning: '⚠️ HIGH-RISK RECIPIENT DETECTED\nYou have never sent money to this address before:\nFingerprint: {fingerprint}\n\nDo you trust this recipient? Reply "YES" to confirm, or "NO" to cancel.',
     payment_confirm: 'Please confirm this payment:\nAmount: {amount} {asset}\nTo: {label}{memoLine}\n{quoteLine}Reply with your PIN to send, or "no" to cancel.',
@@ -38,7 +38,7 @@ const catalog = {
     payment_success: 'Payment {status}. Receipt: {receiptId}',
     payment_fee: 'Fee: {amount}',
     opt_out_success: 'You have unsubscribed from promotional messages. Reply START anytime to opt back in.',
-    opt_in_success: 'You have opted in to receive SendAm messages and updates. Reply STOP to opt out.',
+    opt_in_success: 'You have opted in to receive ChatPay messages and updates. Reply STOP to opt out.',
     opted_out_blocked: 'This promotional message was blocked because you are currently opted out. Reply START to receive updates.',
     lang_updated: 'Language updated to {language}.',
     window_expired_error: 'Meta customer service window expired (24h). Approved template required.',
@@ -47,10 +47,10 @@ const catalog = {
     fallback_menu: 'I can help you send money, check balance, receive money, or show receipts.',
   },
   fr: {
-    welcome_help: 'SendAm peut vous aider à envoyer de l\'argent, recevoir de l\'argent, consulter votre solde, vos contacts, l\'historique des transactions et vos reçus.',
-    balances_header: 'Vos soldes SendAm :\n{lines}',
+    welcome_help: 'ChatPay peut vous aider à envoyer de l\'argent, recevoir de l\'argent, consulter votre solde, vos contacts, l\'historique des transactions et vos reçus.',
+    balances_header: 'Vos soldes ChatPay :\n{lines}',
     balance_spendable: '{amount} disponible pour envoi',
-    receive_header: 'Partagez l\'une de ces adresses pour recevoir de l\'argent sur SendAm :\n{lines}',
+    receive_header: 'Partagez l\'une de ces adresses pour recevoir de l\'argent sur ChatPay :\n{lines}',
     history_empty: 'Aucune transaction pour le moment.',
     high_risk_warning: '⚠️ DESTINATAIRE À HAUT RISQUE DÉTECTÉ\nVous n\'avez jamais envoyé d\'argent à cette adresse auparavant :\nEmpreinte : {fingerprint}\n\nFaites-vous confiance à ce destinataire ? Répondez "OUI" pour confirmer, ou "NON" pour annuler.',
     payment_confirm: 'Veuillez confirmer ce paiement :\nMontant : {amount} {asset}\nÀ : {label}{memoLine}\n{quoteLine}Répondez avec votre code PIN pour envoyer, ou "non" pour annuler.',
@@ -63,7 +63,7 @@ const catalog = {
     payment_success: 'Paiement {status}. Reçu : {receiptId}',
     payment_fee: 'Frais : {amount}',
     opt_out_success: 'Vous vous êtes désabonné des messages promotionnels. Répondez START à tout moment pour vous réabonner.',
-    opt_in_success: 'Vous avez accepté de recevoir les messages et mises à jour SendAm. Répondez STOP pour vous désabonner.',
+    opt_in_success: 'Vous avez accepté de recevoir les messages et mises à jour ChatPay. Répondez STOP pour vous désabonner.',
     opted_out_blocked: 'Ce message promotionnel a été bloqué car vous êtes actuellement désabonné. Répondez START pour recevoir des mises à jour.',
     lang_updated: 'Langue mise à jour en {language}.',
     window_expired_error: 'La fenêtre du service client Meta a expiré (24h). Modèle approuvé requis.',
@@ -72,10 +72,10 @@ const catalog = {
     fallback_menu: 'Je peux vous aider à envoyer de l\'argent, consulter votre solde, recevoir de l\'argent ou afficher des reçus.',
   },
   es: {
-    welcome_help: 'SendAm puede ayudarle a enviar dinero, recibir dinero, consultar saldo, contactos, historial de transacciones y recibos.',
-    balances_header: 'Sus saldos de SendAm:\n{lines}',
+    welcome_help: 'ChatPay puede ayudarle a enviar dinero, recibir dinero, consultar saldo, contactos, historial de transacciones y recibos.',
+    balances_header: 'Sus saldos de ChatPay:\n{lines}',
     balance_spendable: '{amount} disponible para enviar',
-    receive_header: 'Comparta una de estas direcciones para recibir dinero en SendAm:\n{lines}',
+    receive_header: 'Comparta una de estas direcciones para recibir dinero en ChatPay:\n{lines}',
     history_empty: 'No hay transacciones aún.',
     high_risk_warning: '⚠️ DESTINATARIO DE ALTO RIESGO DETECTADO\nNunca ha enviado dinero a esta dirección antes:\nHuella digital: {fingerprint}\n\n¿Confía en este destinatario? Responda "SI" para confirmar, o "NO" para cancelar.',
     payment_confirm: 'Por favor confirme este pago:\nMonto: {amount} {asset}\nA: {label}{memoLine}\n{quoteLine}Responda con su PIN para enviar, o "no" para cancelar.',
@@ -88,7 +88,7 @@ const catalog = {
     payment_success: 'Pago {status}. Recibo: {receiptId}',
     payment_fee: 'Comisión: {amount}',
     opt_out_success: 'Se ha dado de baja de los mensajes promocionales. Responda START en cualquier momento para volver a suscribirse.',
-    opt_in_success: 'Ha optado por recibir mensajes y actualizaciones de SendAm. Responda STOP para darse de baja.',
+    opt_in_success: 'Ha optado por recibir mensajes y actualizaciones de ChatPay. Responda STOP para darse de baja.',
     opted_out_blocked: 'Este mensaje promocional fue bloqueado porque actualmente está dado de baja. Responda START para recibir actualizaciones.',
     lang_updated: 'Idioma actualizado a {language}.',
     window_expired_error: 'Ventana de servicio al cliente de Meta expirada (24h). Se requiere plantilla aprobada.',

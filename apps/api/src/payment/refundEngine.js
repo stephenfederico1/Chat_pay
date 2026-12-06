@@ -256,7 +256,7 @@ const processPaymentReversalJob = async (job, deps = {}) => {
       const messageBody =
         `Your payment of ${transaction.amount} ${refundAsset} could not be completed on Stellar ` +
         `(${String(reason || 'rejected').replace(/_/g, ' ')}). ` +
-        `${formattedAmount} has been returned to your SendAm balance.`;
+        `${formattedAmount} has been returned to your ChatPay balance.`;
 
       await sendNotification(userPhone, messageBody, {
         notification: {

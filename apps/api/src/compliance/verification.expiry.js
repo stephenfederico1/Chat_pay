@@ -87,15 +87,15 @@ const isEscalationDue = (profile) => {
 const reminderBody = (type) => {
   switch (type) {
     case 'missing':
-      return '👋 Hi! Your SendAm account still needs identity verification before you can send money. Reply *VERIFY* to start — it only takes a few minutes.';
+      return '👋 Hi! Your ChatPay account still needs identity verification before you can send money. Reply *VERIFY* to start — it only takes a few minutes.';
     case 'stale':
-      return '🔒 Your SendAm identity verification is due for renewal. Please reply *VERIFY* to complete a quick re-check and keep your account active.';
+      return '🔒 Your ChatPay identity verification is due for renewal. Please reply *VERIFY* to complete a quick re-check and keep your account active.';
     case 'expired_sanctions':
       return '⚠️ A required compliance check on your account has expired. Please reply *VERIFY* to re-verify and restore full sending access.';
     case 'escalation':
-      return '‼️ Your SendAm verification renewal is overdue. New transactions may be restricted until you complete re-verification. Reply *VERIFY* now to resolve this.';
+      return '‼️ Your ChatPay verification renewal is overdue. New transactions may be restricted until you complete re-verification. Reply *VERIFY* now to resolve this.';
     default:
-      return '🔔 Please complete your SendAm identity verification to keep your account active. Reply *VERIFY* to start.';
+      return '🔔 Please complete your ChatPay identity verification to keep your account active. Reply *VERIFY* to start.';
   }
 };
 

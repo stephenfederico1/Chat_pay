@@ -22,13 +22,13 @@ const DEFAULT_URL_TTL_SECONDS = 24 * 60 * 60;
 
 /** Render a receipt to an in-memory PDF buffer. Pure: no I/O besides the stream. */
 const renderReceiptPdf = (receipt) => new Promise((resolve, reject) => {
-  const doc = new PDFDocument({ size: 'A5', margin: 40, info: { Title: `SendAm receipt ${receipt.receiptId}`, Author: 'SendAm' } });
+  const doc = new PDFDocument({ size: 'A5', margin: 40, info: { Title: `ChatPay receipt ${receipt.receiptId}`, Author: 'ChatPay' } });
   const chunks = [];
   doc.on('data', (chunk) => chunks.push(chunk));
   doc.on('end', () => resolve(Buffer.concat(chunks)));
   doc.on('error', reject);
 
-  doc.fontSize(20).text('SendAm Payment Receipt', { align: 'center' });
+  doc.fontSize(20).text('ChatPay Payment Receipt', { align: 'center' });
   doc.moveDown(0.5);
   doc.fontSize(10).fillColor('#555555').text(receipt.receiptId, { align: 'center' });
   doc.moveDown();
@@ -82,7 +82,7 @@ const defaultPresign = async ({ bucket, key, expiresIn }) => {
     Bucket: bucket,
     Key: key,
     ResponseContentType: 'application/pdf',
-    ResponseContentDisposition: 'attachment; filename="sendam-receipt.pdf"',
+    ResponseContentDisposition: 'attachment; filename="chatpay-receipt.pdf"',
   }), { expiresIn });
 };
 
@@ -131,8 +131,8 @@ const processReceiptJob = async (job, deps = {}) => {
   });
 
   const seconds = Number(process.hrtime.bigint() - started) / 1e9;
-  observeDuration('sendam_receipt_pdf_seconds', {}, seconds);
-  increment('sendam_receipt_pdf_total', { status: 'delivered' });
+  observeDuration('chatpay_receipt_pdf_seconds', {}, seconds);
+  increment('chatpay_receipt_pdf_total', { status: 'delivered' });
   logger.info('receipt_pdf_delivered', { transactionId, receiptId: receipt.receiptId, bytes: pdf.length, seconds });
   return { receiptId: receipt.receiptId, key, bytes: pdf.length };
 };

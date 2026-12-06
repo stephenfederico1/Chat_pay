@@ -156,7 +156,7 @@ const assertOwnedGrant = async ({ grantId, userId, db }) => {
 const deliverChallenge = async ({ phoneNumber, code }) => {
   await whatsapp.sendTextMessage(
     phoneNumber,
-    `Your SendAm wallet export code is ${code}. It expires shortly. `
+    `Your ChatPay wallet export code is ${code}. It expires shortly. `
     + 'If you did not request a wallet export, do not share this code and contact support.',
   );
 };

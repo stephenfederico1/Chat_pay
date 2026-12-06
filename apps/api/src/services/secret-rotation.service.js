@@ -241,7 +241,7 @@ const createFileCheckpointStore = (filePath) => {
 /**
  * Redis-backed checkpoint store for multi-worker / containerized deployments.
  */
-const createRedisCheckpointStore = (redisClient, key = 'sendam:key-rotation:checkpoint') => {
+const createRedisCheckpointStore = (redisClient, key = 'chatpay:key-rotation:checkpoint') => {
   if (!redisClient) {
     throw new Error('redisClient is required for createRedisCheckpointStore.');
   }

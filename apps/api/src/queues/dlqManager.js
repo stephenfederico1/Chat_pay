@@ -106,7 +106,7 @@ const buildAlertPayload = (record, kind = 'generic') => {
 const sendDlqAlert = async (record, deps = {}) => {
   const { url, token, timeoutMs } = alertSettings();
   if (!url) {
-    increment('sendam_dlq_alerts_total', { status: 'skipped' });
+    increment('chatpay_dlq_alerts_total', { status: 'skipped' });
     return { sent: false, reason: 'no_webhook_configured' };
   }
   const post = deps.post || axios.post.bind(axios);
@@ -115,10 +115,10 @@ const sendDlqAlert = async (record, deps = {}) => {
       timeout: timeoutMs,
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
-    increment('sendam_dlq_alerts_total', { status: 'sent' });
+    increment('chatpay_dlq_alerts_total', { status: 'sent' });
     return { sent: true };
   } catch (error) {
-    increment('sendam_dlq_alerts_total', { status: 'failed' });
+    increment('chatpay_dlq_alerts_total', { status: 'failed' });
     logger.error('dlq_alert_failed', { dlqId: record.id, message: redact(error?.message || String(error)) });
     return { sent: false, reason: 'delivery_failed' };
   }
@@ -139,7 +139,7 @@ const handleExhaustedJob = async (job, error, options = {}) => {
   if (job?.id != null && !markHandled(key)) return { record: null, duplicate: true };
 
   const record = await dlq.moveToDeadLetterQueue(job, error, { queueName });
-  increment('sendam_dlq_jobs_total', { queue: queueName });
+  increment('chatpay_dlq_jobs_total', { queue: queueName });
   const alert = await sendDlqAlert(record, { post: options.post });
   return { record, duplicate: false, alert };
 };

@@ -144,7 +144,7 @@ const recordProviderFailure = (provider, reason) => {
   const cooldownMs = Number(config.pricing?.circuitCooldownMs ?? 30000);
   const openedUntil = failures >= threshold ? Date.now() + cooldownMs : current.openedUntil;
   providerState.set(provider, { failures, openedUntil });
-  increment('sendam_pricing_provider_failures_total', { provider, reason: reason || 'unavailable' });
+  increment('chatpay_pricing_provider_failures_total', { provider, reason: reason || 'unavailable' });
 };
 
 // ── Operator alerting ──────────────────────────────────────────────────────
@@ -170,19 +170,19 @@ const shouldAlert = (key) => {
  * not take down quoting.
  */
 const sendOperatorAlert = async ({ reason, message, details = {} }, deps = {}) => {
-  increment('sendam_fx_alerts_total', { reason, status: 'raised' });
+  increment('chatpay_fx_alerts_total', { reason, status: 'raised' });
   const { url, token, timeoutMs } = alertSettings();
   if (!url) {
-    increment('sendam_fx_alerts_total', { reason, status: 'skipped' });
+    increment('chatpay_fx_alerts_total', { reason, status: 'skipped' });
     return { sent: false, reason: 'no_webhook_configured' };
   }
   if (!shouldAlert(`${reason}:${details.pair || ''}`)) {
-    increment('sendam_fx_alerts_total', { reason, status: 'throttled' });
+    increment('chatpay_fx_alerts_total', { reason, status: 'throttled' });
     return { sent: false, reason: 'throttled' };
   }
   const post = deps.post || (axios.post ? axios.post.bind(axios) : null);
   if (!post) {
-    increment('sendam_fx_alerts_total', { reason, status: 'skipped' });
+    increment('chatpay_fx_alerts_total', { reason, status: 'skipped' });
     return { sent: false, reason: 'no_http_client' };
   }
   try {
@@ -196,10 +196,10 @@ const sendOperatorAlert = async ({ reason, message, details = {} }, deps = {}) =
       timeout: timeoutMs,
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
-    increment('sendam_fx_alerts_total', { reason, status: 'sent' });
+    increment('chatpay_fx_alerts_total', { reason, status: 'sent' });
     return { sent: true };
   } catch (error) {
-    increment('sendam_fx_alerts_total', { reason, status: 'failed' });
+    increment('chatpay_fx_alerts_total', { reason, status: 'failed' });
     logger.error('fx_alert_delivery_failed', { reason, message: error?.message || String(error) });
     return { sent: false, reason: 'delivery_failed' };
   }
@@ -532,7 +532,7 @@ const fetchAggregatedRate = async ({
 
   const pair = `${source}/${target}`;
   if (stale.length) {
-    increment('sendam_pricing_stale_feeds_total', { pair });
+    increment('chatpay_pricing_stale_feeds_total', { pair });
     sendOperatorAlert({
       reason: 'stale_feed_rejected',
       message: `Rejected ${stale.length} FX feed(s) older than ${maxAgeMs}ms for ${pair}.`,
@@ -550,7 +550,7 @@ const fetchAggregatedRate = async ({
     const cached = quoteCache.get(key);
     const staleCacheMs = Number(config.pricing?.staleCacheMaxAgeMs ?? 300000);
     if (cached && Date.now() - cached.cachedAt.getTime() <= staleCacheMs) {
-      increment('sendam_pricing_stale_cache_used_total', { pair });
+      increment('chatpay_pricing_stale_cache_used_total', { pair });
       sendOperatorAlert({
         reason: 'all_providers_failed',
         message: `All FX providers failed for ${pair}; serving cached rate from ${cached.cachedAt.toISOString()}.`,
@@ -617,7 +617,7 @@ const fetchAggregatedRate = async ({
 
   if (failures.length || quote.disagreementBps > Number(config.pricing?.fxMaxDisagreementBps ?? 200)) {
     const reason = failures.length ? 'partial_provider_failure' : 'provider_disagreement';
-    increment('sendam_fx_degraded_total', { pair, reason });
+    increment('chatpay_fx_degraded_total', { pair, reason });
     sendOperatorAlert({
       reason,
       message: failures.length
