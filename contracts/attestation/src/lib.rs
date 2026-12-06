@@ -349,7 +349,7 @@ mod test {
         let client = AttestationRegistryContractClient::new(&env, &contract_id);
 
         let phone = Bytes::from_slice(&env, b"+2348012345678");
-        let salt = Bytes::from_slice(&env, b"sendam-v1-salt-9f8e7d");
+        let salt = Bytes::from_slice(&env, b"chatpay-v1-salt-9f8e7d");
         let hash = client.compute_identity_hash(&phone, &salt);
 
         let record = client.attest(&signer, &hash, &customer, &20_000);

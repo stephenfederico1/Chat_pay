@@ -1368,50 +1368,50 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 
 [[package]]
-name = "sendam-attestation"
+name = "chatpay-attestation"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
 ]
 
 [[package]]
-name = "sendam-contract-common"
+name = "chatpay-contract-common"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
 ]
 
 [[package]]
-name = "sendam-contract-oracle"
+name = "chatpay-contract-oracle"
 version = "0.1.0"
 dependencies = [
- "sendam-contract-common",
+ "chatpay-contract-common",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "sendam-escrow"
-version = "0.1.0"
-dependencies = [
- "soroban-sdk",
-]
-
-[[package]]
-name = "sendam-escrow-harness"
+name = "chatpay-escrow"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
 ]
 
 [[package]]
-name = "sendam-settlement"
+name = "chatpay-escrow-harness"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
 ]
 
 [[package]]
-name = "sendam-smart-wallet"
+name = "chatpay-settlement"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "chatpay-smart-wallet"
 version = "0.1.0"
 dependencies = [
  "ed25519-dalek",

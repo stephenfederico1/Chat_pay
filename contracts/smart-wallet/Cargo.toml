@@ -1,5 +1,5 @@
 [package]
-name = "sendam-smart-wallet"
+name = "chatpay-smart-wallet"
 version = "0.1.0"
 edition = "2021"
 publish = false

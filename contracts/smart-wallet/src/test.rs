@@ -21,7 +21,7 @@ use crate::{
 
 mod smart_wallet_wasm {
     soroban_sdk::contractimport!(
-        file = "../../target/wasm32v1-none/release/sendam_smart_wallet.wasm"
+        file = "../../target/wasm32v1-none/release/chatpay_smart_wallet.wasm"
     );
 }
 
@@ -124,7 +124,7 @@ fn sign_webauthn_passkey(
     let mut client_data = std::vec::Vec::new();
     client_data.extend_from_slice(b"{\"type\":\"webauthn.get\",\"challenge\":\"");
     client_data.extend_from_slice(&challenge_hash);
-    client_data.extend_from_slice(b"\",\"origin\":\"https://sendam.app\"}");
+    client_data.extend_from_slice(b"\",\"origin\":\"https://chatpay.app\"}");
 
     let client_data_hash = Sha256::digest(&client_data);
     let mut signed_message = std::vec::Vec::with_capacity(37 + 32);

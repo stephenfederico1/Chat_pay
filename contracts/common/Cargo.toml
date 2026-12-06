@@ -1,8 +1,8 @@
 [package]
-name = "sendam-contract-common"
+name = "chatpay-contract-common"
 version = "0.1.0"
 edition = "2021"
-description = "Common governance, upgrade, and security primitives for SendAm Soroban contracts"
+description = "Common governance, upgrade, and security primitives for ChatPay Soroban contracts"
 license = "MIT"
 
 [lib]

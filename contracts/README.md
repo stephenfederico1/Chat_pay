@@ -1,6 +1,6 @@
-# SendAm Soroban Smart Contracts
+# ChatPay Soroban Smart Contracts
 
-This directory contains Soroban smart contracts and shared libraries for SendAm's on-chain settlement and governance rails.
+This directory contains Soroban smart contracts and shared libraries for ChatPay's on-chain settlement and governance rails.
 
 ## Workspace Layout
 
@@ -24,7 +24,7 @@ Mainnet contracts require secure bug fixes and code updates without sacrificing 
 ### Usage in Contracts
 
 ```rust
-use sendam_contract_common::{UpgradeManager, Upgradeable, UpgradeProposal, UpgradeError};
+use chatpay_contract_common::{UpgradeManager, Upgradeable, UpgradeProposal, UpgradeError};
 
 #[contract]
 pub struct MyContract;
@@ -79,7 +79,7 @@ Provides tamper-resistant, verifiable on-chain FX rate feeds for cross-border Af
 ### Usage Example
 
 ```rust
-use sendam_contract_oracle::{RateOracleClient, RateUpdate};
+use chatpay_contract_oracle::{RateOracleClient, RateUpdate};
 
 // Querying on-chain rate
 let rate = oracle_client.get_rate(&Symbol::new(&env, "NGN"), &Symbol::new(&env, "XLM"));
