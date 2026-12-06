@@ -1,6 +1,6 @@
 # Secret Scanning & Push Protection
 
-SendAm uses [gitleaks](https://github.com/gitleaks/gitleaks) to detect credentials and private keys before they reach the default branch. This document covers what is scanned, how to handle detections, and the credential-rotation response process.
+ChatPay uses [gitleaks](https://github.com/gitleaks/gitleaks) to detect credentials and private keys before they reach the default branch. This document covers what is scanned, how to handle detections, and the credential-rotation response process.
 
 ## What Is Scanned
 

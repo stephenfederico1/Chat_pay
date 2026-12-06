@@ -1,8 +1,8 @@
-# @sendam/shared
+# @chatpay/shared
 
-Shared UI components, utilities, and the API client used by the SendAm frontend workspaces (`apps/landing` and `apps/admin`).
+Shared UI components, utilities, and the API client used by the ChatPay frontend workspaces (`apps/landing` and `apps/admin`).
 
-Part of the [SendAm](../../README.md) monorepo.
+Part of the [ChatPay](../../README.md) monorepo.
 
 ## What's in here
 
@@ -480,7 +480,7 @@ memory only: a full page reload empties it.
 
 ```js
 logger.getRecentLogs();       // deep copy, oldest first, at most 100 entries
-logger.downloadLogs();        // saves sendam-logs-<timestamp>.json, returns the filename
+logger.downloadLogs();        // saves chatpay-logs-<timestamp>.json, returns the filename
 logger.downloadLogs('ticket-42.json');
 logger.clearLogs();           // empties the buffer
 ```

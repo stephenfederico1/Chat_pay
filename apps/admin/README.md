@@ -1,8 +1,8 @@
-# SendAm Admin Dashboard
+# ChatPay Admin Dashboard
 
-The SendAm admin dashboard is a Vite + React app for monitoring the platform: it shows aggregate stats and browsable tables of users, wallets, and transactions, backed by the token-protected admin API in `apps/api`.
+The ChatPay admin dashboard is a Vite + React app for monitoring the platform: it shows aggregate stats and browsable tables of users, wallets, and transactions, backed by the token-protected admin API in `apps/api`.
 
-Part of the [SendAm](../../README.md) monorepo.
+Part of the [ChatPay](../../README.md) monorepo.
 
 ## Pages
 
@@ -110,7 +110,7 @@ creation date.
 4. Because these are compliance decisions, each mutation is gated behind a WebAuthn passkey
    step-up (`kyc.approve` / `kyc.reject`) before the request is sent.
 5. **Export KYC** exports the filtered set either as a plain file or, via the modal, as an
-   encrypted `.sendam-enc` bundle protected by an operator-chosen passphrase.
+   encrypted `.chatpay-enc` bundle protected by an operator-chosen passphrase.
 
 ### Audit logs (`/audit-logs`)
 

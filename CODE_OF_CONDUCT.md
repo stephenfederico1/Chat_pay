@@ -60,7 +60,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-the SendAm maintainers through the [EF-CHAIN organization](https://github.com/EF-CHAIN) (see `MAINTAINER.md` for contacts). All complaints will be reviewed and
+the ChatPay maintainers through the [ChatPay project](https://github.com/stephenfederico1/Chat_pay) (see `MAINTAINER.md` for contacts). All complaints will be reviewed and
 investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

@@ -149,5 +149,5 @@ send 5 xlm GABC...
 - No PIN-setup command in chat (see above).
 
 Each of these is a well-scoped contribution — check the
-[issue tracker](https://github.com/EF-CHAIN/SendAm/issues) before picking one
+[issue tracker](https://github.com/stephenfederico1/Chat_pay/issues) before picking one
 up.

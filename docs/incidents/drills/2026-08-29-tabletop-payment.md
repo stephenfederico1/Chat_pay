@@ -17,8 +17,8 @@ to one customer. Simultaneously, the deposit sweep alert fires.
 
 ## Exercise flow
 
-1. **Detection (0–5 min):** On-call receives `SendAmDepositSweepStale` and
-   `SendAmQueueLagHigh` alerts. Participants identify the affected runbook
+1. **Detection (0–5 min):** On-call receives `ChatPayDepositSweepStale` and
+   `ChatPayQueueLagHigh` alerts. Participants identify the affected runbook
    from the [runbook registry](../RUNBOOK-REGISTRY.md).
 2. **Containment (5–15 min):** Participants walk through §4a steps 1–4:
    checking Stellar network status, Horizon connectivity, and stuck-payment

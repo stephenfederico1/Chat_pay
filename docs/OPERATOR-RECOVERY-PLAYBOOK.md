@@ -2,7 +2,7 @@
 
 > **Closes #322, #227**
 >
-> This runbook covers the most common production failure modes for SendAm.
+> This runbook covers the most common production failure modes for ChatPay.
 > Operators should follow each section top-to-bottom. All recovery actions
 > must be attributed in the audit log (`admin.incident.*` events) and
 > reviewed in a post-incident write-up within 48 hours of resolution.
@@ -545,11 +545,11 @@ Rollback a deployment immediately if **any** of the following are true within
 **Manual (VM / Docker):**
 ```bash
 # Tag the current bad image
-docker tag sendam-api:current sendam-api:rollback-candidate-$(date +%Y%m%d%H%M)
+docker tag chatpay-api:current chatpay-api:rollback-candidate-$(date +%Y%m%d%H%M)
 
 # Deploy the previous known-good image
-docker pull sendam-api:<previous-tag>
-docker stop sendam-api && docker run -d --name sendam-api sendam-api:<previous-tag>
+docker pull chatpay-api:<previous-tag>
+docker stop chatpay-api && docker run -d --name chatpay-api chatpay-api:<previous-tag>
 ```
 
 **Database rollbacks** are only done for additive migrations (new columns/tables).
@@ -562,7 +562,7 @@ Destructive migration rollbacks require a full restore from backup — see
 
 ### Internal P0 alert
 ```
-[P0 INCIDENT] SendAm production issue
+[P0 INCIDENT] ChatPay production issue
 Time detected: <ISO timestamp>
 Symptoms: <brief description>
 Impact: <who is affected and how>
@@ -572,7 +572,7 @@ Status channel: #incidents
 
 ### User-facing outage message (WhatsApp broadcast — use sparingly)
 ```
-Hi {name} — we're aware of a temporary issue affecting SendAm payments.
+Hi {name} — we're aware of a temporary issue affecting ChatPay payments.
 Our team is working to resolve it. Your funds are safe. We'll message
 you once everything is back to normal. Sorry for the disruption.
 ```
@@ -580,7 +580,7 @@ you once everything is back to normal. Sorry for the disruption.
 ### Regulatory notification template (consult legal before sending)
 ```
 To: <regulator contact>
-Subject: Incident notification — SendAm / EF-CHAIN
+Subject: Incident notification — ChatPay
 
 We are writing to notify you of an incident affecting our payment service
 on <date>. The incident was detected at <time>, and resolution was

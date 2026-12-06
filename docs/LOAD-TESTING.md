@@ -1,6 +1,6 @@
 # Load testing and capacity limits
 
-SendAm moves money on a path that starts with a webhook Meta will retry and
+ChatPay moves money on a path that starts with a webhook Meta will retry and
 ends with a Stellar submission that must never happen twice. This document
 describes how to generate repeatable load against the payment-critical paths,
 what the pass/fail budgets are, and which signals mean "add capacity" rather
@@ -70,11 +70,11 @@ instance), `MESSAGE_TRANSPORT=sim` so no messages reach Meta, and Stellar
 pointed at testnet.
 
 ```bash
-docker run -d --name sendam-load-pg -e POSTGRES_USER=sendam -e POSTGRES_PASSWORD=sendam \
-  -e POSTGRES_DB=sendam -p 55432:5432 postgres:16
-docker run -d --name sendam-load-redis -p 56379:6379 redis:7-alpine
+docker run -d --name chatpay-load-pg -e POSTGRES_USER=chatpay -e POSTGRES_PASSWORD=chatpay \
+  -e POSTGRES_DB=chatpay -p 55432:5432 postgres:16
+docker run -d --name chatpay-load-redis -p 56379:6379 redis:7-alpine
 
-export DATABASE_URL=postgresql://sendam:sendam@127.0.0.1:55432/sendam
+export DATABASE_URL=postgresql://chatpay:chatpay@127.0.0.1:55432/chatpay
 export REDIS_URL=redis://127.0.0.1:56379
 npm run prisma:deploy --workspace=apps/api
 npm run start --workspace=apps/api &          # API

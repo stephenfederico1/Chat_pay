@@ -1,30 +1,90 @@
-# SendAm
+# ChatPay
 
-WhatsApp-first payments on Stellar with direct-custody wallets and voice-to-cash.
+<p align="center">
+  <strong>Chat-first payments on Stellar.</strong><br />
+  Send, receive, and manage money through WhatsApp or Telegram.
+</p>
 
-SendAm maps a WhatsApp phone number to a Stellar wallet and lets users send, receive, check balances, and request receipts from chat. The user experience hides blockchain complexity: the backend handles wallets, addresses, and settlement on Stellar so the user only ever talks to a chat assistant.
+<p align="center">
+  <img alt="Node.js 20.19+" src="https://img.shields.io/badge/Node.js-20.19%2B-339933?logo=node.js&logoColor=white" />
+  <img alt="WhatsApp and Telegram" src="https://img.shields.io/badge/Channels-WhatsApp%20%7C%20Telegram-0D9488" />
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-blue.svg" /></a>
+</p>
 
-> Current status: the payment flow, direct-custody Stellar wallets, compliance models, background workers and admin dashboard are built and tested, but nothing here is approved for real-money operation yet. Live money movement still requires provider credentials, production KYC onboarding, deployment, and compliance review. [`ROADMAP.md`](ROADMAP.md) tracks each item as Built, Configured, Deployed or Approved.
+ChatPay connects chat conversations to Stellar wallets. Customers can send
+payments, check balances, receive funds, and request receipts without needing
+to navigate blockchain addresses or install a separate wallet app.
 
-## Product Direction
+Each customer has one phone-based account and wallet across supported channels.
+Telegram users verify their number by sharing their own contact, and replies
+are sent back to the channel where the conversation started.
 
-- WhatsApp conversational payment assistant.
-- Voice note payment intents with transcription.
-- Phone number as wallet identity — every user gets a Stellar wallet.
-- Direct custody: keys generated and encrypted (AES-256-GCM) locally, not managed by a third-party provider.
-- Stellar as the settlement layer, built for cross-border payment corridors.
-- KYC, PIN verification, audit logs, limits, and risk scoring.
-- BullMQ background processing for webhook, voice, receipt, and settlement jobs.
+ChatPay began as a fork of an existing project and has since grown into a
+distinct product. Since the fork, it has added Telegram support alongside
+WhatsApp, shared cross-channel identity and wallet linking, voice-note payment
+flows, Stellar payment and settlement features, and expanded compliance and
+administrative tooling.
+
+<p align="center">
+  <img src="docs/assets/chatpay-landing-preview.svg" alt="Illustrative ChatPay landing-page UI, with a chat-based payment conversation shown on a phone" width="100%" />
+</p>
+<p align="center"><sub>Illustrative landing-page UI preview.</sub></p>
+
+> **Project status:** ChatPay is under active development and is not approved
+> for real-money operation. Production use requires provider credentials,
+> KYC onboarding, deployment, and compliance review. Track readiness in the
+> [roadmap](ROADMAP.md).
+
+## Core Capabilities
+
+- Conversational payments and account actions over WhatsApp and Telegram.
+- A shared phone-based identity and Stellar wallet across chat channels.
+- Voice-note payment intents with transcription.
+- Direct-custody wallet keys encrypted with AES-256-GCM.
+- Stellar settlement, with cross-border payment corridors.
+- KYC tiers, PIN verification, transaction limits, audit logs, and risk scoring.
+- Background processing for webhooks, voice, receipts, and settlement.
+
+**Quick links:** [Getting started](#getting-started) ·
+[Channels](#channels) · [Telegram setup](docs/TELEGRAM.md) ·
+[Architecture](ARCHITECTURE.md) · [Deployment](#deployment) ·
+[Security](#security-notes)
+
+## Channels
+
+ChatPay treats WhatsApp and Telegram as interchangeable transports over one
+phone-based account:
+
+| Concern | WhatsApp | Telegram |
+| --- | --- | --- |
+| Address | E.164 phone number | Numeric chat id |
+| Identity proof | Meta webhook signature + phone number | `X-Telegram-Bot-Api-Secret-Token` + Telegram contact share |
+| Free-form messages | Meta 24-hour customer-care window | No window |
+| Inbound route | `POST /webhook` | `POST /webhook/telegram` |
+
+- **Linking.** On first Telegram contact, ChatPay asks the customer to tap
+  Telegram's “Share my phone number” button. Telegram only attaches
+  `contact.user_id` when the number belongs to the sender, so a forwarded
+  contact card is rejected. The verified number resolves to the same
+  `User`/wallet used by WhatsApp.
+- **Routing.** Inbound replies are bound to the originating channel, so a
+  Telegram conversation is never answered on WhatsApp. Background
+  notifications resolve through `ChannelIdentity` (most recently used chat)
+  and fall back to `DEFAULT_CHANNEL`.
+- **Configuration.** Set `TELEGRAM_BOT_TOKEN` to enable Telegram (or
+  `TELEGRAM_ENABLED=true`). Set `WHATSAPP_ENABLED=false` to run Telegram-only.
+  See [`docs/TELEGRAM.md`](docs/TELEGRAM.md) for webhook registration and the
+  contact-linking flow.
 
 ## Monorepo Structure
 
 ```text
-SendAm/
+ChatPay/
   apps/
     api/       Express backend and worker-ready modules
     landing/   Vite + React public site
     admin/     Vite + React admin dashboard
-    chat-sim/  WhatsApp chat simulator for local development (dev-only)
+    chat-sim/  WhatsApp/Telegram chat simulator for local development (dev-only)
   packages/
     shared/    Shared frontend utilities and UI
 ```
@@ -47,8 +107,9 @@ src/
   pricing/        FX and quote service
   queues/         BullMQ queue service
   routes/         Express routers
-  services/       WhatsApp transport, crypto, REST auth, rate limits, ...
+  services/       channel transports, crypto, REST auth, rate limits, ...
   support/        privacy and wallet-troubleshooting services
+  telegram/       Telegram Bot API client and identity linking
   utils/          logger, money, pagination and response helpers
   voice/          voice-note download and transcription
   wallet/         Stellar adapter and wallet service
@@ -61,7 +122,9 @@ src/
 - `wallet`: Direct-custody Stellar adapter plus a `WalletService` abstraction for create/get wallet, send, balance, and transaction history. App code never imports the Stellar SDK directly — only `stellar.adapter.js` does.
 - `payment`: Payment Orchestrator for quotes, fees, transaction execution, and receipts. Settlement is Stellar-only.
 - `whatsapp`: Conversational assistant for send money, receive money, balance, contacts, history, and receipts.
-- `voice`: WhatsApp audio download and Deepgram transcription pipeline.
+- `telegram`: Bot API transport, webhook normalisation, and verified phone-number linking via Telegram contact share.
+- `channels`: Outbound router that binds replies to their originating channel and resolves background notifications through `ChannelIdentity`.
+- `voice`: Audio download and Deepgram transcription pipeline, shared by WhatsApp and Telegram voice notes.
 - `compliance`: KYC tiers, transaction limits, PIN verification, and risk scoring.
 - `pricing`: FX/quote service hooks for ExchangeRate API and CoinGecko.
 - `queues/jobs`: BullMQ processors for asynchronous webhook and voice processing.
@@ -69,12 +132,12 @@ src/
 
 ## WhatsApp Message Payloads
 
-SendAm talks to the WhatsApp Business Cloud API directly from `apps/api/src/services/whatsapp.service.js`. Every outbound call is a `POST` to
+ChatPay talks to the WhatsApp Business Cloud API directly from `apps/api/src/services/whatsapp.service.js`. Every outbound call is a `POST` to
 `https://graph.facebook.com/<META_GRAPH_API_VERSION | v19.0>/<WHATSAPP_PHONE_NUMBER_ID>/messages` with `Authorization: Bearer <WHATSAPP_TOKEN>`.
 
 This section documents the payload shapes the code actually sends and accepts, including what happens to interactive (quick-reply button / list picker) messages. See [`docs/PRODUCTION-WHATSAPP-WEBHOOK.md`](docs/PRODUCTION-WHATSAPP-WEBHOOK.md) for the webhook, secrets, and rollout runbook, and [`docs/COMMANDS.md`](docs/COMMANDS.md) for the user-facing command reference.
 
-### Outbound: what SendAm sends today
+### Outbound: what ChatPay sends today
 
 **Plain text** — `sendTextMessage()` is the only payload used for conversation replies (menus, balances, receipts, confirmation prompts):
 
@@ -116,7 +179,7 @@ Setting `MESSAGE_TRANSPORT=sim` short-circuits both senders into the local `SimM
 
 ### Interactive (button and list) messages
 
-**SendAm does not emit interactive messages today.** The Cloud API surfaces below are the canonical payloads a quick-reply button or list picker uses. They are documented here so developers know the exact structures a future implementation must produce and so the inbound side is unambiguous. The only reference to `interactive` in the repo is the inbound allow-list in `apps/api/src/whatsapp/webhook.validator.js`.
+**ChatPay does not emit interactive messages today.** The Cloud API surfaces below are the canonical payloads a quick-reply button or list picker uses. They are documented here so developers know the exact structures a future implementation must produce and so the inbound side is unambiguous. The only reference to `interactive` in the repo is the inbound allow-list in `apps/api/src/whatsapp/webhook.validator.js`.
 
 **Reply buttons** (`type: "button"`, up to 3 buttons):
 
@@ -187,7 +250,7 @@ Field limits that matter: a button `title` is at most 20 characters and its `id`
 
 ### Action IDs
 
-SendAm has no button IDs yet, so the "action id" for every flow is a **plain-text token** parsed by `apps/api/src/whatsapp/assistant.service.js`. These are the values an interactive implementation would map button IDs onto:
+ChatPay has no button IDs yet, so the "action id" for every flow is a **plain-text token** parsed by `apps/api/src/whatsapp/assistant.service.js`. These are the values an interactive implementation would map button IDs onto:
 
 | Flow | Token(s) | Handler |
 | --- | --- | --- |
@@ -205,11 +268,11 @@ SendAm has no button IDs yet, so the "action id" for every flow is a **plain-tex
 Two flows that are often assumed to be buttons are worth calling out:
 
 - **KYC trigger** — there is no chat command or action id for KYC. Verification is started through `POST /api/compliance/kyc/start`, which has no per-user authentication and is disabled in production by default (see the security notes below).
-- **Account switch** — SendAm has a single wallet per user; the closest command is the locale switch above. There is no multi-account switcher in the assistant.
+- **Account switch** — ChatPay has a single wallet per user; the closest command is the locale switch above. There is no multi-account switcher in the assistant.
 
 ### Fallback behavior without interactive support
 
-- Every SendAm flow is text-first, so a WhatsApp client that does not render interactive elements loses nothing: the same commands and confirmation tokens are sent as messages and voice notes.
+- Every ChatPay flow is text-first, so a WhatsApp or Telegram client that does not render interactive elements loses nothing: the same commands and confirmation tokens are sent as messages and voice notes.
 - Inbound types other than `text`, `audio`, and `voice` — including `interactive`, `location`, `image`, `document`, and `sticker` — pass schema validation but are dropped as `unsupported` instead of failing the batch.
 - Outside Meta's 24-hour customer service window, free-form text is refused: the caller must supply an approved `templateName` (the template payload above) or the send is recorded as a permanent failure with `Meta customer service window expired (24h). Approved template required.`
 - When a sender exceeds the per-sender rate limit, the bot sends one `replies.rateLimited()` notice and then stays quiet, rather than returning a non-2xx that would make Meta retry the webhook.
@@ -260,7 +323,17 @@ POST /webhook
 
 Use `apps/api/.env.example` as the source of truth. The local `apps/api/.env` has been expanded with blank keys for Redis, R2, pricing, KYC, ramps, and voice providers so secrets can be filled in later.
 
-> The REST wallet API (`/api/wallet/*`) is unauthenticated and is disabled in production unless `ENABLE_WALLET_REST_API=true`. Outside production it defaults to enabled for local testing. WhatsApp is the real, signature-verified surface.
+> The REST wallet API (`/api/wallet/*`) is unauthenticated and is disabled in production unless `ENABLE_WALLET_REST_API=true`. Outside production it defaults to enabled for local testing. WhatsApp and Telegram are the real, signature-verified product surfaces.
+
+Backend channel variables (see `apps/api/.env.example` for the full list):
+
+| Variable | Purpose |
+| --- | --- |
+| `WHATSAPP_ENABLED` | Keep WhatsApp on (`true`, default) or turn it off for a Telegram-only deployment. |
+| `DEFAULT_CHANNEL` | `whatsapp` (default) or `telegram`; used for background notifications when no linked chat exists. |
+| `TELEGRAM_BOT_TOKEN` | BotFather token. A non-empty token enables the Telegram channel automatically. |
+| `TELEGRAM_WEBHOOK_SECRET` | Echoed by Telegram in `X-Telegram-Bot-Api-Secret-Token`; required in production. |
+| `TELEGRAM_BOT_USERNAME` | Optional bot handle shown by operators and the landing app. |
 
 ### Frontend build-time variables (Vercel)
 
@@ -275,6 +348,7 @@ prefix.
 | `VITE_API_BASE_URL` | `apps/admin` | Yes, for a deployed admin | `http://localhost:3002/api` | `https://<api-host>/api` | `packages/shared/src/api.js` (axios `baseURL`) |
 | `VITE_ADMIN_URL` | `apps/landing` | No | `http://localhost:3001` | `https://admin.<domain>` | `apps/landing/src/lib/links.js` (nav, hero and CTA links) |
 | `VITE_WHATSAPP_NUMBER` | `apps/landing` | No | empty (falls back to `https://wa.me/`, letting WhatsApp pick the chat) | digits only with country code, no `+` (for example `2348012345678`) | `apps/landing/src/lib/links.js` (`whatsappUrl()`) |
+| `VITE_TELEGRAM_BOT_USERNAME` | `apps/landing` | No | empty (Telegram CTA hidden) | bot handle without `@` (for example `ChatPayBot`) | `apps/landing/src/lib/links.js` (`telegramUrl()`) |
 | `VITE_WS_URL` | `apps/admin` | No | derived as `ws://` or `wss://<current-hostname>:3002/ws` | `wss://<api-host>/ws` | `apps/admin/src/lib/websocket.js` (`getDefaultUrl()`) |
 
 Notes for the deployment checklist:
@@ -284,7 +358,7 @@ Notes for the deployment checklist:
   points the landing CTAs at localhost. Set the full origin, including the scheme.
 - `VITE_WHATSAPP_NUMBER` ships empty in `apps/landing/.env.example`. Left empty, the CTA opens
   `https://wa.me/` and WhatsApp asks the user to pick a chat; it is the only way to deep-link
-  straight to the SendAm bot.
+  straight to the ChatPay bot.
 - `VITE_WS_URL` is read by the admin websocket client but is **not** present in
   `apps/admin/.env.example`. Leave it unset unless the API's websocket is served from a different
   host or path than `<admin-host>:3002/ws`; the default already matches the local API port.
@@ -318,7 +392,8 @@ example `https://admin.your-domain.com`.
 - A PostgreSQL connection string for `DATABASE_URL` — either a local Postgres
   via Docker Compose (below) or a cloud database (e.g. Neon)
 - Docker, if using the local Postgres option
-- WhatsApp Business Cloud API credentials for webhook testing
+- WhatsApp Business Cloud API credentials for webhook testing.
+- Optional: a Telegram bot token from [@BotFather](https://t.me/BotFather) for Telegram webhook testing.
 
 ### Local Postgres (no cloud account needed)
 
@@ -332,7 +407,7 @@ docker compose up -d
 Then in `apps/api/.env`, set:
 
 ```env
-DATABASE_URL=postgresql://sendam:sendam@localhost:5432/sendam
+DATABASE_URL=postgresql://chatpay:chatpay@localhost:5432/chatpay
 ```
 
 (Skip `sslmode=require` from the `.env.example` placeholder — the local
@@ -380,7 +455,7 @@ cp apps/api/.env.example apps/api/.env
 
 | Variable | Local value | Why |
 |---|---|---|
-| `DATABASE_URL` | `postgresql://sendam:sendam@localhost:5432/sendam` | The Docker Postgres above; drop `sslmode=require` |
+| `DATABASE_URL` | `postgresql://chatpay:chatpay@localhost:5432/chatpay` | The Docker Postgres above; drop `sslmode=require` |
 | `ENCRYPTION_KEY` | `openssl rand -hex 32` | The API refuses to start without 32 bytes of hex |
 | `JWT_SECRET` | `openssl rand -hex 32` | Must be at least 32 characters |
 | `ENABLE_CHAT_SIM` | `true` | Mounts `/api/sim/*`; the template ships `false` |
@@ -408,7 +483,7 @@ Press `w` for the browser build, or scan the QR code with Expo Go. The API base 
 curl -X POST http://localhost:3002/api/sim/message \
   -H 'content-type: application/json' \
   -d '{"phoneNumber":"+2348000000001","name":"Ada","text":"balance"}'
-# 200 {"replies":["Your SendAm balances: ..."]}
+# 200 {"replies":["Your ChatPay balances: ..."]}
 ```
 
 This is exactly what the simulator does on each send; `help` lists the other commands — see [`docs/COMMANDS.md`](docs/COMMANDS.md).
@@ -468,7 +543,7 @@ Static Vite builds — deploy to any static host (Vercel, Netlify, Cloudflare Pa
 
 ### Backend (`api`)
 
-The API is a **long-running Express server** (`app.listen` in `src/server.js`), so deploy it to a **persistent Node host** — Render, Railway, Fly.io, or a VM — not Vercel/Lambda serverless functions as written. The WhatsApp webhook acknowledges Meta immediately and processes the message asynchronously (via BullMQ), so a serverless function that freezes after responding would drop in-flight work.
+The API is a **long-running Express server** (`app.listen` in `src/server.js`), so deploy it to a **persistent Node host** — Render, Railway, Fly.io, or a VM — not Vercel/Lambda serverless functions as written. Both chat webhooks acknowledge the provider immediately and process the message asynchronously (via BullMQ), so a serverless function that freezes after responding would drop in-flight work.
 
 Backend deployment checklist:
 
@@ -478,6 +553,7 @@ Backend deployment checklist:
 - Set `NODE_ENV=production` and a `CORS_ORIGINS` allowlist covering the deployed admin/landing URLs.
 - Point the host's health check at `GET /health` (returns 503 if the database link is down).
 - Configure the WhatsApp Business webhook URL to `https://<api-host>/webhook` with a matching `WHATSAPP_VERIFY_TOKEN`.
+- For Telegram, register `https://<api-host>/webhook/telegram` with `setWebhook` and the same secret as `TELEGRAM_WEBHOOK_SECRET` (see [`docs/TELEGRAM.md`](docs/TELEGRAM.md)).
 
 ## Web App Pages
 
@@ -527,11 +603,12 @@ This project is a work-in-progress platform expansion. Some hardening is already
 - Admin API routes protected server-side by the `requireAdmin` middleware, with per-administrator accounts and role-based permissions (`admin.read`, `compliance.read/write`, `operations.write`).
 - Wallet private keys encrypted with authenticated AES-256-GCM (tamper-detecting); the server fails fast at startup without a valid `ENCRYPTION_KEY`.
 - WhatsApp webhook POSTs verified against the `X-Hub-Signature-256` header (fail-closed in production).
+- Telegram webhook POSTs verified against the `X-Telegram-Bot-Api-Secret-Token` header (fail-closed in production); phone numbers are accepted only from a self-shared Telegram contact.
 - Inbound message idempotency to prevent duplicate transfers from webhook retries.
 - KYC tiers with daily/single-transaction limits and risk scoring, enforced on every payment via the Payment Orchestrator.
 - CORS restricted to a configured origin allowlist in production.
-- PostgreSQL-backed rate limiting (shared across instances): per-IP on the REST API and per-sender on the WhatsApp webhook.
-- The unauthenticated REST wallet API, plus `POST /api/compliance/pin` and `POST /api/compliance/kyc/start` (which have the same phone-number-only identity model), are all disabled in production by default (`ENABLE_WALLET_REST_API`); WhatsApp is the signature-verified product surface.
+- PostgreSQL-backed rate limiting (shared across instances): per-IP on the REST API and per-sender on both chat webhooks.
+- The unauthenticated REST wallet API, plus `POST /api/compliance/pin` and `POST /api/compliance/kyc/start` (which have the same phone-number-only identity model), are all disabled in production by default (`ENABLE_WALLET_REST_API`); WhatsApp and Telegram are the signature-verified product surfaces.
 
 Still required before a real-money launch:
 

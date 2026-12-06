@@ -1,6 +1,6 @@
 # Background worker deployment
 
-SendAm has two independently managed process types:
+ChatPay has two independently managed process types:
 
 - `npm start --workspace=apps/api` runs the HTTP API. It validates webhooks and
   enqueues jobs, but never imports or starts a processor or poller.
@@ -27,7 +27,7 @@ WORKER_HEARTBEAT_FRESHNESS_MS=90000
 WORKER_HEALTH_PORT=3003
 WORKER_METRICS_INTERVAL_MS=15000
 # Optional; defaults to hostname:pid and must be unique per replica.
-WORKER_INSTANCE_ID=sendam-worker-0
+WORKER_INSTANCE_ID=chatpay-worker-0
 PROCESS_TYPE=worker
 DATABASE_POOL_MAX=5
 DATABASE_CONNECTION_TIMEOUT_MS=5000
@@ -81,7 +81,8 @@ grace period must be greater than `WORKER_SHUTDOWN_TIMEOUT_MS`.
 1. Provision shared Redis and configure identical Redis/database/provider
    secrets on API and worker services.
 2. Deploy at least one worker using `start:worker`; wait for `worker_started`,
-   `WhatsApp queue processor registered`, and recurring `worker_heartbeat`.
+   `WhatsApp queue processor registered` (plus `Telegram queue processor
+   registered` when `TELEGRAM_BOT_TOKEN` is set), and recurring `worker_heartbeat`.
 3. Deploy the API using `start`; verify `api_started`.
 4. Send a controlled webhook and verify `queue_job_completed` with the same job
    ID. Confirm the conversation response and any resulting transaction once.
@@ -99,7 +100,8 @@ Scrape every worker replica directly at `GET :3003/metrics` with
 Kubernetes `pod` labels; do not scrape through a load balancer that hides
 individual replicas. Configure liveness as `GET :3003/live` and readiness as
 `GET :3003/ready`. Readiness returns 503 when PostgreSQL or Redis is unavailable,
-the WhatsApp processor is missing, the heartbeat is stale, or shutdown starts.
+the WhatsApp processor is missing (or the Telegram processor, when the channel
+is enabled), the heartbeat is stale, or shutdown starts.
 
 Worker metrics include per-queue waiting/active/failed counts, oldest-job age,
 stalled-job events, last successful processing time, deposit-sweep age, and
@@ -115,7 +117,7 @@ Alert on:
 - oldest waiting-job age above the user-response objective;
 - Redis connection, memory, eviction, or persistence alarms;
 - worker restart loops, stalled jobs, or shutdown timeouts.
-- `SendAmAlertDeliveryTestMissed` or `SendAmAlertDeliveryTestFailing` — see [Alert delivery test](#alert-delivery-test-poller) below.
+- `ChatPayAlertDeliveryTestMissed` or `ChatPayAlertDeliveryTestFailing` — see [Alert delivery test](#alert-delivery-test-poller) below.
 
 ## Alert delivery test poller
 
@@ -164,15 +166,15 @@ in environments with no alert routes configured).
 
 - `GET /api/admin/system-health` — the `alertDelivery` field shows `status`,
   `lastTestAt`, `lastSuccessAt`, per-route results, and the current test ID.
-- `GET /metrics` — `sendam_alert_delivery_test_last_success_timestamp_seconds`
-  and `sendam_alert_delivery_test_last_run_timestamp_seconds` gauges for Prometheus rules.
+- `GET /metrics` — `chatpay_alert_delivery_test_last_success_timestamp_seconds`
+  and `chatpay_alert_delivery_test_last_run_timestamp_seconds` gauges for Prometheus rules.
 - Structured logs: `alert_delivery_test_completed` (info on success, error on failure).
 
 **Prometheus alert rules** (`observability/prometheus-rules.yml`):
 
-- `SendAmAlertDeliveryTestMissed` — fires (critical) when no successful test
+- `ChatPayAlertDeliveryTestMissed` — fires (critical) when no successful test
   has run in the past 30 minutes.
-- `SendAmAlertDeliveryTestFailing` — fires (warning) when more than 2 test
+- `ChatPayAlertDeliveryTestFailing` — fires (warning) when more than 2 test
   failures occur in a 30-minute window.
 
 **Investigating failures:**
@@ -244,7 +246,7 @@ priority 2 and PDF receipt jobs priority 3.
 **Partner webhooks (`src/services/partnerWebhooks.js`).** Queue
 `partner-webhooks`. Endpoint and encrypted signing secret live in
 `Partner.config.webhook` (build it with `buildWebhookConfig`). Requests carry
-`X-SendAm-Timestamp` and `X-SendAm-Signature: sha256=<hex>` where the MAC is
+`X-ChatPay-Timestamp` and `X-ChatPay-Signature: sha256=<hex>` where the MAC is
 HMAC-SHA256 over `<timestamp>.<raw body>`; receivers should use the exported
 `verifySignature` logic and reject timestamps older than 5 minutes. Any non-2xx
 or network error is retried with exponential backoff (2s base) up to 5 times

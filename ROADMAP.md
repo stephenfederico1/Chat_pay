@@ -1,6 +1,6 @@
 # Roadmap
 
-This is the detailed, public roadmap for SendAm. For the "why" behind the
+This is the detailed, public roadmap for ChatPay. For the "why" behind the
 architecture referenced below, see [`ARCHITECTURE.md`](ARCHITECTURE.md). The
 top-level [`README.md`](README.md) keeps a short summary; this file is the
 full picture, kept current as work lands.
@@ -144,4 +144,4 @@ Remaining gaps (Planned):
 
 ## Open issues
 
-Open work is tracked in the [GitHub issue tracker](https://github.com/EF-CHAIN/SendAm/issues); this file does not duplicate it.
+Open work is tracked in the [GitHub issue tracker](https://github.com/stephenfederico1/Chat_pay/issues); this file does not duplicate it.

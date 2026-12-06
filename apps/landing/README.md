@@ -1,8 +1,8 @@
-# SendAm Landing Site
+# ChatPay Landing Site
 
-The SendAm landing site is a Vite + React marketing page that introduces the product — WhatsApp-first payments on the Stellar network — and links visitors to the admin dashboard.
+The ChatPay landing site is a Vite + React marketing page that introduces the product — Chat-first payments on the Stellar network — and links visitors to the admin dashboard.
 
-Part of the [SendAm](../../README.md) monorepo.
+Part of the [ChatPay](../../README.md) monorepo.
 
 ## Pages
 
@@ -198,7 +198,7 @@ PY
 
 ## Structured data
 
-`index.html` carries one schema.org JSON-LD block (`#sendam-structured-data`)
+`index.html` carries one schema.org JSON-LD block (`#chatpay-structured-data`)
 with an `Organization` and a `FinancialService` node. `areaServed` mirrors the
 calculator corridors and `currenciesAccepted` mirrors the source currencies in
 `src/lib/currencyConstants.js`; `src/test/structured-data.test.js` fails when

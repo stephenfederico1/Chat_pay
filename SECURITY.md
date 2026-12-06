@@ -1,10 +1,10 @@
 # Security Policy
 
-SendAm handles wallet keys and money movement, so we take security seriously even while the project is a Testnet MVP. This document explains how to report a vulnerability and summarizes the current security posture.
+ChatPay handles wallet keys and money movement, so we take security seriously even while the project is a Testnet MVP. This document explains how to report a vulnerability and summarizes the current security posture.
 
 ## Supported Status
 
-SendAm is currently a **Stellar Testnet MVP**. It is not configured for real-money production use. Testnet XLM has no monetary value, but real user data (e.g. phone numbers) may be present, so please treat security issues with appropriate care.
+ChatPay is currently a **Stellar Testnet MVP**. It is not configured for real-money production use. Testnet XLM has no monetary value, but real user data (e.g. phone numbers) may be present, so please treat security issues with appropriate care.
 
 ## Reporting a Vulnerability
 
@@ -18,7 +18,7 @@ SendAm is currently a **Stellar Testnet MVP**. It is not configured for real-mon
 
 Instead, report privately through **GitHub private vulnerability reporting**:
 
-1. Go to <https://github.com/EF-CHAIN/SendAm/security/advisories/new> and fill
+1. Go to <https://github.com/stephenfederico1/Chat_pay/security/advisories/new> and fill
    in the advisory form. This keeps the details private to the maintainers
    until a fix is ready.
 
@@ -135,7 +135,7 @@ See [`docs/SECRET-SCANNING.md`](docs/SECRET-SCANNING.md) for setup details.
 
 ## Customer Privacy Lifecycle (NDPA / NDPR)
 
-SendAm implements a customer privacy lifecycle covering access/export, deletion
+ChatPay implements a customer privacy lifecycle covering access/export, deletion
 requests, legal holds, financial-record retention, media/transcript handling, and
 irreversible identity anonymization. The source of truth for what we store and
 how long is [`apps/api/src/compliance/retention.js`](apps/api/src/compliance/retention.js);

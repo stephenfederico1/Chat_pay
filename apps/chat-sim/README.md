@@ -1,11 +1,11 @@
-# SendAm Chat Simulator
+# ChatPay Chat Simulator
 
 A React Native (Expo) app that drives the real WhatsApp assistant pipeline locally, without a
  WhatsApp Business account. You type a phone number, send commands, and get the same replies the
 bot would send over Meta — so conversational and payment flows can be exercised end to end while
 WhatsApp onboarding is still pending.
 
-Part of the [SendAm](../../README.md) monorepo.
+Part of the [ChatPay](../../README.md) monorepo.
 
 ## What it does
 
@@ -130,7 +130,7 @@ produces — including async pushes, because they all route through the same cal
 as direction `out` and returned inline in the response:
 
 ```json
-{ "replies": ["Your SendAm balances: ..."] }
+{ "replies": ["Your ChatPay balances: ..."] }
 ```
 
 **Rendering.** `src/usePolling.js` polls `GET /api/sim/messages/:phone?since=<ISO date>` every

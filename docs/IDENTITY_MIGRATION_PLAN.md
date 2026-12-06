@@ -1,6 +1,6 @@
 # Customer Identity Migration & Rollback Plan
 
-This document outlines the operational procedures for migrating legacy customer identity records (e.g. non-canonical phone numbers, unlinked wallet records) to the canonical SendAm identity model without data loss or mismatched wallet ownership.
+This document outlines the operational procedures for migrating legacy customer identity records (e.g. non-canonical phone numbers, unlinked wallet records) to the canonical ChatPay identity model without data loss or mismatched wallet ownership.
 
 ## Pre-Migration Validation
 

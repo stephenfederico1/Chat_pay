@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes how SendAm's backend is structured internally, and
+This document describes how ChatPay's backend is structured internally, and
 the boundary between what ships in this open-source repository and what
 runs as a privately-operated service.
 
@@ -37,7 +37,7 @@ The simulator path (dotted) is dev-only.
 
 ## Wallets: direct custody on Stellar
 
-SendAm generates and holds each user's keys itself — there is no managed
+ChatPay generates and holds each user's keys itself — there is no managed
 Wallet-as-a-Service provider in the loop. All Stellar-specific logic lives
 in one adapter, `apps/api/src/wallet/stellar.adapter.js`:
 
@@ -84,7 +84,7 @@ transfers) isn't dependent on a third-party provider's API.
 
 ## What's in this repo
 
-Everything that makes SendAm's payment flow work is in this repository:
+Everything that makes ChatPay's payment flow work is in this repository:
 wallet creation, balance checks, payment orchestration, the WhatsApp command
 flow, recipient resolution (saved contacts → raw address), compliance/KYC
 gating (local tier/limit/risk-scoring logic), and the admin dashboard.
@@ -93,7 +93,7 @@ Dojah) — this repo holds the tier/limit/risk logic, not the identity checks.
 
 ## Why this shape
 
-- **Reviewability.** Anyone can read exactly how SendAm talks to Stellar
+- **Reviewability.** Anyone can read exactly how ChatPay talks to Stellar
   and decides what happens to a payment, because that code is the
   whole point of being open source here.
 - **Safety.** Wallet private keys stay encrypted at rest and are only ever

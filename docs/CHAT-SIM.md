@@ -60,7 +60,7 @@ with real funds — same pattern as `ENABLE_WALLET_REST_API`).
 POST /api/sim/message
   body: { "phoneNumber": "+2348000000001", "name": "Ada", "text": "balance" }
   → runs the exact assistant pipeline
-  → 200 { "replies": ["Your SendAm balances: ..."] }
+  → 200 { "replies": ["Your ChatPay balances: ..."] }
 
 GET /api/sim/messages/:phone?since=<ISO date or message id>
   → 200 { "messages": [ { direction, text, createdAt }, ... ] }
@@ -119,7 +119,7 @@ the optional local Postgres.
 
    | Variable | Value | Why |
    | --- | --- | --- |
-   | `DATABASE_URL` | `postgresql://sendam:sendam@localhost:5432/sendam` (for the Docker Postgres; drop `sslmode=require`) | Database connection |
+   | `DATABASE_URL` | `postgresql://chatpay:chatpay@localhost:5432/chatpay` (for the Docker Postgres; drop `sslmode=require`) | Database connection |
    | `ENCRYPTION_KEY` | output of `openssl rand -hex 32` | Required; the API refuses to start without a 32-byte hex key |
    | `JWT_SECRET` | output of `openssl rand -hex 32` | Required; at least 32 characters |
    | `MESSAGE_TRANSPORT` | `sim` | Writes outbound bot messages to `SimMessage` instead of calling Meta |

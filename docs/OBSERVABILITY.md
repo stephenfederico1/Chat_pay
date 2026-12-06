@@ -1,6 +1,6 @@
 # Production observability
 
-SendAm emits correlated JSON logs, Prometheus metrics, and redacted exception
+ChatPay emits correlated JSON logs, Prometheus metrics, and redacted exception
 events from both HTTP requests and BullMQ jobs. The implementation has no
 external telemetry SDK dependency: Prometheus scrapes the API, and exceptions
 are delivered to the configured HTTPS error-monitoring or alert-router webhook.
@@ -8,17 +8,17 @@ are delivered to the configured HTTPS error-monitoring or alert-router webhook.
 ## Configuration
 
 ```text
-SERVICE_NAME=sendam-api
+SERVICE_NAME=chatpay-api
 RELEASE_SHA=<immutable deployment commit>
 METRICS_TOKEN=<random value, at least 32 characters>
-ERROR_MONITOR_WEBHOOK_URL=https://alerts.example.com/sendam
+ERROR_MONITOR_WEBHOOK_URL=https://alerts.example.com/chatpay
 ERROR_MONITOR_TOKEN=<optional bearer credential>
 ERROR_MONITOR_TIMEOUT_MS=3000
 ```
 
 Production startup rejects missing/short metrics credentials, a missing error
 monitor, or a non-HTTPS error-monitor URL. Configure the same release and alert
-routing on worker deployments, using `SERVICE_NAME=sendam-worker`.
+routing on worker deployments, using `SERVICE_NAME=chatpay-worker`.
 
 Prometheus must scrape API `GET :3002/metrics` and every worker replica's
 `GET :3003/metrics` with
@@ -72,35 +72,35 @@ Buffers are represented by length only and circular objects are safe.
 
 The primary metrics are:
 
-- `sendam_http_requests_total`
-- `sendam_http_request_duration_seconds`
-- `sendam_exceptions_total`
-- `sendam_queue_jobs_total`
-- `sendam_queue_job_duration_seconds`
-- `sendam_queue_jobs` and `sendam_queue_oldest_job_age_seconds`
-- `sendam_worker_ready` and `sendam_worker_heartbeat_age_seconds`
-- `sendam_worker_last_successful_processing_timestamp_seconds`
-- `sendam_deposit_sweep_age_seconds`
-- `sendam_webhook_events_total`
-- `sendam_health_checks_total`
+- `chatpay_http_requests_total`
+- `chatpay_http_request_duration_seconds`
+- `chatpay_exceptions_total`
+- `chatpay_queue_jobs_total`
+- `chatpay_queue_job_duration_seconds`
+- `chatpay_queue_jobs` and `chatpay_queue_oldest_job_age_seconds`
+- `chatpay_worker_ready` and `chatpay_worker_heartbeat_age_seconds`
+- `chatpay_worker_last_successful_processing_timestamp_seconds`
+- `chatpay_deposit_sweep_age_seconds`
+- `chatpay_webhook_events_total`
+- `chatpay_health_checks_total`
 - process uptime and resident memory gauges
-- `sendam_alert_delivery_test_total` — counter of synthetic test runs, labelled by `result`
-- `sendam_alert_delivery_test_failures_total` — counter of tests that produced a non-success result
-- `sendam_alert_delivery_test_last_run_timestamp_seconds` — Unix timestamp of the most recent test run
-- `sendam_alert_delivery_test_last_success_timestamp_seconds` — Unix timestamp of the most recent successful test
+- `chatpay_alert_delivery_test_total` — counter of synthetic test runs, labelled by `result`
+- `chatpay_alert_delivery_test_failures_total` — counter of tests that produced a non-success result
+- `chatpay_alert_delivery_test_last_run_timestamp_seconds` — Unix timestamp of the most recent test run
+- `chatpay_alert_delivery_test_last_success_timestamp_seconds` — Unix timestamp of the most recent successful test
 
 Redis availability and recovery signals (see
 `apps/api/src/config/redis.js` and `test/redis.safeguards.test.js`):
 
-- `sendam_redis_status` (gauge, 1 = serving/ready) — quick health at a glance.
-- `sendam_redis_disconnects_total` — unexpected Redis disconnects.
-- `sendam_redis_reconnects_total` — reconnect attempts with backoff.
-- `sendam_redis_disconnect_recovered_total` — returns to serving after a drop.
-- `sendam_redis_recovery_seconds` (histogram) — measured outage duration.
-- `sendam_redis_failovers_total` — Sentinel failover to a new master.
-- `sendam_redis_retries_exhausted_total` — reconnect budget exhausted.
-- `sendam_redis_errors_total` — client-level Redis errors.
-- `sendam_queue_inline_fallback_total` — accepted jobs running inline instead
+- `chatpay_redis_status` (gauge, 1 = serving/ready) — quick health at a glance.
+- `chatpay_redis_disconnects_total` — unexpected Redis disconnects.
+- `chatpay_redis_reconnects_total` — reconnect attempts with backoff.
+- `chatpay_redis_disconnect_recovered_total` — returns to serving after a drop.
+- `chatpay_redis_recovery_seconds` (histogram) — measured outage duration.
+- `chatpay_redis_failovers_total` — Sentinel failover to a new master.
+- `chatpay_redis_retries_exhausted_total` — reconnect budget exhausted.
+- `chatpay_redis_errors_total` — client-level Redis errors.
+- `chatpay_queue_inline_fallback_total` — accepted jobs running inline instead
   of durably queued (Redis unavailable). This constitutes an operator alert,
   never a silent drop.
 
@@ -167,14 +167,14 @@ Numeric health thresholds live in Prometheus, not in this handler:
 
 | Signal | Warning | Critical | Alert |
 | --- | --- | --- | --- |
-| Queue backlog (`sendam_queue_backlog_size`) | over 50 jobs for 5m | over 200 jobs for 2m | `SendAmQueueBacklogWarning` / `SendAmQueueBacklogCritical` |
-| Queue lag (`sendam_queue_lag_seconds`) | over 300s for 5m | — | `SendAmQueueJobLagHigh` |
-| Oldest job age (`sendam_queue_oldest_job_age_seconds`) | — | over 120s for 5m | `SendAmQueueLagHigh` |
-| Failed jobs (`sendam_queue_jobs_total` with `status="failed"`) | — | over 5 in 10m for 5m | `SendAmQueueFailures` |
-| Redis availability (`sendam_redis_status`) | — | `0` for 2m | `SendAmRedisDisconnected` |
-| Database health checks (`sendam_health_checks_total` with `status="degraded"`) | — | any increase in 5m for 1m | `SendAmDatabaseHealthDegraded` |
-| Worker heartbeat | — | stale over 90s for 1m | `SendAmWorkerHeartbeatStale` |
-| Deposit sweep age (`sendam_deposit_sweep_age_seconds`) | — | over 120s for 3m | `SendAmDepositSweepStale` |
+| Queue backlog (`chatpay_queue_backlog_size`) | over 50 jobs for 5m | over 200 jobs for 2m | `ChatPayQueueBacklogWarning` / `ChatPayQueueBacklogCritical` |
+| Queue lag (`chatpay_queue_lag_seconds`) | over 300s for 5m | — | `ChatPayQueueJobLagHigh` |
+| Oldest job age (`chatpay_queue_oldest_job_age_seconds`) | — | over 120s for 5m | `ChatPayQueueLagHigh` |
+| Failed jobs (`chatpay_queue_jobs_total` with `status="failed"`) | — | over 5 in 10m for 5m | `ChatPayQueueFailures` |
+| Redis availability (`chatpay_redis_status`) | — | `0` for 2m | `ChatPayRedisDisconnected` |
+| Database health checks (`chatpay_health_checks_total` with `status="degraded"`) | — | any increase in 5m for 1m | `ChatPayDatabaseHealthDegraded` |
+| Worker heartbeat | — | stale over 90s for 1m | `ChatPayWorkerHeartbeatStale` |
+| Deposit sweep age (`chatpay_deposit_sweep_age_seconds`) | — | over 120s for 3m | `ChatPayDepositSweepStale` |
 
 These thresholds are declared in `observability/prometheus-rules.yml`; change
 them there rather than in the admin handler.
@@ -187,8 +187,8 @@ answers:
 - `200` — `{"status": "ok", "db": "connected", "redis": "connected", "uptime": …}`
 - `503` — `{"status": "degraded", "db": "unknown", "redis": "unknown", "uptime": …}`, returned when either probe fails or the budget expires.
 
-Either outcome increments `sendam_health_checks_total` with `status="ok"` or
-`status="degraded"`, which is what `SendAmDatabaseHealthDegraded` alerts on.
+Either outcome increments `chatpay_health_checks_total` with `status="ok"` or
+`status="degraded"`, which is what `ChatPayDatabaseHealthDegraded` alerts on.
 
 For an operator check, call `GET /health/deep`. It probes PostgreSQL, Redis,
 the configured Horizon URL, and the active KMS provider in parallel under the
@@ -265,24 +265,24 @@ financial queue solely to clear an alert.
 
 ### Redis disconnected
 
-On `SendAmRedisDisconnected`, the client enters exponential bounded reconnect
+On `ChatPayRedisDisconnected`, the client enters exponential bounded reconnect
 backoff; BullMQ and the DLQ keep buffering and replay accepted work once Redis
 returns, so nothing durable is silently dropped. Confirm the endpoint, TLS
 (`rediss://` / `REDIS_CA` / `REDIS_TLS`), timeouts, and Sentinel topology. If
-`sendam_redis_retries_exhausted_total` fires, reconnects have stopped by policy —
+`chatpay_redis_retries_exhausted_total` fires, reconnects have stopped by policy —
 verify Redis is reachable, then restart the affected process so it reconnects.
 
-`SendAmRedisFailover` means Sentinel promoted a new master; confirm replicas are
-up to date before resuming financial traffic. `SendAmQueueInlineFallback` means
+`ChatPayRedisFailover` means Sentinel promoted a new master; confirm replicas are
+up to date before resuming financial traffic. `ChatPayQueueInlineFallback` means
 jobs are being executed in-process rather than durably queued because Redis is
 down or unconfigured — treat it as a degradation and restore Redis rather than
-relying on the fallback. On `SendAmRedisRecovery`, confirm the buffered work
+relying on the fallback. On `ChatPayRedisRecovery`, confirm the buffered work
 drained and reconcile any pendings before clearing the incident.
 
 ### Worker unhealthy
 
 Check the worker target independently of API health. A missing target means the
-process or probe server is down; `sendam_worker_ready=0` identifies dependency,
+process or probe server is down; `chatpay_worker_ready=0` identifies dependency,
 processor-registration, heartbeat, or shutdown failures through `/ready`.
 Compare queue lag and the last successful processing timestamp to distinguish
 an idle worker from a wedged one. Check deposit-sweep age separately because it
@@ -305,27 +305,27 @@ routing after rollback.
 
 ### Queue backlog
 
-Fires when `sendam_queue_backlog_size` exceeds warning (50) or critical (200) thresholds.
-1. Check worker process health (`pm2 status`, `kubectl get pods -l app=sendam-worker`).
+Fires when `chatpay_queue_backlog_size` exceeds warning (50) or critical (200) thresholds.
+1. Check worker process health (`pm2 status`, `kubectl get pods -l app=chatpay-worker`).
 2. Scale worker concurrency via `WORKER_CONCURRENCY` or add worker replicas.
 3. Verify downstream API/blockchain latency (Stellar Horizon, Meta WhatsApp webhook).
 
 ### Queue lag
 
-Fires when `sendam_queue_lag_seconds` exceeds 300s (5 minutes).
+Fires when `chatpay_queue_lag_seconds` exceeds 300s (5 minutes).
 1. Inspect oldest pending job timestamp to identify stuck processors or blocking I/O calls.
 2. Check Redis connection latency with `redis-cli --latency`.
 3. Restart worker instances if deadlock or unhandled promise rejection is detected.
 
 ### Dead-letter queue (DLQ)
 
-Fires on `SendAmDeadLetterQueueGrowing` when repeated job failures move to the dead-letter queue.
+Fires on `ChatPayDeadLetterQueueGrowing` when repeated job failures move to the dead-letter queue.
 1. Inspect DLQ messages with `node apps/api/scripts/whatsapp-dlq.js inspect`.
 2. Fix underlying provider errors before replaying: `node apps/api/scripts/whatsapp-dlq.js replay`.
 
 ### Alert delivery test
 
-Fires on `SendAmAlertDeliveryTestMissed` or `SendAmAlertDeliveryTestFailing` when the continuous
+Fires on `ChatPayAlertDeliveryTestMissed` or `ChatPayAlertDeliveryTestFailing` when the continuous
 alert-delivery test has not verified end-to-end delivery within the expected window (default: 30 minutes).
 This alert means **alerting itself may be broken** and should be treated as high priority.
 
@@ -346,7 +346,7 @@ This alert means **alerting itself may be broken** and should be treated as high
 
 ### Stellar submission failures
 
-Fires on `SendAmStellarSubmissionFailureRateHigh` when more than 2% of Stellar transactions failed over
+Fires on `ChatPayStellarSubmissionFailureRateHigh` when more than 2% of Stellar transactions failed over
 5 minutes (with at least 5 attempts). The API exports these on `/metrics`:
 
 | Metric | Type | Meaning |

@@ -1,6 +1,6 @@
 # Quickstart — local dev in ~10 minutes
 
-Get the SendAm backend running locally without WhatsApp.
+Get the ChatPay backend running locally without WhatsApp.
 
 ## Prerequisites
 
@@ -14,7 +14,7 @@ Get the SendAm backend running locally without WhatsApp.
 ## 1. Install
 
 ```bash
-git clone <repo-url> && cd SendAm
+git clone <repo-url> && cd ChatPay
 npm install
 ```
 
@@ -104,4 +104,4 @@ example file) provisions the administrator.
 - [`COMMANDS.md`](COMMANDS.md) — what the bot understands
 - [`STELLAR.md`](STELLAR.md) — Stellar concepts this codebase leans on
 - [`../ARCHITECTURE.md`](../ARCHITECTURE.md) — how the backend is put together
-- [Open issues](https://github.com/EF-CHAIN/SendAm/issues) — the backlog; filter by the `good first issue` label
+- [Open issues](https://github.com/stephenfederico1/Chat_pay/issues) — the backlog; filter by the `good first issue` label

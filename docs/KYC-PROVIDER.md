@@ -1,6 +1,6 @@
 # Smile ID KYC lifecycle
 
-SendAm uses Smile ID Basic KYC's asynchronous REST API. `POST
+ChatPay uses Smile ID Basic KYC's asynchronous REST API. `POST
 /api/compliance/kyc/start` creates a stable provider job ID, submits the
 applicant to Smile ID, and returns `202`. Smile ID delivers its result to
 `POST /api/compliance/kyc/callback/smileid`.
@@ -93,7 +93,7 @@ claim provider initiation was the security flaw fixed by issue #97.
 
 ## Security and compliance boundaries
 
-- SendAm authenticates every callback with Smile ID's HMAC-SHA256 signature,
+- ChatPay authenticates every callback with Smile ID's HMAC-SHA256 signature,
   compares it in constant time, and rejects timestamps outside the configured
   replay window. A callback must also match both the stable job ID and internal
   user ID.
@@ -107,7 +107,7 @@ claim provider initiation was the security flaw fixed by issue #97.
   API-key rotation.
 - Platform Engineering owns secrets, HTTPS termination, IP allowlisting,
   migrations, availability, and alerting. Compliance Operations owns manual
-  review and applicant recovery. Smile ID is outside SendAm's trust boundary;
+  review and applicant recovery. Smile ID is outside ChatPay's trust boundary;
   signed output is trusted only after the controls above pass.
 
 ## Idempotency, monitoring, and recovery

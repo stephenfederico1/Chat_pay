@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" fill="none">
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1440" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0FDFA"/>
+      <stop offset="1" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="955" y1="126" x2="1248" y2="745" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="shadow" x="861" y="77" width="471" height="770" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="820" rx="28" fill="url(#page)"/>
+  <circle cx="1243" cy="153" r="248" fill="#CCFBF1" fill-opacity=".72"/>
+  <circle cx="114" cy="753" r="224" fill="#D1FAE5" fill-opacity=".6"/>
+
+  <rect x="1" y="1" width="1438" height="818" rx="27" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M1 88H1439" stroke="#E2E8F0"/>
+
+  <rect x="100" y="26" width="38" height="38" rx="12" fill="#0D9488"/>
+  <path d="M109 49L129 34L123 55L118 49L109 49Z" fill="white"/>
+  <path d="M118 49L129 34" stroke="#CCFBF1" stroke-width="1.5"/>
+  <text x="150" y="53" fill="#0F172A" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">ChatPay</text>
+  <text x="820" y="52" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600">How it works</text>
+  <text x="953" y="52" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600">Features</text>
+  <text x="1053" y="52" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600">FAQ</text>
+  <rect x="1124" y="19" width="174" height="50" rx="14" fill="#0D9488"/>
+  <text x="1151" y="50" fill="white" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Start chatting</text>
+  <path d="M1262 44H1278M1278 44L1272 38M1278 44L1272 50" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="106" y="182" width="255" height="34" rx="17" fill="#CCFBF1"/>
+  <circle cx="126" cy="199" r="5" fill="#0D9488"/>
+  <text x="140" y="204" fill="#0F766E" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing=".7">CHAT-FIRST PAYMENTS ON STELLAR</text>
+  <text x="104" y="293" fill="#0F172A" font-family="Outfit, Inter, Arial, sans-serif" font-size="53" font-weight="700">Payments that move</text>
+  <text x="104" y="354" fill="#0F172A" font-family="Outfit, Inter, Arial, sans-serif" font-size="53" font-weight="700">at the speed of a</text>
+  <text x="104" y="415" fill="#0D9488" font-family="Outfit, Inter, Arial, sans-serif" font-size="53" font-weight="700">conversation.</text>
+  <text x="106" y="470" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="18">Send, receive, and check balances from WhatsApp or</text>
+  <text x="106" y="499" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="18">Telegram—with one wallet that follows your account.</text>
+
+  <rect x="106" y="550" width="196" height="58" rx="15" fill="#0D9488"/>
+  <path d="M132 579C132 571 138 565 146 565C154 565 160 571 160 579C160 587 154 593 146 593L137 596L139 589C135 587 132 583 132 579Z" stroke="white" stroke-width="2"/>
+  <text x="172" y="585" fill="white" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Get started</text>
+  <rect x="316" y="550" width="190" height="58" rx="15" fill="white" stroke="#CBD5E1"/>
+  <path d="M344 580L360 564L355 587L351 581L344 580Z" stroke="#0D9488" stroke-width="2" stroke-linejoin="round"/>
+  <text x="372" y="585" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">See how it works</text>
+
+  <circle cx="116" cy="658" r="12" fill="#CCFBF1"/>
+  <path d="M110 658L114 662L122 653" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="139" y="663" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="14">No app to install</text>
+  <circle cx="292" cy="658" r="12" fill="#CCFBF1"/>
+  <path d="M286 658L290 662L298 653" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="315" y="663" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="14">One wallet, two channels</text>
+  <circle cx="535" cy="658" r="12" fill="#CCFBF1"/>
+  <path d="M529 658L533 662L541 653" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="558" y="663" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="14">Built on Stellar</text>
+
+  <ellipse cx="1096" cy="760" rx="172" ry="25" fill="#0F172A" fill-opacity=".18" filter="url(#shadow)"/>
+  <rect x="909" y="105" width="374" height="654" rx="47" fill="url(#phone)"/>
+  <rect x="920" y="116" width="352" height="632" rx="39" fill="#F8FAFC"/>
+  <rect x="1024" y="123" width="144" height="20" rx="10" fill="#0F172A"/>
+  <text x="947" y="151" fill="#0F172A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">9:41</text>
+  <circle cx="1234" cy="147" r="4" fill="#0F172A"/>
+  <path d="M1245 150L1251 143L1257 150V154H1245V150Z" fill="#0F172A"/>
+  <rect x="1260" y="143" width="16" height="10" rx="2" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="1277" y="146" width="2" height="4" rx="1" fill="#0F172A"/>
+  <rect x="1262" y="145" width="10" height="6" rx="1" fill="#0D9488"/>
+
+  <rect x="920" y="164" width="352" height="74" fill="#075E54"/>
+  <circle cx="958" cy="201" r="21" fill="#0D9488"/>
+  <path d="M947 202L963 190L958 210L954 204L947 202Z" fill="white"/>
+  <text x="990" y="199" fill="white" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">ChatPay</text>
+  <text x="990" y="219" fill="#D1FAE5" font-family="Inter, Arial, sans-serif" font-size="12">online</text>
+  <circle cx="1236" cy="201" r="2" fill="white"/>
+  <circle cx="1246" cy="201" r="2" fill="white"/>
+  <circle cx="1256" cy="201" r="2" fill="white"/>
+  <rect x="920" y="238" width="352" height="455" fill="#EDE7DF"/>
+
+  <rect x="937" y="263" width="247" height="59" rx="15" fill="white"/>
+  <text x="952" y="286" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-size="12">Welcome to ChatPay.</text>
+  <text x="952" y="304" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-size="12">What would you like to do?</text>
+  <text x="1147" y="315" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="9">9:40</text>
+
+  <rect x="1001" y="337" width="251" height="43" rx="15" fill="#D9FDD3"/>
+  <text x="1016" y="363" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-size="12">Send 25,000 NGN to Ada</text>
+  <text x="1200" y="373" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="9">9:41</text>
+  <path d="M1230 367L1234 371L1241 363" stroke="#0EA5E9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="937" y="394" width="254" height="97" rx="15" fill="white"/>
+  <text x="952" y="418" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">Quote ready</text>
+  <text x="952" y="438" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="11">Ada receives the USDC value</text>
+  <text x="952" y="456" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="11">Fee: 1%</text>
+  <text x="952" y="475" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="11">Reply with your PIN to confirm.</text>
+  <text x="1153" y="483" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="9">9:41</text>
+
+  <rect x="1168" y="507" width="84" height="43" rx="15" fill="#D9FDD3"/>
+  <text x="1186" y="533" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-size="12">••••</text>
+  <text x="1200" y="544" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="9">9:42</text>
+  <path d="M1230 538L1234 542L1241 534" stroke="#0EA5E9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="937" y="563" width="254" height="70" rx="15" fill="white"/>
+  <text x="952" y="589" fill="#1E293B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">Payment sent.</text>
+  <text x="952" y="608" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="11">Receipt: SDA-9284</text>
+  <text x="952" y="623" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="10">Say “balance” or “history” anytime.</text>
+  <text x="1153" y="626" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="9">9:42</text>
+
+  <rect x="935" y="706" width="322" height="30" rx="15" fill="white"/>
+  <text x="953" y="725" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="11">Message or voice note</text>
+  <circle cx="1239" cy="721" r="11" fill="#25D366"/>
+  <path d="M1239 715V727M1234 722V724C1234 727 1236 729 1239 729C1242 729 1244 727 1244 724V722" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="1047" y="741" width="106" height="4" rx="2" fill="#0F172A"/>
+</svg>

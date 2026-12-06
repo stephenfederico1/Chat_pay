@@ -1,6 +1,6 @@
-# Stellar primer for SendAm contributors
+# Stellar primer for ChatPay contributors
 
-You can contribute to most of SendAm knowing zero blockchain. This page is
+You can contribute to most of ChatPay knowing zero blockchain. This page is
 the minimum Stellar knowledge for touching the wallet/payment path, mapped
 to where each concept lives in the code.
 
@@ -9,7 +9,7 @@ to where each concept lives in the code.
 A Stellar account is a keypair:
 
 - **Public key** — `G...`, 56 characters. This is the address you share.
-- **Secret key** — `S...`. Signs transactions. In SendAm it is generated in
+- **Secret key** — `S...`. Signs transactions. In ChatPay it is generated in
   `stellar.adapter.js`, encrypted with AES-256-GCM (`crypto.service.js`),
   and only ever decrypted inside `wallet.service.js` for the moment of
   signing. Plaintext secrets never leave that file — keep it that way.
@@ -70,14 +70,14 @@ Consequences you'll hit in code:
 Stellar payments can specify destination routing via Memos or Muxed Addresses:
 
 - **Supported Memo Types**: `text` (max 28 bytes UTF-8), `id` (unsigned 64-bit integer string), `hash` (32-byte hex/buffer), `return` (32-byte hex/buffer).
-- **Muxed Accounts (`M...`)**: SEP-23 Muxed addresses embed a 64-bit subaccount ID into a 69-character address (`M...`). SendAm resolves the underlying classic `G...` key for Horizon account verification while keeping the `M...` address for payment operation destination.
+- **Muxed Accounts (`M...`)**: SEP-23 Muxed addresses embed a 64-bit subaccount ID into a 69-character address (`M...`). ChatPay resolves the underlying classic `G...` key for Horizon account verification while keeping the `M...` address for payment operation destination.
 - **Conflicting Combination Rule**: Providing both a Muxed destination (`M...`) AND an explicit separate memo is **conflicting** and will be rejected prior to transaction construction.
 - **Redaction**: Memos containing sensitive identifiers are masked (`ab***ef`) in user-facing receipts, logs, and audit records.
 
 ## Horizon (the API you actually call)
 
 Nodes speak SCP; apps speak to **Horizon**, a REST API over the ledger.
-SendAm's Horizon URL is `STELLAR_HORIZON_URL` in config
+ChatPay's Horizon URL is `STELLAR_HORIZON_URL` in config
 (testnet default: `https://horizon-testnet.stellar.org`).
 
 Endpoints you'll meet in this codebase:
@@ -95,7 +95,7 @@ Horizon error responses carry `extras.result_codes` — that's where
 Use the authenticated `POST /api/wallet/send` endpoint with `asset` and
 `amount` for the source asset and its maximum debit. Provide `destinationAsset`
 and `destinationAmount` to set the recipient's asset and exact receive amount.
-Horizon searches both directions, and SendAm signs a strict-receive operation
+Horizon searches both directions, and ChatPay signs a strict-receive operation
 with at most 0.5% headroom above the best strict-receive quote, within the caller's
 source cap and the wallet's spendable balance. Confirmed receipts show the
 actual source debit and the destination amount.
@@ -106,7 +106,7 @@ spendable liquidity must be present on that network. Source and destination
 wallets need the relevant trustlines. XLM and configured USDC can also be used
 as path endpoints.
 
-SendAm counts confirmed volume over the preceding 30 days in the source asset.
+ChatPay counts confirmed volume over the preceding 30 days in the source asset.
 
 | Source asset | Silver volume | Gold volume |
 | --- | ---: | ---: |
@@ -171,7 +171,7 @@ display convenience rather than an executable price.
 
 ## Funding-account health and operator runbook
 
-SendAm now measures the live funding account's base fee, native XLM balance, and projected reserve pressure before wallet creation or payouts block. The monitor is implemented in `stellar.adapter.js` via `getFundingAccountHealth()` and reads thresholds from `config.stellar.thresholds`.
+ChatPay now measures the live funding account's base fee, native XLM balance, and projected reserve pressure before wallet creation or payouts block. The monitor is implemented in `stellar.adapter.js` via `getFundingAccountHealth()` and reads thresholds from `config.stellar.thresholds`.
 
 Recommended defaults:
 
@@ -258,7 +258,7 @@ If a mainnet deployment needs to be rolled back:
   (deposit naira → receive tokens, and back). The future cash-out leg.
 - **SEPs** — Stellar Ecosystem Proposals, interop standards. Ones relevant
   to the roadmap: SEP-10 (auth), SEP-24/31 (anchor deposit/withdraw),
-  SEP-2 (federated addresses like `ada*sendam.app`).
+  SEP-2 (federated addresses like `ada*chatpay.app`).
 - **Explorer** — receipts link to [stellar.expert](https://stellar.expert);
   paste any tx hash or account there while debugging.
 

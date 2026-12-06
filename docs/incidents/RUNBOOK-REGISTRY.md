@@ -21,24 +21,24 @@
 
 | Alert / Scenario | Severity | Runbook | Owner | Last exercised |
 |------------------|----------|---------|-------|----------------|
-| `SendAmApiDown` | P0 | [Payment Outage Response §4a](../OPERATOR-RECOVERY-PLAYBOOK.md#4a-stellar-settlement-failures) | Engineering lead | 2026-08-29 |
-| `SendAmWorkerDown` | P0 | [Queue Failure Response §7b](../OPERATOR-RECOVERY-PLAYBOOK.md#7b-worker-process-not-running) | Engineering lead | 2026-08-29 |
-| `SendAmWorkerNotReady` | P0 | [Queue Failure Response §7b](../OPERATOR-RECOVERY-PLAYBOOK.md#7b-worker-process-not-running) | Engineering lead | 2026-08-29 |
-| `SendAmWorkerHeartbeatStale` | P0 | [Queue Failure Response §7b](../OPERATOR-RECOVERY-PLAYBOOK.md#7b-worker-process-not-running) | Engineering lead | 2026-08-29 |
-| `SendAmQueueLagHigh` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
-| `SendAmQueueStalled` | P2 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
-| `SendAmDepositSweepStale` | P0 | [Payment Outage Response §4a](../OPERATOR-RECOVERY-PLAYBOOK.md#4a-stellar-settlement-failures) | Payments lead | 2026-08-29 |
-| `SendAmHighHttpErrorRate` | P0 | [Payment Outage Response §4b](../OPERATOR-RECOVERY-PLAYBOOK.md#4b-high-failed-payment-rate) | Engineering lead | 2026-08-29 |
-| `SendAmHighLatency` | P2 | [Payment Outage Response §4a](../OPERATOR-RECOVERY-PLAYBOOK.md#4a-stellar-settlement-failures) | Engineering lead | 2026-08-29 |
-| `SendAmUnhandledExceptions` | P0 | [Exception Spike §9](../OPERATOR-RECOVERY-PLAYBOOK.md#9-rollback-criteria--procedures) | Engineering lead | 2026-08-29 |
-| `SendAmQueueFailures` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
-| `SendAmDatabaseHealthDegraded` | P0 | [Database Incident Response §6a](../OPERATOR-RECOVERY-PLAYBOOK.md#6a-database-connection-lost) | Engineering lead | 2026-08-29 |
-| `SendAmRedisDisconnected` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
-| `SendAmRedisRetriesExhausted` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
-| `SendAmQueueInlineFallback` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
-| `SendAmCriticalDependencyDown` | P0 | [KYC / Compliance Incident Response §8](../OPERATOR-RECOVERY-PLAYBOOK.md#8-kyc--compliance-incident-response) | Provider owner | 2026-08-29 |
-| `SendAmImportantDependencyDown` | P2 | [KYC / Compliance Incident Response §8](../OPERATOR-RECOVERY-PLAYBOOK.md#8-kyc--compliance-incident-response) | Provider owner | 2026-08-29 |
-| `SendAmDependencyHealthMissing` | P2 | [KYC / Compliance Incident Response §8](../OPERATOR-RECOVERY-PLAYBOOK.md#8-kyc--compliance-incident-response) | Provider owner | 2026-08-29 |
+| `ChatPayApiDown` | P0 | [Payment Outage Response §4a](../OPERATOR-RECOVERY-PLAYBOOK.md#4a-stellar-settlement-failures) | Engineering lead | 2026-08-29 |
+| `ChatPayWorkerDown` | P0 | [Queue Failure Response §7b](../OPERATOR-RECOVERY-PLAYBOOK.md#7b-worker-process-not-running) | Engineering lead | 2026-08-29 |
+| `ChatPayWorkerNotReady` | P0 | [Queue Failure Response §7b](../OPERATOR-RECOVERY-PLAYBOOK.md#7b-worker-process-not-running) | Engineering lead | 2026-08-29 |
+| `ChatPayWorkerHeartbeatStale` | P0 | [Queue Failure Response §7b](../OPERATOR-RECOVERY-PLAYBOOK.md#7b-worker-process-not-running) | Engineering lead | 2026-08-29 |
+| `ChatPayQueueLagHigh` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
+| `ChatPayQueueStalled` | P2 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
+| `ChatPayDepositSweepStale` | P0 | [Payment Outage Response §4a](../OPERATOR-RECOVERY-PLAYBOOK.md#4a-stellar-settlement-failures) | Payments lead | 2026-08-29 |
+| `ChatPayHighHttpErrorRate` | P0 | [Payment Outage Response §4b](../OPERATOR-RECOVERY-PLAYBOOK.md#4b-high-failed-payment-rate) | Engineering lead | 2026-08-29 |
+| `ChatPayHighLatency` | P2 | [Payment Outage Response §4a](../OPERATOR-RECOVERY-PLAYBOOK.md#4a-stellar-settlement-failures) | Engineering lead | 2026-08-29 |
+| `ChatPayUnhandledExceptions` | P0 | [Exception Spike §9](../OPERATOR-RECOVERY-PLAYBOOK.md#9-rollback-criteria--procedures) | Engineering lead | 2026-08-29 |
+| `ChatPayQueueFailures` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
+| `ChatPayDatabaseHealthDegraded` | P0 | [Database Incident Response §6a](../OPERATOR-RECOVERY-PLAYBOOK.md#6a-database-connection-lost) | Engineering lead | 2026-08-29 |
+| `ChatPayRedisDisconnected` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
+| `ChatPayRedisRetriesExhausted` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
+| `ChatPayQueueInlineFallback` | P0 | [Queue Failure Response §7a](../OPERATOR-RECOVERY-PLAYBOOK.md#7a-whatsapp-messages-not-processed) | Engineering lead | 2026-08-29 |
+| `ChatPayCriticalDependencyDown` | P0 | [KYC / Compliance Incident Response §8](../OPERATOR-RECOVERY-PLAYBOOK.md#8-kyc--compliance-incident-response) | Provider owner | 2026-08-29 |
+| `ChatPayImportantDependencyDown` | P2 | [KYC / Compliance Incident Response §8](../OPERATOR-RECOVERY-PLAYBOOK.md#8-kyc--compliance-incident-response) | Provider owner | 2026-08-29 |
+| `ChatPayDependencyHealthMissing` | P2 | [KYC / Compliance Incident Response §8](../OPERATOR-RECOVERY-PLAYBOOK.md#8-kyc--compliance-incident-response) | Provider owner | 2026-08-29 |
 | Duplicate payment detected | P0 | [Duplicate Payment Response §4d](../OPERATOR-RECOVERY-PLAYBOOK.md#4d-duplicate-payment-detected) | Payments lead | 2026-08-29 |
 | Credential compromise suspected | P0 | [Credential Compromise Response §5d](../OPERATOR-RECOVERY-PLAYBOOK.md#5d-credential-compromise-suspected) | Security lead | 2026-08-29 |
 | Key material compromise / rotation | P0 | [Key Management Incident Response §13](../OPERATOR-RECOVERY-PLAYBOOK.md#13-key-management-incident-response) | Security lead | 2026-08-29 |
@@ -49,20 +49,20 @@ The following critical alerts are covered by a tested runbook:
 
 | Alert | Runbook section | Owner | Last exercised |
 |-------|----------------|-------|----------------|
-| `SendAmApiDown` | §4a | Engineering lead | 2026-08-29 |
-| `SendAmWorkerDown` | §7b | Engineering lead | 2026-08-29 |
-| `SendAmWorkerNotReady` | §7b | Engineering lead | 2026-08-29 |
-| `SendAmWorkerHeartbeatStale` | §7b | Engineering lead | 2026-08-29 |
-| `SendAmQueueLagHigh` | §7a | Engineering lead | 2026-08-29 |
-| `SendAmDepositSweepStale` | §4a | Payments lead | 2026-08-29 |
-| `SendAmHighHttpErrorRate` | §4b | Engineering lead | 2026-08-29 |
-| `SendAmUnhandledExceptions` | §9 | Engineering lead | 2026-08-29 |
-| `SendAmQueueFailures` | §7a | Engineering lead | 2026-08-29 |
-| `SendAmDatabaseHealthDegraded` | §6a | Engineering lead | 2026-08-29 |
-| `SendAmRedisDisconnected` | §7a | Engineering lead | 2026-08-29 |
-| `SendAmRedisRetriesExhausted` | §7a | Engineering lead | 2026-08-29 |
-| `SendAmQueueInlineFallback` | §7a | Engineering lead | 2026-08-29 |
-| `SendAmCriticalDependencyDown` | §8 | Provider owner | 2026-08-29 |
+| `ChatPayApiDown` | §4a | Engineering lead | 2026-08-29 |
+| `ChatPayWorkerDown` | §7b | Engineering lead | 2026-08-29 |
+| `ChatPayWorkerNotReady` | §7b | Engineering lead | 2026-08-29 |
+| `ChatPayWorkerHeartbeatStale` | §7b | Engineering lead | 2026-08-29 |
+| `ChatPayQueueLagHigh` | §7a | Engineering lead | 2026-08-29 |
+| `ChatPayDepositSweepStale` | §4a | Payments lead | 2026-08-29 |
+| `ChatPayHighHttpErrorRate` | §4b | Engineering lead | 2026-08-29 |
+| `ChatPayUnhandledExceptions` | §9 | Engineering lead | 2026-08-29 |
+| `ChatPayQueueFailures` | §7a | Engineering lead | 2026-08-29 |
+| `ChatPayDatabaseHealthDegraded` | §6a | Engineering lead | 2026-08-29 |
+| `ChatPayRedisDisconnected` | §7a | Engineering lead | 2026-08-29 |
+| `ChatPayRedisRetriesExhausted` | §7a | Engineering lead | 2026-08-29 |
+| `ChatPayQueueInlineFallback` | §7a | Engineering lead | 2026-08-29 |
+| `ChatPayCriticalDependencyDown` | §8 | Provider owner | 2026-08-29 |
 
 ## Supporting runbooks and operational docs
 
@@ -73,17 +73,17 @@ for alert-to-runbook mapping; these are the deeper references behind it.
 | Document | What it covers | Related registry entries |
 |----------|----------------|--------------------------|
 | [Operator Recovery Playbook](../OPERATOR-RECOVERY-PLAYBOOK.md) | Severity levels, escalation, and the incident response procedures every alert above links into | All alerts |
-| [Background worker deployment](../BACKGROUND-WORKERS.md) | How the queue workers are configured, deployed, and identified per replica | `SendAmWorkerDown`, `SendAmWorkerNotReady`, `SendAmWorkerHeartbeatStale`, queue alerts |
-| [Production observability](../OBSERVABILITY.md) | Telemetry contract, monitoring ownership, operator recovery and rollback | All `SendAm*` alerts |
-| [Production PostgreSQL runbook](../PRODUCTION-DATABASE.md) | Database configuration, rollout, monitoring, rollback and recovery, and restore-verification drills | `SendAmDatabaseHealthDegraded` |
-| [Production WhatsApp webhook](../PRODUCTION-WHATSAPP-WEBHOOK.md) | Webhook credentials, ownership and rollout | `SendAmQueueLagHigh`, `SendAmQueueFailures` |
+| [Background worker deployment](../BACKGROUND-WORKERS.md) | How the queue workers are configured, deployed, and identified per replica | `ChatPayWorkerDown`, `ChatPayWorkerNotReady`, `ChatPayWorkerHeartbeatStale`, queue alerts |
+| [Production observability](../OBSERVABILITY.md) | Telemetry contract, monitoring ownership, operator recovery and rollback | All `ChatPay*` alerts |
+| [Production PostgreSQL runbook](../PRODUCTION-DATABASE.md) | Database configuration, rollout, monitoring, rollback and recovery, and restore-verification drills | `ChatPayDatabaseHealthDegraded` |
+| [Production WhatsApp webhook](../PRODUCTION-WHATSAPP-WEBHOOK.md) | Webhook credentials, ownership and rollout | `ChatPayQueueLagHigh`, `ChatPayQueueFailures` |
 | [Wallet provisioning recovery](../wallet-provisioning.md) | Recovering failed wallet creation, funding and trustline stages | Wallet incidents (Playbook §3) |
 | [Smile ID KYC lifecycle](../KYC-PROVIDER.md) | KYC sandbox setup, rollout, idempotency, monitoring, recovery and rollback | Provider alerts, Playbook §8 |
 | [Secret scanning and push protection](../SECRET-SCANNING.md) | What is scanned, false-positive review, and credential rotation response | Credential compromise suspected |
 | [Admin account migration and rollback](../admin-account-migration.md) | Rollout and rollback of the individual admin operator account migration | Rollback criteria (Playbook §9) |
 | [Customer identity migration and rollback plan](../IDENTITY_MIGRATION_PLAN.md) | Pre-migration validation, cutover and rollback for customer identities | Rollback criteria (Playbook §9) |
 | [Deployment manifests](../../apps/api/DEPLOYMENT.md) | Signed deployment manifest required for every production release | Rollback criteria (Playbook §9) |
-| [Load testing and capacity limits](../LOAD-TESTING.md) | How to run load tests, budgets, capacity settings, and scaling signals | `SendAmHighLatency`, `SendAmQueueLagHigh` |
+| [Load testing and capacity limits](../LOAD-TESTING.md) | How to run load tests, budgets, capacity settings, and scaling signals | `ChatPayHighLatency`, `ChatPayQueueLagHigh` |
 
 ## Runbook and drill index
 

@@ -1,6 +1,6 @@
-# SendAm API
+# ChatPay API
 
-Express backend for the new SendAm architecture: WhatsApp conversational payments, direct-custody wallets, payment orchestration, compliance, voice transcription, pricing, queues, and admin monitoring.
+Express backend for the new ChatPay architecture: WhatsApp conversational payments, direct-custody wallets, payment orchestration, compliance, voice transcription, pricing, queues, and admin monitoring.
 
 ## Architecture
 
@@ -88,7 +88,7 @@ apps/api/
 
 ## OpenAPI Specification (#161)
 
-SendAm publishes a machine-readable OpenAPI 3.0 specification at `apps/api/openapi.json`.
+ChatPay publishes a machine-readable OpenAPI 3.0 specification at `apps/api/openapi.json`.
 
 - **Spec Endpoint**: `GET /api/docs/openapi.json` (or `GET /api/docs`)
 - **CLI Validator**: `node scripts/validate-openapi.js`
@@ -214,7 +214,7 @@ WhatsApp messages containing `help`, or three consecutive unrecognized messages,
 ```env
 PORT=3002
 NODE_ENV=development
-MONGODB_URI=mongodb://localhost:27017/sendam
+MONGODB_URI=mongodb://localhost:27017/chatpay
 
 # REST API CORS allowlist (comma-separated). Required in production.
 CORS_ORIGINS=http://localhost:3000,http://localhost:3001
@@ -407,7 +407,7 @@ Example response:
 
 ```json
 {
-  "replies": ["Your SendAm balances: ..."]
+  "replies": ["Your ChatPay balances: ..."]
 }
 ```
 
@@ -429,7 +429,7 @@ Example response:
     },
     {
       "direction": "out",
-      "text": "Your SendAm balances: ...",
+      "text": "Your ChatPay balances: ...",
       "createdAt": "2026-01-01T12:00:01.000Z"
     }
   ]

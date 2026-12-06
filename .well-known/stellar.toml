@@ -1,30 +1,30 @@
-# Stellar SEP-1 Discovery Configuration for SendAm
+# Stellar SEP-1 Discovery Configuration for ChatPay
 # Specification: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
 
 VERSION = "2.0.0"
 NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"
-FEDERATION_SERVER = "https://api.sendam.app/api/federation"
-AUTH_SERVER = "https://api.sendam.app/api/auth"
-WEB_AUTH_ENDPOINT = "https://api.sendam.app/api/auth"
+FEDERATION_SERVER = "https://api.chatpay.app/api/federation"
+AUTH_SERVER = "https://api.chatpay.app/api/auth"
+WEB_AUTH_ENDPOINT = "https://api.chatpay.app/api/auth"
 SIGNING_KEY = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
 HORIZON_URL = "https://horizon-testnet.stellar.org"
-KYC_SERVER = "https://api.sendam.app/api/compliance"
+KYC_SERVER = "https://api.chatpay.app/api/compliance"
 
 [DOCUMENTATION]
-ORG_NAME = "SendAm"
-ORG_DBA = "SendAm"
-ORG_URL = "https://sendam.app"
-ORG_LOGO = "https://sendam.app/logo-sent.svg"
-ORG_DESCRIPTION = "WhatsApp-first Stellar remittance and payment bridge for Africa"
-ORG_OFFICIAL_EMAIL = "support@sendam.app"
-ORG_SUPPORT_EMAIL = "support@sendam.app"
-ORG_GITHUB = "https://github.com/EF-CHAIN/SendAm"
-ORG_TWITTER = "@SendAmApp"
+ORG_NAME = "ChatPay"
+ORG_DBA = "ChatPay"
+ORG_URL = "https://chatpay.app"
+ORG_LOGO = "https://chatpay.app/logo-sent.svg"
+ORG_DESCRIPTION = "Chat-first Stellar remittance and payment bridge for Africa"
+ORG_OFFICIAL_EMAIL = "support@chatpay.app"
+ORG_SUPPORT_EMAIL = "support@chatpay.app"
+ORG_GITHUB = "https://github.com/stephenfederico1/Chat_pay"
+ORG_TWITTER = "@ChatPayApp"
 
 [[PRINCIPALS]]
-name = "SendAm Operations"
-email = "support@sendam.app"
-github = "https://github.com/EF-CHAIN/SendAm"
+name = "ChatPay Operations"
+email = "support@chatpay.app"
+github = "https://github.com/stephenfederico1/Chat_pay"
 
 [[CURRENCIES]]
 code = "USDC"

@@ -1,12 +1,12 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "SendAm API",
-    "description": "Machine-readable REST API specification for SendAm Stellar cross-border payment platform.",
+    "title": "ChatPay API",
+    "description": "Machine-readable REST API specification for ChatPay Stellar cross-border payment platform.",
     "version": "1.0.0",
     "contact": {
-      "name": "EF-CHAIN SendAm Engineering",
-      "url": "https://github.com/EF-CHAIN/SendAm"
+      "name": "ChatPay Engineering",
+      "url": "https://github.com/stephenfederico1/Chat_pay"
     }
   },
   "servers": [
@@ -15,7 +15,7 @@
       "description": "Local Development Server"
     },
     {
-      "url": "https://api.sendam.app",
+      "url": "https://api.chatpay.app",
       "description": "Production Server"
     }
   ],
@@ -342,7 +342,7 @@
                 "type": "object",
                 "required": ["email", "password"],
                 "properties": {
-                  "email": { "type": "string", "example": "admin@sendam.app" },
+                  "email": { "type": "string", "example": "admin@chatpay.app" },
                   "password": { "type": "string" }
                 }
               }

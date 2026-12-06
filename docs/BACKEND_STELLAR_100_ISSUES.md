@@ -1,6 +1,6 @@
-# SendAm 100 Backend, Stellar & Soroban Issue Backlog
+# ChatPay 100 Backend, Stellar & Soroban Issue Backlog
 
-**Project:** `EF-CHAIN/SendAm`  
+**Project:** `stephenfederico1/Chat_pay`
 **Target Areas:** `apps/api`, `contracts/`, `packages/shared`, `prisma/`, `observability/`, `deploy/`  
 **Focus:** Soroban Smart Contracts, Stellar Horizon & RPC, SEPs (SEP-10/24/31/38), Key Custody & KMS, WhatsApp & Voice Engine, Compliance & AML, Payment Orchestration, Background Queues, and DevOps Security.
 
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-Following the full implementation and merger of SendAm's 120 frontend issues (`#716`–`#835`), this document establishes the next **100 production-grade, actionable issues** required to close the on-chain loop, achieve production readiness, and qualify SendAm for Band B / Band A in the Stellar Drips Wave / SCF program.
+Following the full implementation and merger of ChatPay's 120 frontend issues (`#716`–`#835`), this document establishes the next **100 production-grade, actionable issues** required to close the on-chain loop, achieve production readiness, and qualify ChatPay for Band B / Band A in the Stellar Drips Wave / SCF program.
 
 ### Distribution by Category:
 1. **Soroban Smart Contracts & On-Chain Settlement (Issues 1–15):** Escrow, Timelocks, Smart Wallets, Soroban RPC, and Rust SDK.
@@ -26,7 +26,7 @@ Following the full implementation and merger of SendAm's 120 frontend issues (`#
 
 ### Issue 1: Initialize Soroban Workspace and Escrow Smart Contract in `contracts/escrow`
 - **Target Area:** `contracts/escrow/src/lib.rs`, `Cargo.toml`
-- **Problem:** SendAm currently relies purely on Horizon payment operations. There is no on-chain Soroban contract to hold cross-border payments in conditional escrow until WhatsApp recipient confirmation.
+- **Problem:** ChatPay currently relies purely on Horizon payment operations. There is no on-chain Soroban contract to hold cross-border payments in conditional escrow until WhatsApp recipient confirmation.
 - **Required Work:** Scaffold a Cargo Soroban workspace; implement an Escrow contract with `deposit`, `release`, and `refund` methods; enforce authorization with `Address::require_auth()`.
 - **Acceptance Criteria:** Escrow contract compiles with `soroban-sdk` v20+; tests verify depositor funds cannot be released without arbiter/recipient signature.
 - **Labels:** `soroban, smart-contracts, rust, stellar, difficulty: high, points: 200`
@@ -135,7 +135,7 @@ Following the full implementation and merger of SendAm's 120 frontend issues (`#
 
 ### Issue 16: Implement SEP-1 `stellar.toml` Discovery and Auto-Validation Route
 - **Target Area:** `apps/api/src/routes/wellKnown.routes.js`, `.well-known/stellar.toml`
-- **Problem:** SendAm cannot be discovered by Stellar wallets and ecosystem tools because it lacks a standard `/.well-known/stellar.toml` file declaring federation, SEP-10, and org details.
+- **Problem:** ChatPay cannot be discovered by Stellar wallets and ecosystem tools because it lacks a standard `/.well-known/stellar.toml` file declaring federation, SEP-10, and org details.
 - **Required Work:** Serve dynamically configured `stellar.toml` with CORS enabled; validate format against Stellar TOML specifications; expose admin endpoint to test validity.
 - **Acceptance Criteria:** `curl https://<domain>/.well-known/stellar.toml` returns valid TOML declaring `NETWORK_PASSPHRASE`, `SIGNING_KEY`, `WEB_AUTH_ENDPOINT`, and currency definitions.
 - **Labels:** `stellar, sep-1, toml, ecosystem, difficulty: trivial, points: 100`
@@ -144,7 +144,7 @@ Following the full implementation and merger of SendAm's 120 frontend issues (`#
 - **Target Area:** `apps/api/src/services/sep10.service.js`, `apps/api/src/routes/auth.routes.js`
 - **Problem:** While `Sep10Challenge` model exists in Prisma, the full SEP-10 challenge creation, validation, and JWT session minting flow is not exposed to external wallets.
 - **Required Work:** Build standard endpoints: `GET /auth` (issues challenge transaction) and `POST /auth` (validates client signature and returns JWT); enforce single-use replay protection.
-- **Acceptance Criteria:** Standard Stellar clients (Freighter, Albedo, CLI) can authenticate against SendAm endpoints conforming to SEP-10 specification.
+- **Acceptance Criteria:** Standard Stellar clients (Freighter, Albedo, CLI) can authenticate against ChatPay endpoints conforming to SEP-10 specification.
 - **Labels:** `security, sep-10, authentication, stellar, difficulty: high, points: 200`
 
 ### Issue 18: Add SEP-10 Client Token Refresh, Expiry Invalidation, and Network Domain Binding
@@ -156,8 +156,8 @@ Following the full implementation and merger of SendAm's 120 frontend issues (`#
 
 ### Issue 19: Implement SEP-12 KYC API Client for Customer Identity Data Submission
 - **Target Area:** `apps/api/src/services/sep12.client.js`
-- **Problem:** To utilize licensed Stellar anchors for off-ramping to African bank accounts, SendAm must programmatically submit user KYC fields to the anchor via SEP-12.
-- **Required Work:** Implement SEP-12 client supporting `GET /customer` and `PUT /customer`; map SendAm `KycProfile` fields (first name, last name, ID type, number) to SEP-12 format.
+- **Problem:** To utilize licensed Stellar anchors for off-ramping to African bank accounts, ChatPay must programmatically submit user KYC fields to the anchor via SEP-12.
+- **Required Work:** Implement SEP-12 client supporting `GET /customer` and `PUT /customer`; map ChatPay `KycProfile` fields (first name, last name, ID type, number) to SEP-12 format.
 - **Acceptance Criteria:** Client successfully queries customer status and submits KYC data returning customer ID from test anchor.
 - **Labels:** `stellar, sep-12, kyc, anchors, difficulty: high, points: 200`
 
@@ -170,21 +170,21 @@ Following the full implementation and merger of SendAm's 120 frontend issues (`#
 
 ### Issue 21: Add SEP-24 Transaction Status Polling and Webhook Event Callback Handlers
 - **Target Area:** `apps/api/src/jobs/sep24Poll.job.js`
-- **Problem:** Once a user begins an interactive SEP-24 flow, SendAm must monitor anchor progress (`pending_user_transfer_start`, `completed`, etc.) and notify the user.
+- **Problem:** Once a user begins an interactive SEP-24 flow, ChatPay must monitor anchor progress (`pending_user_transfer_start`, `completed`, etc.) and notify the user.
 - **Required Work:** Build a background worker polling `/transaction` endpoint for active SEP-24 operations; update database status; send WhatsApp progress updates.
 - **Acceptance Criteria:** Transitions through all SEP-24 lifecycle states are tracked; terminal states (`completed`, `error`) trigger appropriate customer notifications.
 - **Labels:** `backend, sep-24, background-worker, difficulty: medium, points: 150`
 
 ### Issue 22: Implement SEP-31 Cross-Border Payment Rail Adapter for Receiving Anchors
 - **Target Area:** `apps/api/src/services/sep31.client.js`
-- **Problem:** SendAm cannot execute direct B2B cross-border payments with recipient bank disbursement without integrating the SEP-31 Cross-Border Payments protocol.
+- **Problem:** ChatPay cannot execute direct B2B cross-border payments with recipient bank disbursement without integrating the SEP-31 Cross-Border Payments protocol.
 - **Required Work:** Implement SEP-31 API adapter: query `/info`, create transaction with sender/receiver SEP-12 customer IDs and payout asset; submit Stellar payment to anchor address with memo.
 - **Acceptance Criteria:** Successfully initiates and completes testnet cross-border remittance through SEP-31 anchor mock.
 - **Labels:** `stellar, sep-31, remittance, payments, difficulty: high, points: 200`
 
 ### Issue 23: Add SEP-38 RFQ and Firm Quote Engine Integration for Corridor Conversions
 - **Target Area:** `apps/api/src/services/sep38.client.js`, `apps/api/src/pricing/quote.service.js`
-- **Problem:** SendAm calculates corridor quotes using third-party APIs instead of binding quotes directly from the Stellar anchors executing the settlement.
+- **Problem:** ChatPay calculates corridor quotes using third-party APIs instead of binding quotes directly from the Stellar anchors executing the settlement.
 - **Required Work:** Implement SEP-38 client querying `/prices` and `/quote` endpoints; obtain guaranteed firm quotes with expiration timestamps for trade execution.
 - **Acceptance Criteria:** User receives guaranteed quote locked for 60 seconds; payment orchestrator executes trade within quote validity window.
 - **Labels:** `stellar, sep-38, quotes, fx, difficulty: high, points: 200`
@@ -196,9 +196,9 @@ Following the full implementation and merger of SendAm's 120 frontend issues (`#
 - **Acceptance Criteria:** Successfully submits programmatic withdrawal request and handles instructions/memo response.
 - **Labels:** `stellar, sep-6, mobile-money, difficulty: medium, points: 150`
 
-### Issue 25: Implement Stellar Federation Server (SEP-2) Mapping `phone*sendam.io` to Stellar Addresses
+### Issue 25: Implement Stellar Federation Server (SEP-2) Mapping `phone*chatpay.io` to Stellar Addresses
 - **Target Area:** `apps/api/src/routes/federation.routes.js`
-- **Problem:** External Stellar wallets cannot send payments to SendAm users using human-readable federation addresses (e.g. `+2348012345678*sendam.io`).
+- **Problem:** External Stellar wallets cannot send payments to ChatPay users using human-readable federation addresses (e.g. `+2348012345678*chatpay.io`).
 - **Required Work:** Implement SEP-2 federation lookup endpoint responding to `GET /federation?q=...&type=name`; return public key and memo for requested phone alias.
 - **Acceptance Criteria:** Querying standard federation endpoint returns valid JSON with `account_id` and optional `memo`; returns 404 for unknown users.
 - **Labels:** `stellar, sep-2, federation, ux, difficulty: medium, points: 150`
@@ -232,7 +232,7 @@ Following the full implementation and merger of SendAm's 120 frontend issues (`#
 - **Target Area:** `apps/api/src/services/kms/awsKms.provider.js`
 - **Problem:** `crypto.service.js` has a local provider abstraction, but no real AWS KMS client implementing `generateDataKey` and `decryptDataKey` using remote master keys (CMK).
 - **Required Work:** Implement AWS KMS provider with `@aws-sdk/client-kms`; encrypt local data encryption keys (DEK); store key ID and ciphertext in database.
-- **Acceptance Criteria:** Master encryption keys never exist on SendAm servers; secret decryption calls AWS KMS with IAM policy validation.
+- **Acceptance Criteria:** Master encryption keys never exist on ChatPay servers; secret decryption calls AWS KMS with IAM policy validation.
 - **Labels:** `security, kms, aws, encryption, difficulty: high, points: 200`
 
 ### Issue 30: Add HashiCorp Vault Transit Engine Integration for Zero-Exposure Key Decryption

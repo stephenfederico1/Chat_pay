@@ -1,6 +1,6 @@
 # Production PostgreSQL runbook
 
-SendAm supports a managed PostgreSQL service such as Neon through
+ChatPay supports a managed PostgreSQL service such as Neon through
 `DATABASE_URL`, or a self-hosted PostgreSQL 16 instance provisioned by
 `docker-compose.production.yml`. A managed service with automated point-in-time
 recovery, multi-zone availability, TLS, and provider monitoring is preferred.
@@ -10,7 +10,7 @@ recovery, multi-zone availability, TLS, and provider monitoring is preferred.
 The API receives one secret:
 
 ```text
-DATABASE_URL=postgresql://USER:PASSWORD@HOST/sendam?sslmode=require
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/chatpay?sslmode=require
 DATABASE_CA="-----BEGIN CERTIFICATE-----...-----END CERTIFICATE-----"
 DATABASE_POOL_MAX=10
 DATABASE_CONNECTION_TIMEOUT_MS=5000
@@ -44,7 +44,7 @@ docker compose --env-file .env -f docker-compose.production.yml ps
 ```
 
 The production Compose definition does not publish PostgreSQL to the host. The
-API must share the private `sendam-production_database` network or connect
+API must share the private `chatpay-production_database` network or connect
 through a separately secured private endpoint. The named data and backup
 volumes must be included in host backup policy.
 
